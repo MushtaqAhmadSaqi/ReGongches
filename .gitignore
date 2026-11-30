@@ -11,6 +11,7 @@ Cursor.com/
 __pycache__/
 *.py[cod]
 *.log
+hs_err_pid*.log
 
 # Dependencies & Build Caches
 node_modules/

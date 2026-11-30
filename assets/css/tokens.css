@@ -1,6 +1,8 @@
 /* ==========================================================================
    ReGongches Design System — CSS Custom Properties (tokens.css)
+   ReGongches Design System — Core Design Tokens (tokens.css)
    Brand: "Threads of Mountain Heritage"
+   Palette: Alpine Limestone, Karakoram Slate Ink, Hunza Apricot Ochre
    ========================================================================== */
 
 :root {
@@ -8,14 +10,25 @@
   --rg-mountain-blue: #1F3A5F;
   --rg-mountain-blue-dark: #142742;
   --rg-mountain-blue-light: #2D5182;
+  /* Core Material Palette (WCAG 2.2 AA verified) */
+  --rg-mountain-blue: #1D3552;
+  --rg-mountain-blue-dark: #132338;
+  --rg-mountain-blue-light: #2C4D75;
   --rg-heritage-maroon: #7A1F2B;
   --rg-heritage-maroon-dark: #58141D;
   --rg-heritage-maroon-light: #9B2B3A;
   --rg-antique-gold: #B8913A;
-  --rg-antique-gold-accessible: #7D5E18; /* High-contrast gold for text on light surfaces */
+  --rg-antique-gold-accessible: #7D5E18;
+  /* High-contrast gold for text on light surfaces */
   --rg-antique-gold-soft: rgba(184, 145, 58, 0.18);
+  --rg-antique-gold: #B36B24;
+  /* Restrained Hunza apricot ochre */
+  --rg-antique-gold-accessible: #8A4E16;
+  /* >= 4.5:1 AA text on alabaster/limestone */
+  --rg-antique-gold-soft: rgba(179, 107, 36, 0.14);
 
   /* Walnut & Ochre Theme Palette Tokens */
+  /* Walnut & Ochre Supporting Tokens */
   --rg-walnut-brown: #5B4632;
   --rg-walnut-dark: #3D2D1F;
   --rg-walnut-light: #7E6349;
@@ -25,19 +38,38 @@
   --rg-spiced-ochre-dark: #A3561E;
   --rg-spiced-ochre-light: #DF9044;
   --rg-alpine-juniper: #3D5A45;
+  --rg-apricot-silk: #F2D6A2;
+  --rg-apricot-silk-soft: rgba(242, 214, 162, 0.35);
+  --rg-spiced-ochre: #B36B24;
+  --rg-spiced-ochre-dark: #8A4E16;
+  --rg-spiced-ochre-light: #CE843A;
+  --rg-alpine-juniper: #2F5D46;
   --rg-alpine-juniper-bg: #EAF1EB;
 
   /* Surfaces & Neutrals */
+  /* Alpine Limestone & Warm Alabaster Surfaces */
   --rg-snow: #F7F4EE;
   --rg-wool: #EAE3D6;
   --rg-wool-deep: #DDD3C2;
+  --rg-wool: #EDE8DE;
+  --rg-wool-deep: #DFD8CA;
   --rg-card-bg: #FCFBF8;
   --rg-ink: #1A1A1A;
-  --rg-stone: #575752; /* Darkened slightly from #6B6B66 for strict AA on #EAE3D6 */
+  --rg-stone: #575752;
+  /* Darkened slightly from #6B6B66 for strict AA on #EAE3D6 */
   --rg-stone-muted: #6B6B66;
   --rg-glacier: #DCE6EE;
   --rg-border: rgba(26, 26, 26, 0.12);
   --rg-border-strong: rgba(26, 26, 26, 0.24);
+  --rg-ink: #142130;
+  /* Deep Karakoram slate ink (13.9:1 on #F7F4EE) */
+  --rg-stone: #4B5563;
+  /* Secondary slate ink (6.7:1 on #F7F4EE, 5.9:1 on #EDE8DE) */
+  --rg-stone-muted: #525B66;
+  /* >= 5.1:1 on #EDE8DE */
+  --rg-glacier: #E2EAF0;
+  --rg-border: rgba(20, 33, 48, 0.12);
+  --rg-border-strong: rgba(20, 33, 48, 0.24);
 
   /* Semantic Status Colours */
   --rg-success: #2F6B4F;
@@ -46,15 +78,25 @@
   --rg-error-bg: #FBEAE9;
   --rg-warning: #8C5F0E;
   --rg-warning-bg: #FDF5E6;
+  --rg-success: #245B40;
+  --rg-success-bg: #E7F2EC;
+  --rg-error: #9B2420;
+  --rg-error-bg: #FBECEB;
+  --rg-warning: #855210;
+  --rg-warning-bg: #FDF4E7;
 
   /* Active Theme Semantic Mappings (overridden by [data-theme] in themes.css) */
+  /* Active Theme Defaults (Overridden cleanly by themes.css) */
   --bg-primary: var(--rg-snow);
   --bg-secondary: var(--rg-wool);
   --bg-tertiary: #E2DACB;
+  --bg-tertiary: var(--rg-wool-deep);
   --bg-elevated: var(--rg-card-bg);
   --bg-accent: var(--rg-glacier);
   --bg-header: rgba(247, 244, 238, 0.94);
   --bg-footer: #13243B;
+  --bg-header: rgba(247, 244, 238, 0.96);
+  --bg-footer: #111D2B;
   --text-primary: var(--rg-ink);
   --text-secondary: var(--rg-stone);
   --text-inverse: #F7F4EE;
@@ -64,6 +106,7 @@
   --brand-accent-text: var(--rg-antique-gold-accessible);
 
   /* Accessible Component Surface / Ink Pairs (WCAG 2.2 AA >= 4.5:1) */
+  /* Accessible Interactive Surface / Ink Pairs (WCAG AA >= 4.5:1) */
   --btn-primary-bg: var(--rg-heritage-maroon);
   --btn-primary-bg-hover: var(--rg-heritage-maroon-dark);
   --btn-primary-ink: #FFFFFF;
@@ -75,23 +118,37 @@
   --rg-badge-handmade-bg: var(--btn-primary-bg);
   --rg-badge-handmade-ink: var(--btn-primary-ink);
   --rg-badge-sale-bg: #A2312B;
+  --rg-badge-sale-bg: #9B2420;
   --rg-badge-sale-ink: #FFFFFF;
   --rg-badge-nav-bg: var(--rg-antique-gold-accessible);
   --rg-badge-nav-ink: #FFFFFF;
   --rg-surface-stripe: rgba(26, 26, 26, 0.024);
   --rg-surface-hover: rgba(31, 58, 95, 0.045);
   --rg-grain-dot: rgba(26, 26, 26, 0.6);
+  --rg-surface-stripe: rgba(20, 33, 48, 0.025);
+  --rg-surface-hover: rgba(29, 53, 82, 0.05);
+  --rg-grain-dot: rgba(20, 33, 48, 0.45);
 
   /* Typography */
   --font-display: 'Fraunces', 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
   --font-sans: 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* Typography — Strict 2-Family Lock (Display Serif + UI/Body Sans) */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-urdu: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 
   /* Line Measures (Reading Comfort & Scannability) */
-  --measure-prose: 68ch;   /* Ideal 60–75 characters per line for long text */
-  --measure-compact: 52ch; /* Excerpts, lead paragraphs, captions */
-  --measure-wide: 85ch;    /* Dense research documentation and tables */
+  --measure-prose: 68ch;
+  /* Ideal 60–75 characters per line for long text */
+  --measure-compact: 52ch;
+  /* Excerpts, lead paragraphs, captions */
+  --measure-wide: 85ch;
+  /* Dense research documentation and tables */
+  /* Line Measures (Editorial Reading Comfort <= 65ch) */
+  --measure-prose: 65ch;
+  --measure-compact: 50ch;
+  --measure-wide: 82ch;
 
   /* Fluid Type Scale (360px -> 1920px) */
   --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.825rem);
@@ -103,31 +160,78 @@
   --text-2xl: clamp(1.875rem, 1.55rem + 1.6vw, 2.75rem);
   --text-3xl: clamp(2.25rem, 1.8rem + 2.2vw, 3.6rem);
   --text-hero: clamp(2.5rem, 1.85rem + 3.4vw, 5.5rem);
+  /* Restrained Type Scale — 3 Body Steps Below Hero (No < 13px text) */
+  --text-sm: 0.875rem;
+  /* 14px: metadata, captions, nav, small buttons */
+  --text-body: 1rem;
+  /* 16px: body prose, lists, inputs, h3 */
+  --text-heading: clamp(1.375rem, 1.15rem + 0.9vw, 1.9rem);
+  /* 22px–30px: section headings (h2) */
+  --text-display: clamp(1.85rem, 1.4rem + 1.8vw, 2.85rem);
+  /* Page titles (h1) */
+  --text-hero: clamp(2.75rem, 1.9rem + 3.6vw, 5.25rem);
+  /* Opening flagship hero display */
+
+  /* Backwards-compatible semantic aliases (mapped strictly to the 3 body steps + display) */
+  --text-xs: var(--text-sm);
+  --text-base: var(--text-body);
+  --text-md: var(--text-body);
+  --text-lg: var(--text-heading);
+  --text-xl: var(--text-heading);
+  --text-2xl: var(--text-heading);
+  --text-3xl: var(--text-display);
 
   /* 4px Base Spacing Scale */
-  --space-1: 0.25rem;  /* 4px */
-  --space-2: 0.5rem;   /* 8px */
-  --space-3: 0.75rem;  /* 12px */
-  --space-4: 1rem;     /* 16px */
-  --space-5: 1.25rem;  /* 20px */
-  --space-6: 1.5rem;   /* 24px */
-  --space-8: 2rem;     /* 32px */
-  --space-10: 2.5rem;  /* 40px */
-  --space-12: 3rem;    /* 48px */
-  --space-16: 4rem;    /* 64px */
-  --space-20: 5rem;    /* 80px */
-  --space-24: 6rem;    /* 96px */
+  --space-1: 0.25rem;
+  /* 4px */
+  --space-2: 0.5rem;
+  /* 8px */
+  --space-3: 0.75rem;
+  /* 12px */
+  --space-4: 1rem;
+  /* 16px */
+  --space-5: 1.25rem;
+  /* 20px */
+  --space-6: 1.5rem;
+  /* 24px */
+  --space-8: 2rem;
+  /* 32px */
+  --space-10: 2.5rem;
+  /* 40px */
+  --space-12: 3rem;
+  /* 48px */
+  --space-16: 4rem;
+  /* 64px */
+  --space-20: 5rem;
+  /* 80px */
+  --space-24: 6rem;
+  /* 96px */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
 
   /* Layout & Container */
   --container-max: 1320px;
   --gutter: clamp(1rem, 3vw, 2.5rem);
   --header-height: 80px;
+  --header-height: 76px;
   --header-height-scrolled: 64px;
   --announcement-height: 38px;
+  --announcement-height: 36px;
 
   /* Border Radius */
   --radius-editorial: 2px;
   --radius-card: 10px;
+  --radius-card: 6px;
   --radius-pill: 999px;
 
   /* Shadows */
@@ -137,11 +241,19 @@
   --shadow-lg: 0 20px 48px rgba(26, 26, 26, 0.14);
   --shadow-focus: 0 0 0 3px rgba(31, 58, 95, 0.35);
   --shadow-focus-inverse: 0 0 0 3px rgba(184, 145, 58, 0.75), 0 0 0 1px #FFFFFF;
+  --shadow-xs: 0 1px 2px rgba(20, 33, 48, 0.05);
+  --shadow-sm: 0 4px 14px rgba(20, 33, 48, 0.06);
+  --shadow-md: 0 12px 28px rgba(20, 33, 48, 0.09);
+  --shadow-lg: 0 22px 48px rgba(20, 33, 48, 0.14);
+  --shadow-focus: 0 0 0 3px rgba(29, 53, 82, 0.35);
+  --shadow-focus-inverse: 0 0 0 3px rgba(242, 214, 162, 0.75), 0 0 0 1px #FFFFFF;
 
   /* Motion & Transitions */
+  /* Motion & Transitions (Explicit compositor-only timings) */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 150ms;
   --duration-ui: 200ms;
   --duration-base: 240ms;
   --duration-slow: 600ms;
+  --duration-slow: 550ms;
 }

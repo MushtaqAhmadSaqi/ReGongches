@@ -44,6 +44,10 @@
       entries.forEach((entry) => {
         const video = entry.target;
         if (!video) return;
+        if (!document.contains(video)) {
+          sharedObserver.unobserve(video);
+          return;
+        }
         if (entry.isIntersecting) {
           hydrateVideoSrc(video);
           if (video.dataset.rgAutoplayVisible === 'true' && !prefersReducedMotion()) {

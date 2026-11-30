@@ -44,6 +44,45 @@
     return copy;
   }
 
+  const _cache = {
+    products: { ref: null, len: -1, list: [], byId: new Map(), bySlug: new Map() },
+    artisans: { ref: null, len: -1, list: [], byId: new Map() },
+    regions: { ref: null, len: -1, list: [], byId: new Map() },
+    reviews: { ref: null, len: -1, list: [], byProduct: new Map() },
+    journal: { ref: null, len: -1, list: [], byId: new Map() }
+  };
+
+  function syncProductCache() {
+    const raw = (window.RG_DATA && window.RG_DATA.products) || [];
+    if (!Array.isArray(raw)) return _cache.products;
+    if (_cache.products.ref === raw && _cache.products.len === raw.length) return _cache.products;
+    const list = raw.map(sanitizeRecord);
+    const byId = new Map();
+    const bySlug = new Map();
+    for (let i = 0; i < list.length; i++) {
+      const p = list[i];
+      if (p && p.id != null) byId.set(String(p.id), p);
+      if (p && p.slug) bySlug.set(String(p.slug), p);
+    }
+    _cache.products = { ref: raw, len: raw.length, list, byId, bySlug };
+    return _cache.products;
+  }
+
+  function syncSimpleCache(slotKey, raw, keyFn) {
+    if (!Array.isArray(raw)) return _cache[slotKey];
+    const slot = _cache[slotKey];
+    if (slot.ref === raw && slot.len === raw.length) return slot;
+    const list = raw.map(sanitizeRecord);
+    const byId = new Map();
+    for (let i = 0; i < list.length; i++) {
+      const item = list[i];
+      const k = keyFn(item);
+      if (k) byId.set(k, item);
+    }
+    _cache[slotKey] = { ref: raw, len: raw.length, list, byId };
+    return _cache[slotKey];
+  }
+
   const RGDataSource = {
     mode: 'static', // Change to 'wc-store-api' in WordPress theme
     wcEndpoint: '/wp-json/wc/store/v1/products',
@@ -56,56 +95,69 @@
     },
 
     getProducts() {
-      const list = (window.RG_DATA && window.RG_DATA.products) || [];
-      return Array.isArray(list) ? list.map(sanitizeRecord) : [];
+      return syncProductCache().list;
     },
 
     getProductById(idOrSlug) {
-      const list = this.getProducts();
-      if (!idOrSlug) return list[0] || null;
-      return list.find(
-        (p) => String(p.id) === String(idOrSlug) || p.slug === String(idOrSlug)
-      ) || list[0] || null;
+      const c = syncProductCache();
+      if (!idOrSlug) return c.list[0] || null;
+      const key = String(idOrSlug);
+      return c.byId.get(key) || c.bySlug.get(key) || c.list[0] || null;
     },
 
     getArtisans() {
-      const list = (window.RG_DATA && window.RG_DATA.artisans) || [];
-      return Array.isArray(list) ? list.map(sanitizeRecord) : [];
+      const raw = (window.RG_DATA && window.RG_DATA.artisans) || [];
+      return syncSimpleCache('artisans', raw, (a) => a && a.id).list;
     },
 
     getArtisanById(id) {
-      const list = this.getArtisans();
-      if (!id) return list[0] || null;
-      return list.find((a) => a.id === id) || list[0] || null;
+      const raw = (window.RG_DATA && window.RG_DATA.artisans) || [];
+      const c = syncSimpleCache('artisans', raw, (a) => a && a.id);
+      if (!id) return c.list[0] || null;
+      return c.byId.get(id) || c.list[0] || null;
     },
 
     getRegions() {
-      const list = (window.RG_DATA && window.RG_DATA.regions) || [];
-      return Array.isArray(list) ? list.map(sanitizeRecord) : [];
+      const raw = (window.RG_DATA && window.RG_DATA.regions) || [];
+      return syncSimpleCache('regions', raw, (r) => r && r.id && r.id.toLowerCase()).list;
     },
 
     getRegionById(id) {
-      const list = this.getRegions();
-      if (!id) return list[0] || null;
-      return list.find((r) => r.id.toLowerCase() === String(id).toLowerCase()) || list[0] || null;
+      const raw = (window.RG_DATA && window.RG_DATA.regions) || [];
+      const c = syncSimpleCache('regions', raw, (r) => r && r.id && r.id.toLowerCase());
+      if (!id) return c.list[0] || null;
+      return c.byId.get(String(id).toLowerCase()) || c.list[0] || null;
     },
 
     getReviews(productId) {
-      const list = (window.RG_DATA && window.RG_DATA.reviews) || [];
-      if (!productId) return list;
-      const filtered = list.filter((r) => String(r.productId) === String(productId));
-      return filtered.length ? filtered : list.slice(0, 4);
+      const raw = (window.RG_DATA && window.RG_DATA.reviews) || [];
+      if (!Array.isArray(raw)) return [];
+      if (_cache.reviews.ref !== raw || _cache.reviews.len !== raw.length) {
+        const list = raw.map(sanitizeRecord);
+        const byProduct = new Map();
+        for (let i = 0; i < list.length; i++) {
+          const rev = list[i];
+          const pid = String(rev.productId || '');
+          if (!byProduct.has(pid)) byProduct.set(pid, []);
+          byProduct.get(pid).push(rev);
+        }
+        _cache.reviews = { ref: raw, len: raw.length, list, byProduct };
+      }
+      if (!productId) return _cache.reviews.list;
+      const filtered = _cache.reviews.byProduct.get(String(productId));
+      return filtered && filtered.length ? filtered : _cache.reviews.list.slice(0, 4);
     },
 
     getJournalPosts() {
-      const list = (window.RG_DATA && window.RG_DATA.journal) || [];
-      return Array.isArray(list) ? list.map(sanitizeRecord) : [];
+      const raw = (window.RG_DATA && window.RG_DATA.journal) || [];
+      return syncSimpleCache('journal', raw, (j) => j && j.id).list;
     },
 
     getJournalPostById(id) {
-      const list = this.getJournalPosts();
-      if (!id) return list[0] || null;
-      return list.find((j) => j.id === id) || list[0] || null;
+      const raw = (window.RG_DATA && window.RG_DATA.journal) || [];
+      const c = syncSimpleCache('journal', raw, (j) => j && j.id);
+      if (!id) return c.list[0] || null;
+      return c.byId.get(id) || c.list[0] || null;
     },
 
     formatPKR(amount) {

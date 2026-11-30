@@ -18,6 +18,12 @@
       const container = document.getElementById('rg-account-container');
       if (!container) return;
 
+      this.restoreSession();
+      this.renderOrders();
+
+      if (container.dataset.rgBound === '1') return;
+      container.dataset.rgBound = '1';
+
       const tabList = container.querySelector('.woocommerce-MyAccount-navigation ul');
       if (tabList) tabList.setAttribute('role', 'tablist');
 
@@ -71,8 +77,6 @@
         });
       });
 
-      this.restoreSession();
-      this.renderOrders();
       this.bindAuthDemo();
       this.bindOrderTracker();
     },
@@ -91,7 +95,7 @@
           const nameInput = document.getElementById('demo_name');
           if (nameInput && !nameInput.value) nameInput.value = safeName;
         }
-      } catch (e) {}
+      } catch (e) { }
     },
 
     renderOrders() {
@@ -105,7 +109,7 @@
           <tr>
             <td><strong>RG-202647</strong></td>
             <td>2026-10-18</td>
-            <td><span class="rg-badge rg-badge--verified">Quality Checked</span></td>
+            <td><span class="rg-text-sm">Quality Checked</span></td>
             <td>PKR 6,800 (2 items)</td>
             <td><a href="order-confirmation.html?order=RG-202647" class="rg-btn rg-btn--outline rg-btn--sm">View Receipt</a></td>
           </tr>
@@ -117,7 +121,7 @@
         <tr>
           <td><strong>${escHtml(o.orderNumber)}</strong></td>
           <td>${escHtml(o.date)}</td>
-          <td><span class="rg-badge rg-badge--verified">${escHtml(o.status)}</span></td>
+          <td><span class="rg-text-sm">${escHtml(o.status)}</span></td>
           <td>${fmt(o && o.summary ? o.summary.total : 0)}</td>
           <td><a href="order-confirmation.html?order=${encodeURIComponent(o.orderNumber || '')}" class="rg-btn rg-btn--outline rg-btn--sm">View Receipt</a></td>
         </tr>
@@ -134,7 +138,7 @@
         try {
           window.localStorage.removeItem(USER_KEY);
           window.sessionStorage.setItem(USER_KEY, JSON.stringify({ name }));
-        } catch (err) {}
+        } catch (err) { }
         const greeting = document.getElementById('rg-account-greeting');
         if (greeting) greeting.textContent = `Welcome back, ${name}. Ready to track your orders and rewards.`;
         window.RG.ui.toast(`Signed in as ${name}.`);

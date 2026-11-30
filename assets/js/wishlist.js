@@ -19,10 +19,11 @@
   function saveList(key, arr) {
     try {
       window.localStorage.setItem(key, JSON.stringify(arr));
-    } catch (e) {}
+    } catch (e) { }
   }
 
   let wishlistIds = loadList(WL_KEY);
+  let wishlistSet = new Set(wishlistIds.map((x) => Number(x)));
   let recentIds = loadList(RV_KEY);
 
   const RGWishlist = {
@@ -32,20 +33,23 @@
 
     getProducts() {
       const all = window.RG.data.getProducts();
-      return wishlistIds.map((id) => all.find((p) => Number(p.id) === Number(id))).filter(Boolean);
+      const map = new Map(all.map((p) => [Number(p.id), p]));
+      return wishlistIds.map((id) => map.get(Number(id))).filter(Boolean);
     },
 
     has(productId) {
-      return wishlistIds.includes(Number(productId));
+      return wishlistSet.has(Number(productId));
     },
 
     toggle(productId) {
       const id = Number(productId);
-      const exists = this.has(id);
+      const exists = wishlistSet.has(id);
       if (exists) {
-        wishlistIds = wishlistIds.filter((item) => item !== id);
+        wishlistIds = wishlistIds.filter((item) => Number(item) !== id);
+        wishlistSet.delete(id);
       } else {
         wishlistIds.push(id);
+        wishlistSet.add(id);
       }
       saveList(WL_KEY, wishlistIds);
       window.dispatchEvent(new CustomEvent('rg:wishlist:updated', { detail: { ids: wishlistIds, added: !exists, productId: id } }));
@@ -61,9 +65,10 @@
 
     getRecentlyViewed(excludeId) {
       const all = window.RG.data.getProducts();
+      const map = new Map(all.map((p) => [Number(p.id), p]));
       return recentIds
         .filter((id) => Number(id) !== Number(excludeId))
-        .map((id) => all.find((p) => Number(p.id) === Number(id)))
+        .map((id) => map.get(Number(id)))
         .filter(Boolean);
     }
   };
@@ -71,6 +76,7 @@
   window.addEventListener('storage', (e) => {
     if (e.key === WL_KEY) {
       wishlistIds = loadList(WL_KEY);
+      wishlistSet = new Set(wishlistIds.map((x) => Number(x)));
       window.dispatchEvent(new CustomEvent('rg:wishlist:updated', { detail: { ids: wishlistIds } }));
     }
   });

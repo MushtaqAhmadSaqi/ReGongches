@@ -290,22 +290,51 @@
 
   if (!stage || !rail || !overlay) return;
 
+  const prefersReducedMotion = Boolean(
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+
+  // Sync catalog pricing/titles when RG.data is present
+  if (window.RG && window.RG.data && typeof window.RG.data.getProducts === 'function') {
+    const allProds = window.RG.data.getProducts();
+    const fmt = window.RG.data.formatPKR;
+    SR_PRODUCTS.forEach((item) => {
+      const nameLower = String(item.name || '').toLowerCase();
+      const hit = allProds.find((pr) => pr.name.toLowerCase().includes(nameLower) || nameLower.includes(pr.name.toLowerCase()));
+      if (hit) {
+        item.name = hit.name;
+        if (fmt) item.price = fmt(hit.sale_price || hit.price);
+        item.href = 'product.html?id=' + encodeURIComponent(hit.id);
+      }
+    });
+  }
+
   // Render progress dots (20 total, distinct style for the 8 main)
+  const dotsFrag = document.createDocumentFragment();
   SR_PRODUCTS.forEach((p, i) => {
-    const dot = document.createElement('div');
+    const dot = document.createElement('button');
+    dot.type = 'button';
     dot.className = 'sr-dot' + (p.isMain ? ' is-main' : '') + (i === 6 ? ' is-active' : '');
     dot.title = p.craft + ': ' + p.name;
+    dot.setAttribute('aria-label', 'Jump to ' + p.name);
     dot.addEventListener('click', () => {
       const items = rail.querySelectorAll('.sr-item');
       if (items[i]) {
         const maxScroll = rail.scrollWidth - rail.clientWidth;
         const target = items[i].offsetLeft - rail.clientWidth / 2 + items[i].offsetWidth / 2;
         targetScroll = Math.max(0, Math.min(maxScroll, target));
+        if (prefersReducedMotion) {
+          currentScroll = targetScroll;
+          rail.scrollLeft = targetScroll;
+        } else {
+          scheduleAnim();
+        }
         setActiveProduct(p, i);
       }
     });
-    if (dotsContainer) dotsContainer.appendChild(dot);
+    if (dotsContainer) dotsFrag.appendChild(dot);
   });
+  if (dotsContainer) dotsContainer.appendChild(dotsFrag);
 
   function setActiveDot(index) {
     if (!dotsContainer) return;
@@ -317,12 +346,13 @@
     if (activeName) activeName.textContent = p.craft + ' — ' + p.name;
     if (activePrice) activePrice.textContent = p.price;
     if (hint) {
-      hint.textContent = p.region + ' · Piece ' + (index + 1) + ' of ' + SR_PRODUCTS.length + ' · Click to inspect';
+      hint.textContent = p.region + ' · Piece ' + (index + 1) + ' of ' + SR_PRODUCTS.length + ' · Select to inspect';
     }
     setActiveDot(index);
   }
 
-  // Render hanging garments on the rail
+  // Render hanging garments on the rail via DocumentFragment
+  const railFrag = document.createDocumentFragment();
   SR_PRODUCTS.forEach((p, idx) => {
     const item = document.createElement('div');
     item.className = 'sr-item' + (p.isMain ? ' is-main-craft' : '');
@@ -330,7 +360,6 @@
     item.setAttribute('tabindex', '0');
     item.setAttribute('aria-label', p.craft + ': ' + p.name + ', ' + p.price);
 
-    // SVG hanger hook & wire
     item.innerHTML = `
       <svg class="sr-item__hanger" viewBox="0 0 52 38" fill="none" aria-hidden="true">
         <path d="M26,14 C26,5 29,1 32,1 C35,1 36,4 35,7 C33.5,11 26,15 26,19" stroke="#B8913A" stroke-width="2.5" stroke-linecap="round" fill="none"/>
@@ -340,8 +369,8 @@
       <div class="sr-item__card">
         <div class="sr-item__img-wrap">
           ${p.img
-            ? `<img src="${escHtml(p.img)}" alt="${escHtml(p.name)}" class="sr-item__img" loading="lazy" width="110" height="156">`
-            : `<div class="rg-media-pending rg-media-pending--thumb" aria-label="${escHtml(p.name)} — Photo pending"><span class="rg-media-pending__icon" aria-hidden="true"><svg width="16" height="16"><use href="#icon-sparkles"></use></svg></span></div>`}
+        ? `<img src="${escHtml(p.img)}" alt="${escHtml(p.name)}" class="sr-item__img" loading="lazy" width="110" height="156">`
+        : `<div class="rg-media-pending rg-media-pending--thumb" aria-label="${escHtml(p.name)} — Photo pending"><span class="rg-media-pending__icon" aria-hidden="true"><svg width="16" height="16"><use href="#icon-sparkles"></use></svg></span></div>`}
         </div>
         <div class="sr-item__craft-tag" title="${escHtml(p.craft)}">${escHtml(p.craft)}</div>
       </div>
@@ -362,15 +391,28 @@
       }
     });
 
-    rail.appendChild(item);
+    railFrag.appendChild(item);
   });
+  rail.appendChild(railFrag);
 
-  // ── Physics & Cursor Smooth Motion Engine ────────────────────────
+  // ── Physics & Cursor Smooth Motion Engine (Idle-Pausing rAF) ────
   let currentScroll = 0;
   let targetScroll = 0;
   let mainCenterScroll = 0;
   let isDragging = false;
   let hasInitialized = false;
+  let animRafId = null;
+  let isStageVisible = true;
+
+  if ('IntersectionObserver' in window) {
+    const visObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        isStageVisible = entry.isIntersecting;
+        if (isStageVisible && !document.hidden) scheduleAnim();
+      });
+    }, { threshold: 0.05 });
+    visObserver.observe(stage);
+  }
 
   function calcMainCenterScroll() {
     const items = rail.querySelectorAll('.sr-item');
@@ -401,242 +443,279 @@
   window.addEventListener('resize', () => {
     calcMainCenterScroll();
     targetScroll = mainCenterScroll;
-  });
+  if (!prefersReducedMotion) scheduleAnim();
+}, { passive: true });
 
-  setTimeout(() => {
-    if (!hasInitialized || rail.scrollLeft === 0) {
-      initPosition();
-    }
-  }, 300);
-
-  function animateRail() {
-    if (!isDragging) {
-      const diff = targetScroll - currentScroll;
-      if (Math.abs(diff) > 0.25) {
-        currentScroll += diff * 0.075;
-        rail.scrollLeft = currentScroll;
-      }
-    } else {
-      currentScroll = rail.scrollLeft;
-      targetScroll = rail.scrollLeft;
-    }
-    requestAnimationFrame(animateRail);
+setTimeout(() => {
+  if (!hasInitialized || rail.scrollLeft === 0) {
+    initPosition();
   }
-  requestAnimationFrame(animateRail);
+}, 300);
 
-  stage.addEventListener('mousemove', (e) => {
-    if (isDragging) return;
-    if (window.matchMedia('(hover: none)').matches) return;
-
-    const rect = stage.getBoundingClientRect();
-    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-    const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
-
-    if (ratio >= 0.38 && ratio <= 0.62) {
-      targetScroll = mainCenterScroll;
-    } else if (ratio < 0.38) {
-      const norm = ratio / 0.38;
-      const eased = Math.pow(norm, 1.3);
-      targetScroll = mainCenterScroll * eased;
-    } else {
-      const norm = (ratio - 0.62) / 0.38;
-      const eased = Math.pow(norm, 1.3);
-      targetScroll = mainCenterScroll + (maxScroll - mainCenterScroll) * eased;
+function animateRail() {
+  animRafId = null;
+  if (document.hidden || !isStageVisible || prefersReducedMotion) return;
+  if (!isDragging) {
+    const diff = targetScroll - currentScroll;
+    if (Math.abs(diff) > 0.25) {
+      currentScroll += diff * 0.085;
+      rail.scrollLeft = currentScroll;
+      animRafId = requestAnimationFrame(animateRail);
+    } else if (diff !== 0) {
+      currentScroll = targetScroll;
+      rail.scrollLeft = currentScroll;
     }
-  });
-
-  stage.addEventListener('mouseleave', () => {
-    if (!isDragging) {
-      targetScroll = mainCenterScroll;
-    }
-  });
-
-  let isDown = false;
-  let startX;
-  let scrollLeftVal;
-
-  rail.addEventListener('mousedown', (e) => {
-    isDown = true;
-    isDragging = false;
-    rail.classList.add('is-dragging');
-    startX = e.pageX - rail.offsetLeft;
-    scrollLeftVal = rail.scrollLeft;
-  });
-
-  window.addEventListener('mouseup', () => {
-    if (!isDown) return;
-    isDown = false;
-    rail.classList.remove('is-dragging');
-    setTimeout(() => {
-      isDragging = false;
-    }, 60);
-  });
-
-  rail.addEventListener('mousemove', (e) => {
-    if (!isDown) return;
-    e.preventDefault();
-    const x = e.pageX - rail.offsetLeft;
-    const walk = (x - startX) * 1.5;
-    if (Math.abs(walk) > 4) isDragging = true;
-    rail.scrollLeft = scrollLeftVal - walk;
+  } else {
     currentScroll = rail.scrollLeft;
     targetScroll = rail.scrollLeft;
+  }
+}
+
+function scheduleAnim() {
+  if (prefersReducedMotion || document.hidden || !isStageVisible) return;
+  if (animRafId === null) {
+    animRafId = requestAnimationFrame(animateRail);
+  }
+}
+
+stage.addEventListener('mousemove', (e) => {
+  if (isDragging || prefersReducedMotion) return;
+  if (window.matchMedia('(hover: none)').matches) return;
+
+  const rect = stage.getBoundingClientRect();
+  const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+  const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
+
+  if (ratio >= 0.38 && ratio <= 0.62) {
+    targetScroll = mainCenterScroll;
+  } else if (ratio < 0.38) {
+    const norm = ratio / 0.38;
+    const eased = Math.pow(norm, 1.3);
+    targetScroll = mainCenterScroll * eased;
+  } else {
+    const norm = (ratio - 0.62) / 0.38;
+    const eased = Math.pow(norm, 1.3);
+    targetScroll = mainCenterScroll + (maxScroll - mainCenterScroll) * eased;
+  }
+  scheduleAnim();
+});
+
+stage.addEventListener('mouseleave', () => {
+    if (!isDragging && !prefersReducedMotion) {
+      targetScroll = mainCenterScroll;
+      scheduleAnim();
+    }
   });
 
-  rail.addEventListener(
-    'wheel',
-    (e) => {
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      e.preventDefault();
-      const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
-      targetScroll = Math.max(0, Math.min(maxScroll, targetScroll + e.deltaY * 0.9));
-    },
-    { passive: false }
+let isDown = false;
+let startX;
+let scrollLeftVal;
+
+rail.addEventListener('mousedown', (e) => {
+  isDown = true;
+  isDragging = false;
+  rail.classList.add('is-dragging');
+  startX = e.pageX - rail.offsetLeft;
+  scrollLeftVal = rail.scrollLeft;
+});
+
+window.addEventListener('mouseup', () => {
+  if (!isDown) return;
+  isDown = false;
+  rail.classList.remove('is-dragging');
+  setTimeout(() => {
+    isDragging = false;
+  }, 60);
+});
+
+rail.addEventListener('mousemove', (e) => {
+  if (!isDown) return;
+  e.preventDefault();
+  const x = e.pageX - rail.offsetLeft;
+  const walk = (x - startX) * 1.5;
+  if (Math.abs(walk) > 4) isDragging = true;
+  rail.scrollLeft = scrollLeftVal - walk;
+  currentScroll = rail.scrollLeft;
+  targetScroll = rail.scrollLeft;
+});
+
+rail.addEventListener(
+  'wheel',
+  (e) => {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
+    targetScroll = Math.max(0, Math.min(maxScroll, targetScroll + e.deltaY * 0.9));
+    if (prefersReducedMotion) {
+      currentScroll = targetScroll;
+      rail.scrollLeft = targetScroll;
+    } else {
+      scheduleAnim();
+    }
+  },
+  { passive: false }
+);
+
+// Quick View modal
+const qvImg = document.getElementById('sr-qv-img');
+const qvOriginNote = document.getElementById('sr-qv-origin-note');
+const qvName = document.getElementById('sr-qv-name');
+const qvPrice = document.getElementById('sr-qv-price');
+const qvDesc = document.getElementById('sr-qv-desc');
+const qvRegion = document.getElementById('sr-qv-region');
+const qvCounter = document.getElementById('sr-qv-counter');
+const qvSizes = document.getElementById('sr-qv-sizes');
+const qvProductLabel = document.getElementById('sr-qv-product-label');
+const qvProductLink = document.getElementById('sr-qv-product-link');
+const qvAtc = document.getElementById('sr-qv-atc');
+let activeQvProduct = null;
+let lastQvTrigger = null;
+
+function setQvView(viewMode) {
+  const isOrigin = viewMode === 'origin';
+  if (qvImg) qvImg.hidden = isOrigin;
+  if (qvOriginNote) qvOriginNote.hidden = !isOrigin;
+  document.querySelectorAll('[data-qv-view]').forEach((t) => {
+    const match = t.getAttribute('data-qv-view') === viewMode;
+    t.classList.toggle('is-active', match);
+    t.setAttribute('aria-selected', String(match));
+  });
+}
+
+function findCatalogMatch(srItem) {
+  if (!window.RG || !window.RG.data || !window.RG.data.getProducts) return null;
+  const all = window.RG.data.getProducts();
+  const nameLower = String(srItem.name || '').toLowerCase();
+  return (
+    all.find((p) => p.name.toLowerCase().includes(nameLower) || nameLower.includes(p.name.toLowerCase())) ||
+    all.find((p) => p.categories.some((c) => c.toLowerCase() === String(srItem.craft || '').toLowerCase())) ||
+    all[0]
   );
+}
 
-  // Quick View modal
-  const qvImg = document.getElementById('sr-qv-img');
-  const qvOriginNote = document.getElementById('sr-qv-origin-note');
-  const qvName = document.getElementById('sr-qv-name');
-  const qvPrice = document.getElementById('sr-qv-price');
-  const qvDesc = document.getElementById('sr-qv-desc');
-  const qvRegion = document.getElementById('sr-qv-region');
-  const qvCounter = document.getElementById('sr-qv-counter');
-  const qvSizes = document.getElementById('sr-qv-sizes');
-  const qvProductLabel = document.getElementById('sr-qv-product-label');
-  const qvProductLink = document.getElementById('sr-qv-product-link');
-  const qvAtc = document.getElementById('sr-qv-atc');
-  let activeQvProduct = null;
-  let lastQvTrigger = null;
+function openQuickView(p, idx) {
+  activeQvProduct = p;
+  lastQvTrigger = document.activeElement;
+  if (qvImg) {
+    if (p.img) {
+      qvImg.hidden = false;
+      qvImg.src = p.img;
+      qvImg.alt = p.name;
+    } else {
+      qvImg.hidden = true;
+      qvImg.removeAttribute('src');
+    }
+  }
+  if (qvName) qvName.textContent = p.name;
+  if (qvPrice) qvPrice.textContent = p.price;
+  if (qvDesc) qvDesc.textContent = p.desc;
+  if (qvRegion) qvRegion.textContent = p.region + ' · ' + p.craft;
+  if (qvCounter) {
+    qvCounter.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(SR_PRODUCTS.length).padStart(2, '0');
+  }
+  if (qvProductLabel) qvProductLabel.textContent = p.craft;
+  if (qvOriginNote) {
+    qvOriginNote.innerHTML = `<div class="rg-stack-sm"><strong class="rg-modal__title">${escHtml(p.region)} · ${escHtml(p.craft)}</strong><span>${escHtml(p.desc)}</span><div class="rg-cap-rec">Handcrafted mountain provenance · Size range: ${escHtml(p.sizes.join(', '))}</div></div>`;
+  }
+  setQvView('front');
 
-  function setQvView(viewMode) {
-    const isOrigin = viewMode === 'origin';
-    if (qvImg) qvImg.hidden = isOrigin;
-    if (qvOriginNote) qvOriginNote.hidden = !isOrigin;
-    document.querySelectorAll('[data-qv-view]').forEach((t) => {
-      const match = t.getAttribute('data-qv-view') === viewMode;
-      t.classList.toggle('is-active', match);
-      t.setAttribute('aria-selected', String(match));
-    });
+  const matched = findCatalogMatch(p);
+  if (qvProductLink) {
+    qvProductLink.href = matched ? `product.html?id=${encodeURIComponent(matched.id)}` : p.href;
+    qvProductLink.textContent = matched ? 'View Full Piece →' : 'Explore ' + p.craft + ' →';
   }
 
-  function findCatalogMatch(srItem) {
-    if (!window.RG || !window.RG.data || !window.RG.data.getProducts) return null;
-    const all = window.RG.data.getProducts();
-    const nameLower = String(srItem.name || '').toLowerCase();
-    return (
-      all.find((p) => p.name.toLowerCase().includes(nameLower) || nameLower.includes(p.name.toLowerCase())) ||
-      all.find((p) => p.categories.some((c) => c.toLowerCase() === String(srItem.craft || '').toLowerCase())) ||
-      all[0]
-    );
-  }
-
-  function openQuickView(p, idx) {
-    activeQvProduct = p;
-    lastQvTrigger = document.activeElement;
-    if (qvImg) {
-      if (p.img) {
-        qvImg.hidden = false;
-        qvImg.src = p.img;
-        qvImg.alt = p.name;
-      } else {
-        qvImg.hidden = true;
-        qvImg.removeAttribute('src');
-      }
-    }
-    if (qvName) qvName.textContent = p.name;
-    if (qvPrice) qvPrice.textContent = p.price;
-    if (qvDesc) qvDesc.textContent = p.desc;
-    if (qvRegion) qvRegion.textContent = p.region + ' · ' + p.craft;
-    if (qvCounter) {
-      qvCounter.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(SR_PRODUCTS.length).padStart(2, '0');
-    }
-    if (qvProductLabel) qvProductLabel.textContent = p.craft;
-    if (qvOriginNote) {
-      qvOriginNote.innerHTML = `<strong style="display:block;color:var(--text-primary);margin-bottom:6px;">${escHtml(p.region)} · ${escHtml(p.craft)}</strong><span>${escHtml(p.desc)}</span><div style="margin-top:10px;font-size:12px;color:var(--brand-accent-text);">Handcrafted mountain provenance · Size range: ${escHtml(p.sizes.join(', '))}</div>`;
-    }
-    setQvView('front');
-
-    const matched = findCatalogMatch(p);
-    if (qvProductLink) {
-      qvProductLink.href = matched ? `product.html?id=${encodeURIComponent(matched.id)}` : p.href;
-      qvProductLink.textContent = matched ? 'View Full Piece →' : 'Explore ' + p.craft + ' →';
-    }
-
-    if (qvSizes) {
-      qvSizes.innerHTML = '';
-      p.sizes.forEach((s) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'sr-qv__size-btn' + (s === p.defaultSize ? ' is-selected' : '');
-        btn.dataset.size = s;
-        btn.textContent = s;
-        btn.addEventListener('click', () => {
-          qvSizes.querySelectorAll('.sr-qv__size-btn').forEach((b) => b.classList.remove('is-selected'));
-          btn.classList.add('is-selected');
-        });
-        qvSizes.appendChild(btn);
+  if (qvSizes) {
+    qvSizes.innerHTML = '';
+    p.sizes.forEach((s) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sr-qv__size-btn' + (s === p.defaultSize ? ' is-selected' : '');
+      btn.dataset.size = s;
+      btn.textContent = s;
+      btn.addEventListener('click', () => {
+        qvSizes.querySelectorAll('.sr-qv__size-btn').forEach((b) => b.classList.remove('is-selected'));
+        btn.classList.add('is-selected');
       });
-    }
-
-    overlay.classList.add('is-open');
-    overlay.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    setTimeout(() => {
-      const closeEl = document.getElementById('sr-qv-close');
-      if (closeEl) closeEl.focus({ preventScroll: true });
-    }, 50);
-  }
-
-  function closeQuickView() {
-    if (!overlay.classList.contains('is-open')) return;
-    overlay.classList.remove('is-open');
-    overlay.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    if (lastQvTrigger && document.contains(lastQvTrigger) && typeof lastQvTrigger.focus === 'function') {
-      lastQvTrigger.focus({ preventScroll: true });
-    }
-    lastQvTrigger = null;
-  }
-
-  const qvClose = document.getElementById('sr-qv-close');
-  if (qvClose) qvClose.addEventListener('click', closeQuickView);
-  overlay.addEventListener('click', (e) => {
-    if (e.target === overlay) closeQuickView();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && overlay.classList.contains('is-open')) closeQuickView();
-  });
-
-  document.querySelectorAll('[data-qv-view]').forEach((tab) => {
-    tab.addEventListener('click', () => {
-      setQvView(tab.getAttribute('data-qv-view') || 'front');
+      qvSizes.appendChild(btn);
     });
-  });
+  }
 
-  if (qvAtc) {
-    qvAtc.addEventListener('click', () => {
-      const sel = qvSizes ? qvSizes.querySelector('.is-selected') : null;
-      if (!sel) {
-        qvAtc.textContent = 'Please select a size';
-        return;
-      }
-      if (activeQvProduct && window.RG && window.RG.cart) {
-        const matched = findCatalogMatch(activeQvProduct);
-        if (matched) {
-          window.RG.cart.addItem(matched.id, 1, { size: sel.dataset.size });
-          if (window.RG.ui && window.RG.ui.toast) {
-            window.RG.ui.toast(`Added to your cart: ${matched.name} (${sel.dataset.size})`, { viewCart: true });
-          }
+  overlay.classList.add('is-open');
+  overlay.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => {
+    const closeEl = document.getElementById('sr-qv-close');
+    if (closeEl) closeEl.focus({ preventScroll: true });
+  }, 50);
+}
+
+function closeQuickView() {
+  if (!overlay.classList.contains('is-open')) return;
+  overlay.classList.remove('is-open');
+  overlay.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  if (lastQvTrigger && document.contains(lastQvTrigger) && typeof lastQvTrigger.focus === 'function') {
+    lastQvTrigger.focus({ preventScroll: true });
+  }
+  lastQvTrigger = null;
+}
+
+const qvClose = document.getElementById('sr-qv-close');
+if (qvClose) qvClose.addEventListener('click', closeQuickView);
+overlay.addEventListener('click', (e) => {
+  if (e.target === overlay) closeQuickView();
+});
+document.addEventListener('keydown', (e) => {
+  if (!overlay.classList.contains('is-open')) return;
+  if (e.key === 'Escape') {
+    closeQuickView();
+    return;
+  }
+  if (e.key === 'Tab') {
+    const focusables = overlay.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])');
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+});
+
+document.querySelectorAll('[data-qv-view]').forEach((tab) => {
+  tab.addEventListener('click', () => {
+    setQvView(tab.getAttribute('data-qv-view') || 'front');
+  });
+});
+
+if (qvAtc) {
+  qvAtc.addEventListener('click', () => {
+    const sel = qvSizes ? qvSizes.querySelector('.is-selected') : null;
+    if (!sel) {
+      qvAtc.textContent = 'Please select a size';
+      return;
+    }
+    if (activeQvProduct && window.RG && window.RG.cart) {
+      const matched = findCatalogMatch(activeQvProduct);
+      if (matched) {
+        window.RG.cart.addItem(matched.id, 1, { size: sel.dataset.size });
+        if (window.RG.ui && window.RG.ui.toast) {
+          window.RG.ui.toast(`Added to your cart: ${matched.name} (${sel.dataset.size})`, { viewCart: true });
         }
       }
-      qvAtc.innerHTML = '✓ Added to Cart';
-      qvAtc.style.background = 'var(--rg-success)';
-      setTimeout(() => {
-        qvAtc.innerHTML =
-          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg> Add to Cart';
-        qvAtc.style.background = '';
-      }, 2000);
-    });
-  }
-})();
+    }
+    qvAtc.innerHTML = '✓ Added to Cart';
+    qvAtc.style.background = 'var(--rg-success)';
+    setTimeout(() => {
+      qvAtc.innerHTML =
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg> Add to Cart';
+      qvAtc.style.background = '';
+    }, 2000);
+  });
+}
+}) ();

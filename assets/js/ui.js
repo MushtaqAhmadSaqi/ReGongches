@@ -21,6 +21,7 @@
   try {
     compareIds = JSON.parse(window.localStorage.getItem('rg_compare_v1') || '[]');
   } catch (e) { compareIds = []; }
+  let compareSet = new Set(compareIds.map(Number));
 
   function escHtml(str) {
     return String(str || '').replace(/[&<>"']/g, (ch) => ({
@@ -30,11 +31,16 @@
 
   function safeUrl(url, fallback = '#') {
     const raw = String(url || '').trim();
-    if (!raw) return fallback;
-    if (/^(https?:)?\/\//i.test(raw) || !/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(raw)) {
-      return raw;
+    if (!raw || raw.startsWith('//')) return fallback;
+    if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(raw)) {
+      return /^https?:/i.test(raw) || /^data:image\/(?:png|jpeg|jpg|webp|gif);/i.test(raw) ? raw : fallback;
     }
-    return fallback;
+    return raw;
+  }
+
+  function formatRating(val) {
+    const num = Number(val);
+    return Number.isFinite(num) ? num.toFixed(1) : '5.0';
   }
 
   const RGUI = {
@@ -57,51 +63,41 @@
     renderProductCard(product) {
       if (!product) return '';
       const fmt = window.RG.data.formatPKR;
-      const inWishlist = window.RG.wishlist && window.RG.wishlist.has(product.id);
-      const inCompare = compareIds.includes(Number(product.id));
+      const pid = Number(product.id);
+      const inWishlist = window.RG.wishlist && window.RG.wishlist.has(pid);
+      const inCompare = compareSet.has(pid);
       const images = Array.isArray(product.images) ? product.images.filter((im) => im && im.src) : [];
-      const hasImages = images.length > 0;
-      const hasSecondary = images.length > 1;
-      const img1 = hasImages ? images[0].src : '';
-      const img1Alt = (hasImages && images[0].alt) || product.name;
-      const img2 = hasSecondary ? images[1].src : '';
+      const img1 = images.length > 0 ? safeUrl(images[0].src, '') : '';
+      const img1Alt = (images.length > 0 && images[0].alt) || product.name;
+      const img2 = images.length > 1 ? safeUrl(images[1].src, '') : '';
+      const hasImages = Boolean(img1);
+      const hasSecondary = Boolean(img2);
 
-      const badges = [];
+      let statusHtml = '';
       if (product.sale_price && product.sale_price < product.regular_price) {
-        badges.push('<span class="onsale rg-badge rg-badge--sale">Sale</span>');
-      }
-      if (product.is_new) {
-        badges.push('<span class="rg-badge rg-badge--new">New</span>');
-      }
-      if (product.craft_type === 'handmade') {
-        badges.push('<span class="rg-badge rg-badge--handmade">Handmade</span>');
-      } else if (product.craft_type === 'hand-finished') {
-        badges.push('<span class="rg-badge rg-badge--hand-finished">Hand-finished</span>');
-      } else if (product.craft_type === 'machine-made') {
-        badges.push('<span class="rg-badge rg-badge--machine-made">Machine-made</span>');
-      }
-      if (product.availability === 'made-to-order') {
-        badges.push('<span class="rg-badge rg-badge--mto">Made to order</span>');
-      } else if (product.stock_quantity && product.stock_quantity <= 5) {
-        badges.push('<span class="rg-badge rg-badge--mto">Low stock</span>');
+        statusHtml = '<span class="rg-product-card__status rg-product-card__status--sale">Sale</span>';
+      } else if (product.availability === 'made-to-order') {
+        statusHtml = '<span class="rg-product-card__status">Made to order</span>';
       }
 
       const priceHtml = (product.sale_price && product.sale_price < product.regular_price)
-        ? `<span class="price"><del><span class="woocommerce-Price-amount amount">${fmt(product.regular_price)}</span></del> <ins><span class="woocommerce-Price-amount amount">${fmt(product.sale_price)}</span></ins></span>`
-        : `<span class="price"><span class="woocommerce-Price-amount amount">${fmt(product.price)}</span></span>`;
+        ? `<span class="price"><del><span class="woocommerce-Price-amount amount">${escHtml(fmt(product.regular_price))}</span></del> <ins><span class="woocommerce-Price-amount amount">${escHtml(fmt(product.sale_price))}</span></ins></span>`
+        : `<span class="price"><span class="woocommerce-Price-amount amount">${escHtml(fmt(product.price))}</span></span>`;
 
       const colours = (product.attributes && product.attributes.colour) || [];
       const swatchesHtml = colours.slice(0, 4).map((c, idx) => {
-        const hexMatch = c.match(/#[0-9A-Fa-f]{6}/);
-        const hex = hexMatch ? hexMatch[0] : (SWATCH_MAP[c] || '#7A1F2B');
-        const label = c.replace(/\s*\(#[0-9A-Fa-f]{6}\)/, '');
+        const hexMatch = String(c || '').match(/#[0-9A-Fa-f]{6}/);
+        const rawHex = hexMatch ? hexMatch[0] : (SWATCH_MAP[c] || '#7A1F2B');
+        const hex = /^#[0-9A-Fa-f]{6}$/.test(rawHex) ? rawHex : '#7A1F2B';
+        const label = String(c || '').replace(/\s*\(#[0-9A-Fa-f]{6}\)/, '');
         const matchedImg = images.find((im) => im.colour && im.colour.toLowerCase() === label.toLowerCase());
-        const swatchAttr = matchedImg ? `data-rg-card-swatch="${escHtml(matchedImg.src)}"` : '';
-        return `<button type="button" class="rg-swatch ${idx === 0 ? 'is-selected' : ''}" ${swatchAttr} style="background-color:${hex}" title="${escHtml(label)}" aria-label="Preview ${escHtml(label)}"></button>`;
+        const safeImg = matchedImg ? safeUrl(matchedImg.src, '') : '';
+        const swatchAttr = safeImg ? `data-rg-card-swatch="${escHtml(safeImg)}"` : '';
+        return `<button type="button" class="rg-swatch ${idx === 0 ? 'is-selected' : ''}" ${swatchAttr} style="--swatch-color:${escHtml(hex)}" title="${escHtml(label)}" aria-label="Preview ${escHtml(label)}"></button>`;
       }).join('');
 
       const stockUrgency = (product.stock_quantity && product.stock_quantity <= 5)
-        ? `<span class="rg-stock-urgency" title="Limited stock">⚡ Only ${product.stock_quantity} left</span>`
+        ? `<span class="rg-product-card__stock" title="Limited stock">Only ${Number(product.stock_quantity)} left</span>`
         : '';
 
       const cardVideoHtml = (hasImages && window.RG.productVideo)
@@ -116,49 +112,52 @@
         `
         : this.renderMediaPlaceholder(product, 'card');
 
+      const regionName = String(product.region || 'Gilgit-Baltistan');
+      const productUrl = `product.html?id=${encodeURIComponent(product.id)}`;
+
       return `
         <!-- WP PARTIAL: template-parts/content-product-card.php -->
-        <li class="product type-product status-publish instock" data-product-id="${product.id}">
+        <li class="product type-product status-publish instock" data-product-id="${escHtml(product.id)}">
           <div class="rg-product-card__media" data-rg-video-host>
-            <div class="rg-product-card__badges">${badges.join('')}</div>
-            <button type="button" class="rg-product-card__wishlist ${inWishlist ? 'is-active' : ''}" data-rg-wishlist-toggle="${product.id}" aria-label="Save ${escHtml(product.name)} to wishlist" aria-pressed="${inWishlist ? 'true' : 'false'}">
+            ${statusHtml}
+            <button type="button" class="rg-product-card__wishlist ${inWishlist ? 'is-active' : ''}" data-rg-wishlist-toggle="${escHtml(product.id)}" aria-label="Save ${escHtml(product.name)} to wishlist" aria-pressed="${inWishlist ? 'true' : 'false'}">
               <svg width="18" height="18" aria-hidden="true"><use href="#icon-heart"></use></svg>
             </button>
-            <a href="product.html?id=${product.id}" class="woocommerce-LoopProduct-link woocommerce-loop-product__link" style="display:block;width:100%;height:100%;">
+            <a href="${productUrl}" class="woocommerce-LoopProduct-link woocommerce-loop-product__link">
               ${mediaInnerHtml}
             </a>
             <div class="rg-product-card__actions">
-              <button type="button" class="rg-product-card__quickview" data-rg-quick-view="${product.id}" aria-label="Quick view of ${product.name}">
-                <svg width="13" height="13" aria-hidden="true"><use href="#icon-eye"></use></svg> Quick View
+              <button type="button" class="rg-product-card__quickview" data-rg-quick-view="${escHtml(product.id)}" aria-label="Quick view of ${escHtml(product.name)}">
+                <svg width="14" height="14" aria-hidden="true"><use href="#icon-eye"></use></svg> Quick View
               </button>
-              <button type="button" class="rg-product-card__quick-atc" data-rg-add-to-cart="${product.id}" aria-label="Add ${product.name} to bag">
-                <svg width="13" height="13" aria-hidden="true"><use href="#icon-bag"></use></svg> + Add
+              <button type="button" class="rg-product-card__quick-atc" data-rg-add-to-cart="${escHtml(product.id)}" aria-label="Add ${escHtml(product.name)} to bag">
+                <svg width="14" height="14" aria-hidden="true"><use href="#icon-bag"></use></svg> Add
               </button>
             </div>
           </div>
           <div class="rg-product-card__body">
             <div class="rg-product-card__meta">
-              <a href="region.html?region=${product.region.toLowerCase()}" class="rg-product-card__region">${product.region}</a>
+              <a href="region.html?region=${encodeURIComponent(regionName.toLowerCase())}" class="rg-product-card__region">${escHtml(regionName)}</a>
               ${stockUrgency}
-              <div class="star-rating" aria-label="Rated ${product.rating} out of 5">
-                <span>★ ${product.rating.toFixed(1)}</span>
-                <span style="color:var(--text-secondary);font-weight:400">(${product.review_count})</span>
+              <div class="star-rating" aria-label="Rated ${escHtml(formatRating(product.rating))} out of 5">
+                <span>★ ${escHtml(formatRating(product.rating))}</span>
+                <span class="rg-review-count">(${Number(product.review_count) || 0})</span>
               </div>
             </div>
             <h2 class="woocommerce-loop-product__title">
               <!-- WP: the_title() -->
-              <a href="product.html?id=${product.id}">${product.name}</a>
+              <a href="${productUrl}">${escHtml(product.name)}</a>
             </h2>
             <!-- WP: wc_price() -->
             ${priceHtml}
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-block-start:4px;">
+            <div class="rg-product-card__options">
               <div class="rg-swatches" aria-label="Available colours">${swatchesHtml}</div>
-              <label style="font-size:11px;color:var(--text-secondary);display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
-                <input type="checkbox" data-rg-compare-toggle="${product.id}" ${inCompare ? 'checked' : ''}> Compare
+              <label class="rg-compare-label">
+                <input type="checkbox" data-rg-compare-toggle="${escHtml(product.id)}" ${inCompare ? 'checked' : ''}> Compare
               </label>
             </div>
             <div class="rg-product-card__footer">
-              <button type="button" class="button add_to_cart_button" data-rg-add-to-cart="${product.id}">
+              <button type="button" class="button add_to_cart_button" data-rg-add-to-cart="${escHtml(product.id)}">
                 Add to Cart
               </button>
             </div>
@@ -170,25 +169,24 @@
     /* <!-- WP PARTIAL: template-parts/content-artisan-card.php --> */
     renderArtisanCard(artisan) {
       if (!artisan) return '';
+      const artUrl = `artisan.html?id=${encodeURIComponent(artisan.id)}`;
       return `
         <!-- WP PARTIAL: template-parts/content-artisan-card.php -->
-        <article class="post rg-artisan-card" style="background:var(--bg-elevated);border:1px solid var(--rg-border);border-radius:var(--radius-card);overflow:hidden;display:flex;flex-direction:column;">
-          <div style="display:flex;align-items:center;gap:var(--space-4);padding:var(--space-5);background:var(--bg-secondary);border-block-end:1px solid var(--rg-border);">
-            <img src="${artisan.avatar}" alt="${artisan.name}" width="76" height="76" loading="lazy" style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid var(--brand-accent);">
+        <article class="post rg-artisan-card">
+          <div class="rg-artisan-card__top">
+            <img src="${escHtml(safeUrl(artisan.avatar, ''))}" alt="${escHtml(artisan.name)}" width="72" height="72" loading="lazy" class="rg-artisan-card__avatar">
             <div>
-              <span class="rg-badge rg-badge--handmade" style="margin-block-end:4px;">${artisan.region}</span>
-              <h3 class="entry-title" style="font-size:var(--text-md);"><a href="artisan.html?id=${artisan.id}">${artisan.name}</a></h3>
-              <p style="font-size:var(--text-xs);color:var(--text-secondary);margin:0;">${artisan.craft}</p>
+              <span class="rg-artisan-card__region">${escHtml(artisan.region)}</span>
+              <h3 class="entry-title rg-artisan-card__title"><a href="${artUrl}">${escHtml(artisan.name)}</a></h3>
+              <p class="rg-artisan-card__craft">${escHtml(artisan.craft)}</p>
             </div>
           </div>
-          <div style="padding:var(--space-5);display:flex;flex-direction:column;flex:1;gap:var(--space-3);">
-            <blockquote style="font-style:italic;font-size:var(--text-sm);color:var(--text-primary);border-inline-start:3px solid var(--brand-accent);padding-inline-start:var(--space-3);">
-              "${artisan.quote}"
-            </blockquote>
-            <p style="font-size:var(--text-xs);color:var(--text-secondary);margin:0;">${artisan.shortBio}</p>
-            <div style="margin-block-start:auto;padding-block-start:var(--space-3);display:flex;align-items:center;justify-content:space-between;border-block-start:1px dashed var(--rg-border);">
-              <span style="font-size:11px;color:var(--text-secondary);">${artisan.permissionStatus}</span>
-              <a href="artisan.html?id=${artisan.id}" class="rg-btn rg-btn--outline rg-btn--sm">View Profile</a>
+          <div class="rg-artisan-card__body">
+            <blockquote class="rg-artisan-card__quote">"${escHtml(artisan.quote)}"</blockquote>
+            <p class="rg-text-sm">${escHtml(artisan.shortBio)}</p>
+            <div class="rg-artisan-card__footer">
+              <span class="rg-text-sm rg-text-muted">${escHtml(artisan.permissionStatus)}</span>
+              <a href="${artUrl}" class="rg-btn rg-btn--outline rg-btn--sm">View Profile</a>
             </div>
           </div>
         </article>
@@ -198,24 +196,25 @@
     /* <!-- WP PARTIAL: template-parts/content-journal-card.php --> */
     renderJournalCard(post) {
       if (!post) return '';
+      const postUrl = `journal-post.html?id=${encodeURIComponent(post.id)}`;
       return `
         <!-- WP PARTIAL: template-parts/content-journal-card.php -->
-        <article class="post rg-journal-card" style="background:var(--bg-elevated);border:1px solid var(--rg-border);border-radius:var(--radius-card);overflow:hidden;display:flex;flex-direction:column;">
-          <a href="journal-post.html?id=${post.id}" style="aspect-ratio:16/10;overflow:hidden;background:var(--bg-secondary);">
-            <img src="${post.image}" alt="${post.title}" width="640" height="400" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+        <article class="post rg-journal-card">
+          <a href="${postUrl}" class="rg-journal-card__media">
+            <img src="${escHtml(safeUrl(post.image, ''))}" alt="${escHtml(post.title)}" width="640" height="400" loading="lazy">
           </a>
-          <div style="padding:var(--space-5);display:flex;flex-direction:column;flex:1;gap:var(--space-2);">
-            <div style="display:flex;align-items:center;justify-content:space-between;font-size:var(--text-xs);color:var(--text-secondary);">
-              <span style="font-weight:700;color:var(--brand-secondary);text-transform:uppercase;">${post.category}</span>
-              <span>${post.readingTime} · ${post.date}</span>
+          <div class="rg-journal-card__body">
+            <div class="rg-flex-between rg-journal-card__meta">
+              <span>${escHtml(post.category)}</span>
+              <span>${escHtml(post.readingTime)} · ${escHtml(post.date)}</span>
             </div>
-            <h3 class="entry-title" style="font-size:var(--text-lg);margin-block:4px;">
+            <h3 class="entry-title rg-journal-card__title">
               <!-- WP: the_title() -->
-              <a href="journal-post.html?id=${post.id}">${post.title}</a>
+              <a href="${postUrl}">${escHtml(post.title)}</a>
             </h3>
-            <p style="font-size:var(--text-sm);color:var(--text-secondary);flex:1;">${post.excerpt}</p>
-            <a href="journal-post.html?id=${post.id}" class="rg-stitched-link" style="font-size:var(--text-sm);font-weight:600;color:var(--brand-primary);">
-              Read Story →
+            <p class="rg-journal-card__excerpt">${escHtml(post.excerpt)}</p>
+            <a href="${postUrl}" class="rg-stitched-link rg-journal-card__link">
+              Read Story
             </a>
           </div>
         </article>
@@ -225,28 +224,30 @@
     /* <!-- WP PARTIAL: template-parts/content-review-card.php --> */
     renderReviewCard(rev) {
       if (!rev) return '';
-      const stars = '★'.repeat(rev.rating) + '☆'.repeat(Math.max(0, 5 - rev.rating));
-      const helpful = rev.helpfulCount || 4;
+      const rating = Math.max(0, Math.min(5, Math.round(Number(rev.rating) || 5)));
+      const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+      const helpful = Number(rev.helpfulCount) || 4;
+      const safePhoto = rev.photo ? safeUrl(rev.photo, '') : '';
       return `
-        <!-- WP PARTIAL: template-parts/content-review-card.php (Sample placeholder review) -->
-        <article class="rg-review-card" data-review-rating="${rev.rating}" style="background:var(--bg-elevated);border:1px solid var(--rg-border);border-radius:var(--radius-card);padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-3);">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);">
-            <span class="star-rating" aria-label="${rev.rating} out of 5 stars">${stars}</span>
-            <span class="rg-badge rg-badge--hand-finished">${rev.source} · ${rev.date}</span>
+        <!-- WP PARTIAL: template-parts/content-review-card.php -->
+        <article class="rg-review-card" data-review-rating="${rating}">
+          <div class="rg-review-card__head">
+            <span class="star-rating" aria-label="${rating} out of 5 stars">${stars}</span>
+            <span class="rg-text-sm rg-text-muted">${escHtml(rev.source)} · ${escHtml(rev.date)}</span>
           </div>
-          <h4 style="font-size:var(--text-base);margin:0;">"${rev.title}"</h4>
-          <p style="font-size:var(--text-sm);color:var(--text-secondary);margin:0;flex:1;">${rev.comment}</p>
-          ${rev.photo ? `
-            <button type="button" data-rg-lightbox-img="${rev.photo}" style="align-self:flex-start;border-radius:6px;overflow:hidden;border:1px solid var(--rg-border);">
-              <img src="${rev.photo}" alt="Customer review photo" width="56" height="56" loading="lazy" style="width:56px;height:56px;object-fit:cover;">
+          <h3 class="rg-review-card__title">"${escHtml(rev.title)}"</h3>
+          <p class="rg-review-card__body">${escHtml(rev.comment)}</p>
+          ${safePhoto ? `
+            <button type="button" data-rg-lightbox-img="${escHtml(safePhoto)}" class="rg-review-photo-btn">
+              <img src="${escHtml(safePhoto)}" alt="Customer review photo" width="56" height="56" loading="lazy" class="rg-review-card__photo">
             </button>
           ` : ''}
-          <div style="display:flex;align-items:center;justify-content:space-between;font-size:var(--text-xs);padding-block-start:var(--space-3);border-block-start:1px dashed var(--rg-border);">
+          <div class="rg-review-card__foot">
             <div>
-              <strong>${rev.reviewer}</strong>
-              <span style="display:block;color:var(--rg-success);font-weight:600;">Fit: ${rev.fitScore}</span>
+              <strong>${escHtml(rev.reviewer)}</strong>
+              <span class="rg-review-card__fit">Fit: ${escHtml(rev.fitScore)}</span>
             </div>
-            <button type="button" class="rg-chip" data-rg-helpful-btn="${rev.id}">Helpful (${helpful})</button>
+            <button type="button" class="rg-chip" data-rg-helpful-btn="${escHtml(rev.id)}">Helpful (${helpful})</button>
           </div>
         </article>
       `;
@@ -266,8 +267,8 @@
       el.setAttribute('role', 'status');
       el.innerHTML = `
         <span>${escHtml(message)}</span>
-        ${options.viewCart ? '<a href="cart.html" class="rg-btn rg-btn--sm" style="background:var(--rg-antique-gold);color:#1A1A1A;min-height:30px;padding:4px 10px;">View cart</a>' : ''}
-        ${options.undo ? '<button type="button" class="rg-btn rg-btn--sm" style="background:var(--rg-antique-gold);color:#1A1A1A;min-height:30px;padding:4px 10px;" data-rg-toast-undo>Undo</button>' : ''}
+        ${options.viewCart ? '<a href="cart.html" class="rg-btn rg-btn--sm rg-toast__action">View cart</a>' : ''}
+        ${options.undo ? '<button type="button" class="rg-btn rg-btn--sm rg-toast__action" data-rg-toast-undo>Undo</button>' : ''}
         <button type="button" class="rg-toast__close" aria-label="Dismiss notification">✕</button>
       `;
       stack.appendChild(el);
@@ -304,7 +305,9 @@
         setTimeout(() => b.classList.remove('is-bouncing'), 400);
       });
       const dot = document.createElement('div');
-      dot.style.cssText = `position:fixed;left:${sRect.left + sRect.width / 2}px;top:${sRect.top + sRect.height / 2}px;width:18px;height:18px;border-radius:50%;background:var(--rg-heritage-maroon);border:2px solid var(--rg-antique-gold);z-index:2000;pointer-events:none;transition:transform 520ms cubic-bezier(0.22,1,0.36,1),opacity 520ms;`;
+      dot.className = 'rg-fly-dot';
+      dot.style.left = `${sRect.left + sRect.width / 2}px`;
+      dot.style.top = `${sRect.top + sRect.height / 2}px`;
       document.body.appendChild(dot);
       requestAnimationFrame(() => {
         const dx = cRect.left - sRect.left;
@@ -316,15 +319,17 @@
     },
 
     _syncCompareCheckboxes() {
+      compareSet = new Set(compareIds.map(Number));
       document.querySelectorAll('[data-rg-compare-toggle]').forEach((chk) => {
-        chk.checked = compareIds.includes(Number(chk.getAttribute('data-rg-compare-toggle')));
+        chk.checked = compareSet.has(Number(chk.getAttribute('data-rg-compare-toggle')));
       });
     },
 
     toggleCompare(productId) {
       const id = Number(productId);
-      if (compareIds.includes(id)) {
-        compareIds = compareIds.filter((x) => x !== id);
+      if (compareSet.has(id)) {
+        compareIds = compareIds.filter((x) => Number(x) !== id);
+        compareSet.delete(id);
       } else {
         if (compareIds.length >= 3) {
           this.toast('You can compare up to 3 pieces at a time.');
@@ -332,15 +337,17 @@
           return false;
         }
         compareIds.push(id);
+        compareSet.add(id);
       }
       try { window.localStorage.setItem('rg_compare_v1', JSON.stringify(compareIds)); } catch (e) {}
       this._syncCompareCheckboxes();
       this.renderCompareTray();
-      return compareIds.includes(id);
+      return compareSet.has(id);
     },
 
     clearCompare() {
       compareIds = [];
+      compareSet = new Set();
       try { window.localStorage.setItem('rg_compare_v1', '[]'); } catch (e) {}
       this._syncCompareCheckboxes();
       this.renderCompareTray();
@@ -362,17 +369,17 @@
       const items = compareIds.map((id) => window.RG.data.getProductById(id)).filter(Boolean);
       tray.classList.add('is-open');
       tray.innerHTML = `
-        <div class="rg-container" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
-          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-            <strong style="font-size:var(--text-xs);text-transform:uppercase;">Compare (${items.length}/3):</strong>
+        <div class="rg-container rg-compare-bar__inner">
+          <div class="rg-flex-wrap">
+            <strong class="rg-compare-bar__title">Compare (${items.length}/3):</strong>
             ${items.map((p) => `
               <span class="rg-chip">
-                ${p.name}
-                <button type="button" data-rg-compare-remove="${p.id}" aria-label="Remove ${p.name}">✕</button>
+                ${escHtml(p.name)}
+                <button type="button" data-rg-compare-remove="${escHtml(p.id)}" aria-label="Remove ${escHtml(p.name)}">✕</button>
               </span>
             `).join('')}
           </div>
-          <div style="display:flex;gap:8px;">
+          <div class="rg-flex-row">
             <button type="button" class="rg-btn rg-btn--primary rg-btn--sm" data-rg-open-compare-modal>Compare Side-by-Side</button>
             <button type="button" class="rg-btn rg-btn--outline rg-btn--sm" data-rg-clear-compare>Clear</button>
           </div>
@@ -388,24 +395,23 @@
       if (!modal || !body) return;
       const fmt = window.RG.data.formatPKR;
       body.innerHTML = `
-        <span class="rg-section__eyebrow">Side-by-Side Comparison</span>
-        <h2 style="margin-block-end:16px;">Compare Mountain Heritage Pieces</h2>
-        <div style="overflow-x:auto;">
+        <h2 class="rg-modal__title rg-mb-4">Compare Mountain Heritage Pieces</h2>
+        <div class="rg-table-scroll">
           <table class="shop_table cart">
             <thead>
               <tr>
                 <th>Attribute</th>
-                ${items.map((p) => `<th><a href="product.html?id=${p.id}">${p.name}</a></th>`).join('')}
+                ${items.map((p) => `<th><a href="product.html?id=${encodeURIComponent(p.id)}">${escHtml(p.name)}</a></th>`).join('')}
               </tr>
             </thead>
             <tbody>
-              <tr><td><strong>Price</strong></td>${items.map((p) => `<td>${fmt(p.price)}</td>`).join('')}</tr>
-              <tr><td><strong>Region / District</strong></td>${items.map((p) => `<td>${p.district || p.region}</td>`).join('')}</tr>
-              <tr><td><strong>Craft Type</strong></td>${items.map((p) => `<td><span class="rg-badge rg-badge--handmade">${p.craft_type}</span></td>`).join('')}</tr>
-              <tr><td><strong>Material</strong></td>${items.map((p) => `<td>${p.specs ? p.specs.material : ((p.attributes && p.attributes.material) || []).join(', ')}</td>`).join('')}</tr>
-              <tr><td><strong>Sizes</strong></td>${items.map((p) => `<td>${(p.attributes.size || []).join(', ')}</td>`).join('')}</tr>
-              <tr><td><strong>Time to Make</strong></td>${items.map((p) => `<td>${p.specs ? p.specs.technique : (p.time_to_make || 'Hand-loomed')}</td>`).join('')}</tr>
-              <tr><td><strong>Dispatch Window</strong></td>${items.map((p) => `<td>${p.dispatch_days ? p.dispatch_days.join('–') + ' days' : '1–2 days'}</td>`).join('')}</tr>
+              <tr><td><strong>Price</strong></td>${items.map((p) => `<td class="rg-tabular">${escHtml(fmt(p.sale_price || p.price))}</td>`).join('')}</tr>
+              <tr><td><strong>Region / District</strong></td>${items.map((p) => `<td>${escHtml(p.district || p.region)}</td>`).join('')}</tr>
+              <tr><td><strong>Craft Type</strong></td>${items.map((p) => `<td>${escHtml(p.craft_type)}</td>`).join('')}</tr>
+              <tr><td><strong>Material</strong></td>${items.map((p) => `<td>${escHtml(p.specs ? p.specs.material : ((p.attributes && p.attributes.material) || []).join(', '))}</td>`).join('')}</tr>
+              <tr><td><strong>Sizes</strong></td>${items.map((p) => `<td>${escHtml(((p.attributes && p.attributes.size) || []).join(', '))}</td>`).join('')}</tr>
+              <tr><td><strong>Time to Make</strong></td>${items.map((p) => `<td>${escHtml(p.specs ? p.specs.technique : (p.time_to_make || 'Hand-loomed'))}</td>`).join('')}</tr>
+              <tr><td><strong>Dispatch Window</strong></td>${items.map((p) => `<td>${escHtml(p.dispatch_days ? p.dispatch_days.join('–') + ' days' : '1–2 days')}</td>`).join('')}</tr>
             </tbody>
           </table>
         </div>
@@ -419,30 +425,28 @@
       if (!modal || !body) return;
 
       body.innerHTML = `
-        <span class="rg-section__eyebrow">Interactive Heritage Concierge</span>
-        <h2 style="margin-block-end:8px;">Mountain Gift Finder Quiz</h2>
-        <p style="font-size:var(--text-sm);color:var(--text-secondary);margin-block-end:16px;">
+        <h2 class="rg-modal__title rg-mb-4">Mountain Gift Finder Quiz</h2>
+        <p class="rg-text-sm rg-text-muted rg-mb-4">
           Answer four quick questions to discover three curated pieces from Gilgit-Baltistan.
         </p>
 
-        <!-- Animated Progress Bar -->
-        <div style="background:var(--bg-secondary);height:6px;border-radius:3px;overflow:hidden;margin-block-end:20px;">
-          <div id="rg-quiz-progress" style="width:25%;height:100%;background:linear-gradient(90deg, var(--brand-primary), var(--rg-antique-gold));transition:width 240ms ease;"></div>
+        <div class="rg-quiz-progress-track">
+          <div id="rg-quiz-progress" class="rg-quiz-progress-fill"></div>
         </div>
 
-        <form id="rg-gift-quiz-form" style="display:grid;gap:16px;">
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;">
+        <form id="rg-gift-quiz-form" class="rg-stack-md">
+          <div class="rg-quiz-grid">
             <div class="rg-form-row">
-              <label style="font-weight:700;">1. Who is this gift for?</label>
-              <select name="recipient" class="rg-quiz-field">
+              <label for="rg-quiz-recipient" class="rg-quiz-label">1. Who is this gift for?</label>
+              <select id="rg-quiz-recipient" name="recipient" class="rg-quiz-field">
                 <option value="him">Father, Brother, Groom or Friend</option>
                 <option value="her">Mother, Sister, Bride or Colleague</option>
                 <option value="guest">University Guest or Official Delegation</option>
               </select>
             </div>
             <div class="rg-form-row">
-              <label style="font-weight:700;">2. What is the occasion?</label>
-              <select name="occasion" class="rg-quiz-field">
+              <label for="rg-quiz-occasion" class="rg-quiz-label">2. What is the occasion?</label>
+              <select id="rg-quiz-occasion" name="occasion" class="rg-quiz-field">
                 <option value="Wedding">Wedding, Mehndi or Nikah</option>
                 <option value="Cultural event">University Cultural Day / Festival</option>
                 <option value="Winter">Winter Warmth &amp; Daily Wear</option>
@@ -450,28 +454,28 @@
               </select>
             </div>
             <div class="rg-form-row">
-              <label style="font-weight:700;">3. Target Budget?</label>
-              <select name="budget" class="rg-quiz-field">
+              <label for="rg-quiz-budget" class="rg-quiz-label">3. Target Budget?</label>
+              <select id="rg-quiz-budget" name="budget" class="rg-quiz-field">
                 <option value="3000">Gifts Under PKR 3,000</option>
                 <option value="6000">PKR 3,000 – PKR 6,000 (Mid-Range)</option>
                 <option value="25000">PKR 6,000+ (Ceremonial &amp; Luxury)</option>
               </select>
             </div>
             <div class="rg-form-row">
-              <label style="font-weight:700;">4. Aesthetic Style?</label>
-              <select name="style" class="rg-quiz-field">
+              <label for="rg-quiz-style" class="rg-quiz-label">4. Aesthetic Style?</label>
+              <select id="rg-quiz-style" name="style" class="rg-quiz-field">
                 <option value="traditional">Traditional Undyed Sheep Wool</option>
                 <option value="embroidered">Fine Silk-Thread Needlework</option>
                 <option value="everyday">Everyday Portable Keepsake</option>
               </select>
             </div>
           </div>
-          <button type="submit" class="rg-btn rg-btn--primary rg-btn--sm" style="justify-self:start;min-height:38px;">
-            Reveal 3 Recommended Gifts →
+          <button type="submit" class="rg-btn rg-btn--primary rg-btn--sm rg-quiz-submit">
+            Reveal 3 Recommended Gifts
           </button>
         </form>
 
-        <div id="rg-gift-quiz-results" style="margin-block-start:24px;"></div>
+        <div id="rg-gift-quiz-results" class="rg-mt-6"></div>
       `;
 
       const form = body.querySelector('#rg-gift-quiz-form');
@@ -524,15 +528,15 @@
 
           const topThree = matches.slice(0, 3);
           resBox.innerHTML = `
-            <h3 style="font-size:var(--text-md);margin-block-end:12px;">Top 3 Recommended Pieces for Your Selection:</h3>
-            <ul class="products" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;">
+            <h3 class="rg-mb-4">Top 3 Recommended Pieces for Your Selection</h3>
+            <ul class="products rg-quiz-results-grid">
               ${topThree.map((p) => this.renderProductCard(p)).join('')}
             </ul>
-            <div style="text-align:center;padding:16px;background:var(--bg-secondary);border-radius:var(--radius-card);margin-block-start:18px;">
-              <p style="font-size:var(--text-xs);color:var(--text-secondary);margin:0 0 10px;">
+            <div class="rg-quiz-cta-box">
+              <p class="rg-text-sm rg-text-muted rg-mb-4">
                 Looking for a ready-boxed ensemble with an authenticity card?
               </p>
-              <a href="gift-sets.html" class="rg-btn rg-btn--secondary rg-btn--sm">Build a Custom Heritage Gift Set →</a>
+              <a href="gift-sets.html" class="rg-btn rg-btn--secondary rg-btn--sm">Build a Custom Heritage Gift Set</a>
             </div>
           `;
           if (window.RG.productVideo) window.RG.productVideo.mount(resBox);
@@ -544,7 +548,7 @@
     openSizeGuideModal(type = 'cap') {
       const modal = document.getElementById('rg-size-guide-modal');
       if (!modal) return;
-      const tabs = modal.querySelectorAll('[data-size-tab]');
+      const tabs = Array.from(modal.querySelectorAll('[data-size-tab]'));
       const panels = modal.querySelectorAll('[data-size-panel]');
       const activeType = (type === 'none' || !type) ? 'cap' : type;
       tabs.forEach((t) => {
@@ -552,8 +556,26 @@
         const match = key === activeType;
         t.setAttribute('role', 'tab');
         t.setAttribute('aria-selected', String(match));
+        t.setAttribute('tabindex', match ? '0' : '-1');
         t.classList.toggle('rg-btn--primary', match);
         t.classList.toggle('rg-btn--outline', !match);
+        if (t.dataset.rgKeyBound !== '1') {
+          t.dataset.rgKeyBound = '1';
+          t.addEventListener('keydown', (e) => {
+            const idx = tabs.indexOf(t);
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+              e.preventDefault();
+              const next = tabs[(idx + 1) % tabs.length];
+              this.openSizeGuideModal(next.getAttribute('data-size-tab'));
+              next.focus();
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+              e.preventDefault();
+              const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+              this.openSizeGuideModal(prev.getAttribute('data-size-tab'));
+              prev.focus();
+            }
+          });
+        }
       });
       panels.forEach((p) => {
         p.setAttribute('role', 'tabpanel');
@@ -573,49 +595,50 @@
       const colours = (product.attributes && product.attributes.colour) || ['Default'];
       const qvImages = Array.isArray(product.images) ? product.images.filter((im) => im && im.src) : [];
       const qvHero = qvImages[0];
+      const qvHeroSrc = qvHero ? safeUrl(qvHero.src, '') : '';
       const qvVideoSpec = window.RG.productVideo ? window.RG.productVideo.getVideoSpec(product) : product.video;
+      const effectivePrice = (product.sale_price && product.sale_price < product.regular_price) ? product.sale_price : product.price;
 
       body.innerHTML = `
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--space-6);align-items:start;">
-          <div>
-            <div id="rg-qv-media-container" style="position:relative;border-radius:var(--radius-card);overflow:hidden;border:1px solid var(--rg-border);aspect-ratio:4/5;">
-              ${qvHero
-                ? `<img id="rg-qv-main-img" src="${escHtml(qvHero.src)}" alt="${escHtml(qvHero.alt || product.name)}" style="width:100%;height:100%;object-fit:cover;display:block;">`
+        <div class="rg-qv-layout">
+          <div class="rg-stack-sm">
+            <div id="rg-qv-media-container" class="rg-qv-media">
+              ${qvHeroSrc
+                ? `<img id="rg-qv-main-img" src="${escHtml(qvHeroSrc)}" alt="${escHtml(qvHero.alt || product.name)}">`
                 : this.renderMediaPlaceholder(product, 'gallery')}
             </div>
             ${qvVideoSpec ? `
-              <button type="button" class="rg-btn rg-btn--secondary rg-btn--sm" id="rg-qv-toggle-video-btn" style="margin-block-start:8px;width:100%;font-size:12px;">
-                ▶ Play Craft Demonstration Video
+              <button type="button" class="rg-btn rg-btn--secondary rg-btn--sm rg-w-full" id="rg-qv-toggle-video-btn">
+                Play Craft Demonstration Video
               </button>
             ` : ''}
-            <small style="display:block;margin-block-start:6px;color:var(--text-secondary);font-size:11px;">${qvHero ? 'Illustrative image' : 'Photo pending'} · ${escHtml(product.region)}</small>
+            <small class="rg-text-sm rg-text-muted">${qvHeroSrc ? 'Studio piece preview' : 'Photo pending'} · ${escHtml(product.region)}</small>
           </div>
-          <div>
-            <div style="display:flex;gap:8px;margin-block-end:8px;">
-              <span class="rg-badge rg-badge--handmade">${product.region}</span>
-              <span class="rg-badge rg-badge--hand-finished">${product.craft_type}</span>
+          <div class="rg-stack-md">
+            <div>
+              <p class="rg-text-sm rg-text-muted">${escHtml(product.region)} · ${escHtml(product.craft_type)}</p>
+              <h2 class="rg-modal__title">${escHtml(product.name)}</h2>
+              <p class="price rg-tabular rg-mt-4">${escHtml(fmt(effectivePrice))}</p>
             </div>
-            <h2 style="font-size:var(--text-xl);margin-block-end:8px;">${product.name}</h2>
-            <p class="price" style="font-size:var(--text-lg);margin-block-end:12px;">${fmt(product.price)}</p>
-            <p style="font-size:var(--text-sm);color:var(--text-secondary);">${product.short_description}</p>
-            <div style="margin-block:14px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-block-end:6px;">
-                <strong style="font-size:var(--text-xs);text-transform:uppercase;">Select Size</strong>
-                <button type="button" style="font-size:var(--text-xs);color:var(--brand-secondary);text-decoration:underline;font-weight:600;" data-rg-open-size-guide="${product.size_guide_type}">Size Guide (cm/in)</button>
+            <p class="rg-text-sm rg-text-muted">${escHtml(product.short_description)}</p>
+            <div>
+              <div class="rg-flex-between rg-mb-4">
+                <strong class="rg-text-sm">Select Size</strong>
+                <button type="button" class="rg-qv-link-btn" data-rg-open-size-guide="${escHtml(product.size_guide_type)}">Size Guide (cm/in)</button>
               </div>
               <div class="rg-size-buttons" data-qv-sizes>
-                ${sizes.map((s, idx) => `<button type="button" class="rg-size-btn ${idx === 0 ? 'is-selected' : ''}" data-qv-size="${s}">${s}</button>`).join('')}
+                ${sizes.map((s, idx) => `<button type="button" class="rg-size-btn ${idx === 0 ? 'is-selected' : ''}" data-qv-size="${escHtml(s)}">${escHtml(s)}</button>`).join('')}
               </div>
             </div>
-            <div style="margin-block-end:16px;">
-              <strong style="font-size:var(--text-xs);text-transform:uppercase;display:block;margin-block-end:6px;">Colour: <span data-qv-colour-label>${colours[0]}</span></strong>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                ${colours.map((c, idx) => `<button type="button" class="rg-btn rg-btn--sm ${idx === 0 ? 'rg-btn--secondary' : 'rg-btn--outline'}" data-qv-colour="${escHtml(c)}" data-qv-colour-idx="${idx}">${escHtml(c.replace(/\s*\(#[0-9A-Fa-f]{6}\)/, ''))}</button>`).join('')}
+            <div>
+              <strong class="rg-text-sm rg-mb-4">Colour: <span data-qv-colour-label>${escHtml(String(colours[0]).replace(/\s*\(#[0-9A-Fa-f]{6}\)/, ''))}</span></strong>
+              <div class="rg-flex-row rg-mt-4">
+                ${colours.map((c, idx) => `<button type="button" class="rg-btn rg-btn--sm ${idx === 0 ? 'rg-btn--secondary' : 'rg-btn--outline'}" data-qv-colour="${escHtml(c)}" data-qv-colour-idx="${idx}">${escHtml(String(c).replace(/\s*\(#[0-9A-Fa-f]{6}\)/, ''))}</button>`).join('')}
               </div>
             </div>
-            <div style="display:flex;gap:12px;flex-wrap:wrap;">
-              <button type="button" class="rg-btn rg-btn--primary" style="flex:1;" data-qv-add="${product.id}">Add to Cart — ${fmt(product.price)}</button>
-              <a href="product.html?id=${product.id}" class="rg-btn rg-btn--outline">Full Details & Origin Card</a>
+            <div class="rg-flex-row">
+              <button type="button" class="rg-btn rg-btn--primary rg-flex-1" data-qv-add="${escHtml(product.id)}">Add to Cart — ${escHtml(fmt(effectivePrice))}</button>
+              <a href="product.html?id=${encodeURIComponent(product.id)}" class="rg-btn rg-btn--outline">Full Details</a>
             </div>
           </div>
         </div>
@@ -629,22 +652,21 @@
           if (isShowingVideo) {
             isShowingVideo.remove();
             const img = qvMedia.querySelector('img');
-            if (img) img.style.display = 'block';
-            qvVidBtn.textContent = '▶ Play Craft Demonstration Video';
+            if (img) img.hidden = false;
+            qvVidBtn.textContent = 'Play Craft Demonstration Video';
           } else {
             const img = qvMedia.querySelector('img');
-            if (img) img.style.display = 'none';
+            if (img) img.hidden = true;
             const vid = document.createElement('video');
-            vid.src = qvVideoSpec.src;
-            vid.poster = qvVideoSpec.poster || '';
+            vid.src = safeUrl(qvVideoSpec.src, '');
+            vid.poster = safeUrl(qvVideoSpec.poster || '', '');
             vid.controls = true;
             vid.muted = true;
             vid.autoplay = true;
             vid.loop = true;
             vid.playsInline = true;
-            vid.style.cssText = 'width:100%;aspect-ratio:4/5;object-fit:cover;display:block;';
             qvMedia.appendChild(vid);
-            qvVidBtn.textContent = '✕ Switch Back to Product Image';
+            qvVidBtn.textContent = 'Switch Back to Product Image';
           }
         });
       }
@@ -665,18 +687,19 @@
           btn.classList.add('rg-btn--secondary');
           btn.classList.remove('rg-btn--outline');
           const lbl = body.querySelector('[data-qv-colour-label]');
-          if (lbl) lbl.textContent = btn.getAttribute('data-qv-colour');
-          const colName = String(btn.getAttribute('data-qv-colour') || '').replace(/\s*\(#[0-9A-Fa-f]{6}\)/, '').trim().toLowerCase();
+          const rawCol = btn.getAttribute('data-qv-colour') || '';
+          if (lbl) lbl.textContent = rawCol.replace(/\s*\(#[0-9A-Fa-f]{6}\)/, '');
+          const colName = rawCol.replace(/\s*\(#[0-9A-Fa-f]{6}\)/, '').trim().toLowerCase();
           const img = body.querySelector('#rg-qv-main-img');
           const targetImg = qvImages.find((im) => im.colour && im.colour.toLowerCase() === colName) || null;
           if (img && targetImg) {
             const existingVideo = qvMedia && qvMedia.querySelector('video');
             if (existingVideo) {
               existingVideo.remove();
-              img.style.display = 'block';
-              if (qvVidBtn) qvVidBtn.textContent = '▶ Play Craft Demonstration Video';
+              img.hidden = false;
+              if (qvVidBtn) qvVidBtn.textContent = 'Play Craft Demonstration Video';
             }
-            img.src = targetImg.src;
+            img.src = safeUrl(targetImg.src, img.src);
             img.alt = targetImg.alt || product.name;
           }
         });
@@ -719,6 +742,27 @@
       }
     },
 
+    _bindFocusTrap(container) {
+      if (!container || container.dataset.rgTrapBound === '1') return;
+      container.dataset.rgTrapBound = '1';
+      container.addEventListener('keydown', (e) => {
+        if (e.key !== 'Tab' || !container.classList.contains('is-open')) return;
+        const focusables = container.querySelectorAll(
+          'a[href]:not([disabled]), button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      });
+    },
+
     openModal(id) {
       if (!document.querySelector('.rg-modal.is-open, .rg-drawer.is-open, .rg-search-overlay.is-open')) {
         this._lastFocusEl = document.activeElement;
@@ -726,6 +770,7 @@
       const m = document.getElementById(id);
       const backdrop = document.getElementById('rg-global-backdrop');
       if (m) {
+        this._bindFocusTrap(m);
         m.classList.add('is-open');
         m.setAttribute('aria-hidden', 'false');
         this._focusFirstControl(m);
@@ -764,6 +809,7 @@
       const d = document.getElementById(id);
       const backdrop = document.getElementById('rg-global-backdrop');
       if (d) {
+        this._bindFocusTrap(d);
         d.classList.add('is-open');
         d.setAttribute('aria-hidden', 'false');
         this._focusFirstControl(d);
@@ -810,29 +856,29 @@
 
       const isUnlocked = summary.freeShippingRemaining <= 0;
       const shipMsg = !isUnlocked
-        ? `Add <strong>${fmt(summary.freeShippingRemaining)}</strong> more for free delivery across Pakistan.`
-        : `<span style="color:var(--rg-success);font-weight:700;display:inline-flex;align-items:center;gap:6px;"><svg width="15" height="15" aria-hidden="true"><use href="#icon-check"></use></svg> You've unlocked free delivery across Pakistan!</span>`;
+        ? `Add <strong>${escHtml(fmt(summary.freeShippingRemaining))}</strong> more for free delivery across Pakistan.`
+        : `<span class="rg-shipping-unlocked"><svg width="15" height="15" aria-hidden="true"><use href="#icon-check"></use></svg> Free delivery across Pakistan unlocked</span>`;
 
       if (summary.items.length === 0) {
         const suggested = window.RG.data.getProducts().slice(0, 3);
         body.innerHTML = `
-          <div style="text-align:center;padding-block:var(--space-6);">
-            <p style="font-family:var(--font-display);font-size:var(--text-md);margin-block-end:8px;">Your cart is empty, for now. Start with our most-loved pieces from Gilgit and Hunza, or explore by valley.</p>
+          <div class="rg-minicart-empty">
+            <p class="rg-minicart-empty__title">Your bag is empty, for now. Start with our most-loved pieces from Gilgit and Hunza.</p>
             <a href="shop.html" class="rg-btn rg-btn--primary rg-btn--sm">Explore the Collection</a>
           </div>
-          <hr class="rg-stitch-line" style="margin-block:16px;">
-          <h4 style="font-size:var(--text-xs);text-transform:uppercase;letter-spacing:0.08em;margin-block-end:12px;">Most-Loved Pieces</h4>
-          <div style="display:grid;gap:12px;">
+          <hr class="rg-stitch-line">
+          <p class="rg-search-col__title">Most-Loved Pieces</p>
+          <div class="rg-stack-sm">
             ${suggested.map((p) => {
-              const sImg = p.images && p.images[0] && p.images[0].src;
+              const sImg = p.images && p.images[0] && safeUrl(p.images[0].src, '');
               return `
-              <div style="display:flex;align-items:center;gap:12px;padding:8px;background:var(--bg-secondary);border-radius:var(--radius-editorial);">
+              <div class="rg-minicart-suggest-item">
                 ${sImg
-                  ? `<img src="${escHtml(safeUrl(sImg, ''))}" alt="${escHtml(p.name)}" width="52" height="64" style="width:52px;height:64px;object-fit:cover;border-radius:4px;">`
-                  : `<span style="width:52px;height:64px;flex:0 0 52px;border-radius:4px;overflow:hidden;border:1px solid var(--rg-border);">${this.renderMediaPlaceholder(p, 'thumb')}</span>`}
-                <div style="flex:1;">
-                  <a href="product.html?id=${encodeURIComponent(p.id)}" style="font-weight:600;font-size:var(--text-xs);display:block;">${escHtml(p.name)}</a>
-                  <span style="font-size:12px;color:var(--text-secondary);">${fmt(p.price)}</span>
+                  ? `<img src="${escHtml(sImg)}" alt="${escHtml(p.name)}" width="52" height="64" class="rg-minicart-suggest-thumb">`
+                  : `<span class="rg-minicart-suggest-thumb">${this.renderMediaPlaceholder(p, 'thumb')}</span>`}
+                <div class="rg-flex-1">
+                  <a href="product.html?id=${encodeURIComponent(p.id)}" class="rg-minicart-item__title">${escHtml(p.name)}</a>
+                  <span class="rg-text-sm rg-tabular">${escHtml(fmt(p.sale_price || p.price))}</span>
                 </div>
                 <button type="button" class="rg-btn rg-btn--outline rg-btn--sm" data-rg-add-to-cart="${escHtml(p.id)}">+ Add</button>
               </div>
@@ -846,50 +892,56 @@
 
       body.innerHTML = `
         <div class="rg-shipping-bar ${isUnlocked ? 'is-unlocked' : ''}">
-          <div style="font-size:var(--text-xs);">${shipMsg}</div>
+          <div class="rg-text-sm">${shipMsg}</div>
           <div class="rg-shipping-bar__track">
-            <div class="rg-shipping-bar__fill" style="width:${Number(summary.freeShippingProgress) || 0}%;"></div>
+            <div class="rg-shipping-bar__fill"></div>
           </div>
         </div>
-        <div style="display:grid;gap:var(--space-4);">
-          ${summary.items.map((item) => `
-            <div style="display:flex;gap:12px;padding-block-end:12px;border-block-end:1px solid var(--rg-border);">
+        <div class="rg-stack-md">
+          ${summary.items.map((item) => {
+            const safeThumb = safeUrl(item.image, '');
+            return `
+            <div class="rg-minicart-item">
               <a href="product.html?id=${encodeURIComponent(item.productId)}">
-                ${item.image
-                  ? `<img src="${escHtml(safeUrl(item.image, ''))}" alt="${escHtml(item.name)}" width="64" height="80" style="width:64px;height:80px;object-fit:cover;border-radius:var(--radius-editorial);border:1px solid var(--rg-border);">`
-                  : `<span style="display:block;width:64px;height:80px;border-radius:var(--radius-editorial);overflow:hidden;border:1px solid var(--rg-border);">${this.renderMediaPlaceholder(item, 'thumb')}</span>`}
+                ${safeThumb
+                  ? `<img src="${escHtml(safeThumb)}" alt="${escHtml(item.name)}" width="64" height="80" class="rg-minicart-item__thumb">`
+                  : `<span class="rg-minicart-item__thumb">${this.renderMediaPlaceholder(item, 'thumb')}</span>`}
               </a>
-              <div style="flex:1;">
-                <div style="display:flex;justify-content:space-between;gap:8px;">
-                  <a href="product.html?id=${encodeURIComponent(item.productId)}" style="font-weight:600;font-size:var(--text-sm);">${escHtml(item.name)}</a>
-                  <button type="button" aria-label="Remove ${escHtml(item.name)}" data-rg-cart-remove="${escHtml(item.key)}" style="color:var(--text-secondary);">✕</button>
+              <div class="rg-minicart-item__body">
+                <div class="rg-minicart-item__top">
+                  <a href="product.html?id=${encodeURIComponent(item.productId)}" class="rg-minicart-item__title">${escHtml(item.name)}</a>
+                  <button type="button" class="rg-text-muted" aria-label="Remove ${escHtml(item.name)}" data-rg-cart-remove="${escHtml(item.key)}">✕</button>
                 </div>
-                <div style="font-size:12px;color:var(--text-secondary);margin-block:2px 6px;">
+                <div class="rg-text-sm rg-mb-4">
                   ${escHtml(item.size)} · ${escHtml(String(item.colour || '').replace(/\s*\(#[0-9A-Fa-f]{6}\)/, ''))}
                 </div>
-                <div style="display:flex;align-items:center;justify-content:space-between;">
-                  <div class="quantity" style="height:36px;">
-                    <button type="button" style="width:36px;height:36px;" data-rg-cart-dec="${escHtml(item.key)}" aria-label="Decrease quantity for ${escHtml(item.name)}">−</button>
-                    <input type="number" class="qty" value="${Number(item.qty) || 1}" min="1" max="99" style="width:36px;height:36px;font-size:12px;" readonly aria-label="Quantity for ${escHtml(item.name)}">
-                    <button type="button" style="width:36px;height:36px;" data-rg-cart-inc="${escHtml(item.key)}" aria-label="Increase quantity for ${escHtml(item.name)}">+</button>
+                <div class="rg-flex-between">
+                  <div class="quantity">
+                    <button type="button" data-rg-cart-dec="${escHtml(item.key)}" aria-label="Decrease quantity for ${escHtml(item.name)}">−</button>
+                    <input type="number" class="qty" value="${Number(item.qty) || 1}" min="1" max="99" readonly aria-label="Quantity for ${escHtml(item.name)}">
+                    <button type="button" data-rg-cart-inc="${escHtml(item.key)}" aria-label="Increase quantity for ${escHtml(item.name)}">+</button>
                   </div>
-                  <strong class="rg-tabular" style="font-size:var(--text-sm);">${fmt((Number(item.price) || 0) * (Number(item.qty) || 1))}</strong>
+                  <strong class="rg-tabular">${escHtml(fmt((Number(item.price) || 0) * (Number(item.qty) || 1)))}</strong>
                 </div>
               </div>
             </div>
-          `).join('')}
+          `;
+          }).join('')}
         </div>
       `;
 
+      const fillEl = body.querySelector('.rg-shipping-bar__fill');
+      if (fillEl) fillEl.style.width = `${Number(summary.freeShippingProgress) || 0}%`;
+
       footer.innerHTML = `
-        <label style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:var(--text-xs);padding:8px 10px;background:var(--bg-elevated);border:1px solid var(--rg-border);border-radius:var(--radius-editorial);margin-block-end:12px;cursor:pointer;">
-          <span><input type="checkbox" data-rg-giftwrap-toggle ${summary.giftWrap ? 'checked' : ''}> Add heritage gift wrap & origin card (+PKR 300)</span>
+        <label class="rg-minicart-giftwrap">
+          <span><input type="checkbox" data-rg-giftwrap-toggle ${summary.giftWrap ? 'checked' : ''}> Add heritage gift wrap &amp; origin card (+PKR 300)</span>
         </label>
-        <div style="display:flex;justify-content:space-between;font-size:var(--text-base);font-weight:700;margin-block-end:12px;">
+        <div class="rg-minicart-subtotal">
           <span>Subtotal</span>
-          <span>${fmt(summary.total)}</span>
+          <span>${escHtml(fmt(summary.total))}</span>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="rg-minicart-actions">
           <a href="cart.html" class="rg-btn rg-btn--outline">View Cart</a>
           <a href="checkout.html" class="rg-btn rg-btn--primary">Checkout</a>
         </div>
