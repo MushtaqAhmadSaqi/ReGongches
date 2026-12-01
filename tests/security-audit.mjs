@@ -52,6 +52,7 @@ function makeDomNode(overrides = {}) {
     checked: false,
     disabled: false,
     innerHTML: '',
+    replaceChildren(...children) { this.innerHTML = children.join(''); },
     textContent: '',
     dataset: {},
     style: {},
@@ -112,6 +113,8 @@ function createSandbox({ search = '', lsInit = {}, ssInit = {}, elements = {} } 
     Intl, Math, Number, String, Array, Object, Set, Map, JSON, Date,
     requestAnimationFrame: () => 0,
     cancelAnimationFrame: () => {},
+    // Capture the pre-sanitized markup so escaping assertions still exercise the renderers.
+    DOMPurify: { sanitize: html => ({childNodes: [html], querySelectorAll: () => []}) },
     HTMLFormElement: MockForm,
     localStorage: ls,
     sessionStorage: ss,
@@ -360,6 +363,7 @@ check('SEC-03 & SEC-07: Account & checkout escape rendered fields, omit raw PII 
   runScript(sbCheckout, 'assets/js/ui.js');
   runScript(sbCheckout, 'assets/js/checkout.js');
 
+  sbCheckout.RG.cart.addItem(1, 1);
   sbCheckout.RG.checkout.initCheckoutPage();
   checkoutSubmit({ preventDefault() {} });
 

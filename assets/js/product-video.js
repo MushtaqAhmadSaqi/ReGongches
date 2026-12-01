@@ -44,10 +44,6 @@
       entries.forEach((entry) => {
         const video = entry.target;
         if (!video) return;
-        if (!document.contains(video)) {
-          sharedObserver.unobserve(video);
-          return;
-        }
         if (entry.isIntersecting) {
           hydrateVideoSrc(video);
           if (video.dataset.rgAutoplayVisible === 'true' && !prefersReducedMotion()) {
@@ -85,9 +81,9 @@
     }
     const iconEl = btn.querySelector('[data-rg-video-toggle-icon]');
     if (iconEl) {
-      iconEl.innerHTML = isPlaying
+      window.RG.render(iconEl, isPlaying
         ? '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>'
-        : '<path d="M8 5v14l11-7z"/>';
+        : '<path d="M8 5v14l11-7z"/>');
     }
   }
 

@@ -117,3 +117,31 @@
   - Plain language policies clearly marked `[legal review required]`.
 - **`404.html`**:
   - *"This path leads off the map."* / *"Let's get you back to the valley."* Buttons: *"Go home"*, *"Search the shop"*.
+
+## 30 November 2026 storefront refresh
+
+Recovered the matching local assets for all 29 pages and preserved the 27-piece catalog. Updated shared navigation, homepage, catalog cards, product gallery and sizing, bag, and guest checkout. Bundled the two font families and DOMPurify for local use. The security suite passes 8/8. Chrome file URL screenshots are in scratch/storefront-qa.
+
+---
+
+## 1 December 2026 — Six-phase verification & storefront hardening
+
+### Stylesheets & tokens (`assets/css/`)
+- **`tokens.css`, `themes.css`, `base.css`, `components.css`, `content-details.css`, `pages.css`, `responsive-fixes.css`, `woocommerce.css`, `storefront.css`:** Standardized typographic body levels (`14px` / `16px` / `18px`), fixed `--rg-border-strong` (`>= 3.11:1` across all 5 presets), placeholders (`>= 6.0:1`), error/success semantic tokens, high-contrast dual-ring `:focus-visible`, disabled button contrast, `44px` toast close button, `.rg-payment-option` & `.rg-cart-extra-box` horizontal flex/checkbox alignment, `.rg-sticky-pdp-bar` bottom anchoring across `641–1079px` & `<=640px`, shop sidebar breakpoint alignment at `900px`, card title 2-line clamping at narrow widths, `contain-intrinsic-size: auto 560px`, `:empty`/dynamic container height reservations (`CLS <= 0.0063`), `.save-piece` borders, and distinct functional vs sample swatch styling.
+
+### Data & shared controllers (`assets/js/`)
+- **`data/products.js`, `data/artisans.js`:** Trimmed trailing spaces across 25 product and 6 artisan `district` strings while keeping all 27 catalog items and 9 photo-pending records intact.
+- **`data-source.js`:** Added `strict` lookup mode to `getProductById`, `getArtisanById`, `getRegionById`, and `getJournalPostById` so explicit invalid IDs return `null` instead of falling back silently, and added shared `getSavedOrders()` reading `sessionStorage`.
+- **`storefront.js` & `ui.js`:** Feature-detected `popover`/`position-anchor` with viewport clamping and focus restore; resolved filter-drawer breakpoint focus race across `900px`; added modal `Tab`/`Shift+Tab` trap, fallback `inert`, and `_lastActivatedEl` tracking; added `readCompareIds()` + `storage` sync, `{ headingTag }` configuration on cards, Quick View sale `<del>` + `aria-pressed` + `escHtml`, and editable focus-preserving mini-cart numeric quantities.
+- **`filters.js`:** Switched filtering and price sorting to effective price (`sale_price || price`), added token/bracket size matching (preventing `M` matching `cm`), added `specs.material` matching, persisted `limit` + multi-step `pushState`/`popstate` history and URL-keyed scroll restoration (`scrollY = 1250` verified), preserved category/region route context on `Clear all`, and eliminated empty/stale header mismatches.
+- **`product.js`:** Added invalid explicit `?id=` recovery view, dynamic ready vs made-to-order dispatch & COD policy strips/tab/city estimator, synchronized `Photo X of Y` caption + active thumbnail/colour states + zoom modal aria-label & focus return, `<h2>` section hierarchy, and `.rg-pdp-video-el` class.
+- **`cart.js`, `checkout.js`, `account.js`, `main.js`:** Added legacy cart record hydration, singular `"1 item"` summary copy, `03XX-XXXXXXX` caret-preserving phone mask (`+92`/paste aware), focusable `#rg-checkout-error-summary` + first-invalid focus, duplicate-submit guard, truthful `Demo Order Recorded` status, Raast/IBFT/wallet confirmation instructions, sample-order labeling, non-fabricating order lookup across `account.html` & `contact.html`, Wishlist `<h2>` empty state, and verified 0/1/3-piece Gift Builder bag parity.
+
+### HTML routes (29 files)
+- Added `assets/img/favicon.svg` across all 13 routes that lacked an icon link, added direct `Help & FAQs` link inside `#rg-mobile-menu-drawer` across all 29 routes, differentiated `about.html` from `our-story.html`, aligned shop/category/region/search filter dropdowns (`Wool`, `Patti`, `Silk`, `Cotton`, `Winter`, `Mixed`) to catalog values, corrected Gift Builder product IDs/prices on `gift-sets.html` and outlined card links on `collections.html`, gave 12 routes distinct `<title>` tags, removed redundant SR `<h2>` headings on `artisans.html` & `journal.html`, and removed unused `reviews.js` from `index.html`.
+
+### Verification
+- `node tests/security-audit.mjs`: **8/8 PASS**.
+- Static scan across 29 HTML routes: `0` inline `style=""` attributes, `0` inline `on*` handlers, `0` inline executable scripts.
+- Headless Chromium CDP sweep across all 29 HTTP routes, all 29 `file://` routes, and reflow widths (`320`, `640`, `768`, `901`, `1024`, `1280`, `1440px`): **0** console/network errors, **0** overflow or heading-skip defects.
+- Fresh 20-screenshot verification bundle captured at `scratch/storefront-qa-final/` (comparison baseline preserved in `scratch/storefront-qa/`).

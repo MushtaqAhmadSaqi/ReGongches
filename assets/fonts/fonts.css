@@ -1,27 +1,21 @@
-/* Local Font Stack & Fallback Declarations (Strict 2-Family Lock)
-   Display: Cormorant Garamond | Body & UI: Plus Jakarta Sans
-   Preserves offline file:// and strict CSP font-src 'self' compatibility. */
-
 @font-face {
   font-family: 'Cormorant Garamond';
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 300 700;
   font-display: swap;
-  src: local('Cormorant Garamond'), local('Cormorant Garamond Regular'), local('Cormorant Garamond SemiBold'), local('Cormorant Garamond Bold'), local('Georgia');
+  src: url('./cormorant-garamond-latin-wght-normal.woff2') format('woff2');
 }
-
 @font-face {
   font-family: 'Cormorant Garamond';
   font-style: italic;
-  font-weight: 400 700;
+  font-weight: 300 700;
   font-display: swap;
-  src: local('Cormorant Garamond Italic'), local('Cormorant Garamond Medium Italic'), local('Georgia Italic');
+  src: url('./cormorant-garamond-latin-wght-italic.woff2') format('woff2');
 }
-
 @font-face {
   font-family: 'Plus Jakarta Sans';
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 200 800;
   font-display: swap;
-  src: local('Plus Jakarta Sans'), local('Plus Jakarta Sans Regular'), local('Plus Jakarta Sans Medium'), local('Plus Jakarta Sans SemiBold'), local('Plus Jakarta Sans Bold'), local('Inter'), local('Segoe UI');
+  src: url('./plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
 }

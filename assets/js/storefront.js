@@ -1,0 +1,125 @@
+(() => {
+  const menu = document.getElementById('shop-links');
+  const trigger = document.getElementById('shop-menu-trigger');
+    if (menu && trigger) {
+      const nativePopup = typeof menu.showPopover === 'function';
+      const nativeAnchor = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('position-anchor', '--shop');
+      if (nativePopup) { menu.setAttribute('popover', 'auto'); menu.hidden = false; }
+
+      const expanded = () => nativePopup ? menu.matches(':popover-open') : !menu.hidden;
+      const sync = () => trigger.setAttribute('aria-expanded', String(expanded()));
+
+      function positionFallback() {
+        if (!nativePopup || nativeAnchor || !expanded()) return;
+        const r = trigger.getBoundingClientRect();
+        const menuW = Math.max(240, menu.offsetWidth || 240);
+        const left = Math.max(16, Math.min(window.innerWidth - menuW - 16, r.left));
+        const top = Math.min(window.innerHeight - 60, r.bottom + 6);
+        menu.style.left = `${Math.round(left)}px`;
+        menu.style.top = `${Math.round(top)}px`;
+      }
+
+      function openMenu() {
+        if (expanded()) return;
+        if (nativePopup) {
+          menu.showPopover();
+          positionFallback();
+        } else {
+          menu.hidden = false;
+        }
+        sync();
+      }
+
+      function closeMenu(restoreFocus) {
+        if (!expanded()) return;
+        if (nativePopup) menu.hidePopover();
+        else menu.hidden = true;
+        sync();
+        if (restoreFocus) trigger.focus({ preventScroll: true });
+      }
+
+      trigger.addEventListener('click', () => {
+        if (expanded()) closeMenu(false);
+        else openMenu();
+      });
+
+      menu.addEventListener('toggle', () => {
+        sync();
+        if (expanded()) positionFallback();
+      });
+
+      window.addEventListener('resize', positionFallback, { passive: true });
+      window.addEventListener('scroll', positionFallback, { passive: true });
+
+      document.addEventListener('click', (event) => {
+        if (!event.target.closest('.shop-disclosure') && !menu.contains(event.target)) {
+          closeMenu(false);
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && expanded()) {
+          event.preventDefault();
+          closeMenu(true);
+        }
+      });
+
+      document.addEventListener('focusin', (event) => {
+        if (expanded() && !event.target.closest('.shop-disclosure') && !menu.contains(event.target)) {
+          closeMenu(false);
+        }
+      });
+    }
+
+    const sidebar = document.getElementById('rg-filter-drawer');
+    if (sidebar) {
+      const anchor = document.createComment('Filters on wide screens');
+      sidebar.before(anchor);
+      const dialog = document.createElement('dialog');
+      dialog.id = 'filter-dialog';
+      dialog.className = 'filter-sheet';
+      dialog.setAttribute('aria-label', 'Filter products');
+      dialog.setAttribute('closedby', 'any');
+      document.body.append(dialog);
+      const mobile = matchMedia('(max-width: 900px)');
+      function arrange() {
+        const wasOpen = dialog.open;
+        if (wasOpen && window.RG?.ui) {
+          window.RG.ui._lastFocusEl = null;
+          window.RG.ui.closeModal(dialog.id);
+        }
+        if (mobile.matches) dialog.append(sidebar);
+        else anchor.after(sidebar);
+        if (wasOpen && !mobile.matches) {
+          requestAnimationFrame(() => {
+            const firstFilter = sidebar.querySelector('select, input, button');
+            if (firstFilter) firstFilter.focus({ preventScroll: true });
+          });
+        }
+      }
+      arrange();
+      mobile.addEventListener('change', arrange);
+    }
+
+      document.querySelectorAll('dialog').forEach((dialog) => {
+        dialog.addEventListener('close', () => {
+          if (dialog.open) return;
+          dialog.classList.remove('is-open');
+          dialog.querySelectorAll('video').forEach((v) => v.pause());
+          if (window.RG?.ui && typeof window.RG.ui._onDialogClosed === 'function') {
+            window.RG.ui._onDialogClosed(dialog);
+          } else {
+            document.documentElement.classList.toggle('has-open-dialog', !!document.querySelector('dialog[open]'));
+          }
+        });
+
+          dialog.addEventListener('click', (event) => {
+            if (event.target !== dialog || event.detail === 0) return;
+            const r = dialog.getBoundingClientRect();
+            if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) {
+              if (window.RG?.ui) window.RG.ui.closeModal(dialog.id);
+              else if (dialog.close) dialog.close();
+            }
+          });
+        });
+      })();

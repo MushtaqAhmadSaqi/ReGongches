@@ -15,8 +15,6 @@
    8. Component Patches (Floats, Bottom Bar, Modals)
    9. Touch & Interaction Patches
    10. Landscape & Small-Screen Patches
-   ReGongches — Responsive & Touch Polish (responsive-fixes.css)
-   Clean Mobile-First Refinements (Zero Duplicate Rules, Zero <13px Text)
    ========================================================================== */
 
 /* ==========================================================================
@@ -306,7 +304,7 @@ a.site-branding:hover,
     min-width: 16px;
     height: 16px;
     padding-inline: 3px;
-    font-size: 10px;
+    font-size: var(--text-xs);
   }
 }
 
@@ -330,7 +328,6 @@ a.site-branding:hover,
 /* Before/after comparison used on the Our Story page. Keep both images in
    the same frame so the range input reveals the raw layer instead of placing
    it below the finished image. */
-/* Before / After Comparison Slider */
 .rg-ba-slider {
   position: relative;
   width: 100%;
@@ -388,7 +385,6 @@ a.site-branding:hover,
   border-radius: 50%;
   background: var(--brand-accent);
   color: var(--rg-mountain-blue-dark);
-  color: #FFFFFF;
   font-weight: 700;
   transform: translate(-50%, -50%);
   box-shadow: var(--shadow-md);
@@ -414,859 +410,744 @@ a.site-branding:hover,
   .page-about .rg-section__header {
     align-items: flex-start;
     margin-block-end: var(--space-5);
+  }
 
-    .rg-hero__content {
-      padding-block: 2.5rem 5.5rem;
-    }
+  .page-about .rg-section__header h2 {
+    font-size: clamp(1.5rem, 7vw, 2.2rem);
+    line-height: 1.12;
+  }
 
-    .page-about .rg-section__header h2 {
-      font-size: clamp(1.5rem, 7vw, 2.2rem);
-      line-height: 1.12;
+  .page-about .rg-section__header p {
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
 
-      .rg-hero__title {
-        font-size: clamp(2.25rem, 10.5vw, 3.1rem);
-      }
+  .rg-ba-slider>input[type="range"] {
+    inset-inline: 8px;
+    inset-block-end: 8px;
+    width: calc(100% - 16px);
+  }
+}
 
-      .page-about .rg-section__header p {
-        font-size: var(--text-sm);
-        line-height: 1.5;
+/* Home page wool-to-wear comparison */
+#rg-wool-compare-slider {
+  width: 100%;
+  max-height: none !important;
+  aspect-ratio: 16 / 8 !important;
+}
 
-        .site-header__inner {
-          gap: 4px;
-          min-width: 0;
-        }
+#rg-wool-compare-slider .rg-compare-slider__after,
+#rg-wool-compare-slider .rg-compare-slider__before {
+  height: 100%;
+}
 
-        .rg-ba-slider>input[type="range"] {
-          inset-inline: 8px;
-          inset-block-end: 8px;
-          width: calc(100% - 16px);
+#rg-wool-compare-slider .rg-compare-slider__after img,
+#rg-wool-compare-slider .rg-compare-slider__before img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
-          .rg-mobile-toggle,
-          .site-header__actions .rg-icon-btn {
-            flex: 0 0 44px;
-            min-width: 44px;
-            width: 44px;
-            min-height: 44px;
-            height: 44px;
-          }
-        }
+@media (max-width: 639px) {
+  .rg-wool-comparison-card {
+    padding: 16px !important;
+  }
 
-        /* Home page wool-to-wear comparison */
-        #rg-wool-compare-slider {
-          width: 100%;
-          max-height: none !important;
-          aspect-ratio: 16 / 8 !important;
-        }
+  .rg-wool-comparison-card>div:first-child {
+    align-items: flex-start !important;
+    flex-direction: column;
+    gap: 8px !important;
+  }
 
-        #rg-wool-compare-slider .rg-compare-slider__after,
-        #rg-wool-compare-slider .rg-compare-slider__before {
-          height: 100%;
-        }
+  #rg-wool-compare-slider {
+    aspect-ratio: 4 / 3 !important;
+  }
 
-        #rg-wool-compare-slider .rg-compare-slider__after img,
-        #rg-wool-compare-slider .rg-compare-slider__before img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-        }
+  #rg-wool-compare-slider .rg-badge {
+    max-width: calc(100% - 24px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--text-xs);
+    padding-inline: 8px;
+  }
 
-        @media (max-width: 639px) {
-          .rg-wool-comparison-card {
-            padding: 16px !important;
+  #rg-wool-compare-slider .rg-compare-slider__after>.rg-badge,
+  #rg-wool-compare-slider .rg-compare-slider__before>.rg-badge {
+    inset-block-end: 10px !important;
+    inset-inline: 10px !important;
+  }
 
-            .site-branding {
-              min-width: 0;
-              flex: 1 1 auto;
-            }
+  #rg-wool-compare-slider .rg-compare-slider__before::after {
+    width: 28px;
+    height: 28px;
+    inset-inline-end: -14px;
+  }
+}
 
-            .rg-wool-comparison-card>div:first-child {
-              align-items: flex-start !important;
-              flex-direction: column;
-              gap: 8px !important;
-
-              .site-branding img,
-              .site-branding svg {
-                max-width: 126px;
-                height: auto;
-              }
-
-              #rg-wool-compare-slider {
-                aspect-ratio: 4 / 3 !important;
-
-                .site-header__actions {
-                  flex: 0 0 auto;
-                  gap: 0;
-                }
-
-                #rg-wool-compare-slider .rg-badge {
-                  max-width: calc(100% - 24px);
-                  overflow: hidden;
-                  text-overflow: ellipsis;
-                  white-space: nowrap;
-                  font-size: 10px;
-                  padding-inline: 8px;
-
-                  .rg-search-overlay {
-                    padding-block: 1rem;
-                    max-height: 85dvh;
-                  }
-
-                  #rg-wool-compare-slider .rg-compare-slider__after>.rg-badge,
-                  #rg-wool-compare-slider .rg-compare-slider__before>.rg-badge {
-                    inset-block-end: 10px !important;
-                    inset-inline: 10px !important;
-
-                    .rg-search-input-wrap input {
-                      font-size: var(--text-heading);
-                      min-width: 0;
-                    }
-
-                    #rg-wool-compare-slider .rg-compare-slider__before::after {
-                      width: 28px;
-                      height: 28px;
-                      inset-inline-end: -14px;
-
-                      .rg-modal {
-                        padding: var(--space-2);
-                        align-items: flex-end;
-                      }
-                    }
-
-                    /* FIX #18: Shop toolbar sticky offset — needs to clear announcement bar too.
+/* FIX #18: Shop toolbar sticky offset — needs to clear announcement bar too.
    When announcement bar is visible, the toolbar must be offset by header + announcement. */
-                    .rg-shop-toolbar {
-                      /* Use scroll-margin-top as well for scroll-to behaviour */
-                      scroll-margin-top: var(--scroll-mt);
-                    }
+.rg-shop-toolbar {
+  /* Use scroll-margin-top as well for scroll-to behaviour */
+  scroll-margin-top: var(--scroll-mt);
+}
 
-                    /* On mobile, the toolbar should account for the full sticky header stack */
-                    @media (max-width: 1079px) {
-                      .rg-shop-toolbar {
-                        inset-block-start: 0;
-                        /* on mobile, let it scroll naturally — sticky header handles it */
-                        position: relative;
-                        /* avoid sticky on mobile: the filter drawer is the UX instead */
-                        z-index: auto;
+/* On mobile, the toolbar should account for the full sticky header stack */
+@media (max-width: 1079px) {
+  .rg-shop-toolbar {
+    inset-block-start: 0;
+    /* on mobile, let it scroll naturally — sticky header handles it */
+    position: relative;
+    /* avoid sticky on mobile: the filter drawer is the UX instead */
+    z-index: auto;
+  }
+}
 
-                        .rg-modal__dialog {
-                          width: 100%;
-                          max-width: 100%;
-                          max-height: 92dvh;
-                          border-radius: var(--radius-card) var(--radius-card) 0 0;
-                          padding: var(--space-5) var(--space-4);
-                        }
-                      }
-
-                      /* ==========================================================================
+/* ==========================================================================
    4. NAVIGATION & DRAWERS PATCHES
    ========================================================================== */
 
-                      /* FIX #16: Announcement bar close button tap target < 44px → raise to 44px */
-                      .rg-announcement__close {
-                        min-width: 44px;
-                        /* was 32px — WCAG 2.5.5 minimum */
-                        min-height: 44px;
-                        /* was 32px */
-                        display: inline-flex;
-                        align-items: center;
-                        justify-content: center;
-                      }
+/* FIX #16: Announcement bar close button tap target < 44px → raise to 44px */
+.rg-announcement__close {
+  min-width: 44px;
+  /* was 32px — WCAG 2.5.5 minimum */
+  min-height: 44px;
+  /* was 32px */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
 
-                      /* FIX #9: Mega menu column count — on laptop (1080px–1280px) 4 columns can be
+/* FIX #9: Mega menu column count — on laptop (1080px–1280px) 4 columns can be
    cramped. Reduce to 2 rows automatically via auto-fit. */
-                      @media (min-width: 1080px) and (max-width: 1279px) {
-                        .rg-mega-grid {
-                          grid-template-columns: repeat(2, 1fr) 1fr;
-                          /* 3 cols: 2 category cols + featured */
-                          gap: var(--space-6);
-                        }
-                      }
+@media (min-width: 1080px) and (max-width: 1279px) {
+  .rg-mega-grid {
+    grid-template-columns: repeat(2, 1fr) 1fr;
+    /* 3 cols: 2 category cols + featured */
+    gap: var(--space-6);
+  }
+}
 
-                      /* On very large screens, increase the mega grid gap */
-                      @media (min-width: 1536px) {
-                        .rg-mega-grid {
-                          grid-template-columns: repeat(3, 1fr) 1.2fr;
-                          gap: var(--space-10);
-                        }
-                      }
+/* On very large screens, increase the mega grid gap */
+@media (min-width: 1536px) {
+  .rg-mega-grid {
+    grid-template-columns: repeat(3, 1fr) 1.2fr;
+    gap: var(--space-10);
+  }
+}
 
-                      /* ==========================================================================
+/* ==========================================================================
    5. PRODUCT GRID & CARDS PATCHES
    ========================================================================== */
 
-                      /* FIX #4: Default product grid starts at 3 cols but should be 2 on mobile.
+/* FIX #4: Default product grid starts at 3 cols but should be 2 on mobile.
    woocommerce.css sets `ul.products { grid-template-columns: repeat(3,…) }`.
    We override the default (no data-columns attribute) to be responsive. */
 
-                      /* Base (mobile first): 2 columns */
-                      ul.products:not([data-columns]) {
-                        grid-template-columns: repeat(2, minmax(0, 1fr));
-                        gap: 10px;
-                      }
+/* Base (mobile first): 2 columns */
+ul.products:not([data-columns]) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
 
-                      /* Tablet: 3 columns */
-                      @media (min-width: 640px) {
-                        ul.products:not([data-columns]) {
-                          grid-template-columns: repeat(3, minmax(0, 1fr));
-                          gap: var(--space-5);
-                        }
-                      }
+/* Tablet: 3 columns */
+@media (min-width: 640px) {
+  ul.products:not([data-columns]) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}
 
-                      /* Desktop: 4 columns */
-                      @media (min-width: 1080px) {
-                        ul.products:not([data-columns]) {
-                          grid-template-columns: repeat(4, minmax(0, 1fr));
-                        }
-                      }
+/* Desktop: 4 columns */
+@media (min-width: 1080px) {
+  ul.products:not([data-columns]) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
 
-                      /* FIX #11: 4-column grid too cramped at 960–1099px */
-                      @media (min-width: 960px) and (max-width: 1079px) {
-                        ul.products[data-columns="4"] {
-                          grid-template-columns: repeat(3, minmax(0, 1fr));
-                          /* drop to 3 cols at this range */
-                        }
-                      }
+/* FIX #11: 4-column grid too cramped at 960–1099px */
+@media (min-width: 960px) and (max-width: 1079px) {
+  ul.products[data-columns="4"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* drop to 3 cols at this range */
+  }
+}
 
-                      /* Touch devices: show card actions inline below the card media */
-                      @media (hover: none) {
-                        .rg-product-card__actions {
-                          opacity: 1 !important;
-                          transform: translateY(0) !important;
-                          position: relative;
-                          inset: auto;
-                          margin-block-start: var(--space-2);
-                        }
+/* Touch devices: show card actions inline below the card media */
+@media (hover: none) {
+  .rg-product-card__actions {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    position: relative;
+    inset: auto;
+    margin-block-start: var(--space-2);
+  }
 
-                        ul.products>li.product .rg-product-card__media {
-                          max-height: 360px;
-                        }
-                      }
+  ul.products>li.product .rg-product-card__media {
+    max-height: 360px;
+  }
+}
 
-                      /* FIX #17: Wishlist button tap target 38×38px → raise to 44×44px */
-                      .rg-product-card__wishlist {
-                        width: 44px;
-                        /* was 38px */
-                        height: 44px;
-                        /* was 38px */
-                      }
+/* FIX #17: Wishlist button tap target 38×38px → raise to 44×44px */
+.rg-product-card__wishlist {
+  width: 44px;
+  /* was 38px */
+  height: 44px;
+  /* was 38px */
+}
 
-                      /* ==========================================================================
+/* ==========================================================================
    6. PRODUCT DETAIL PAGE (PDP) PATCHES
    ========================================================================== */
 
-                      /* Mobile PDP Gallery: horizontal scrollable thumbnails with touch-friendly snap */
-                      @media (max-width: 639px) {
-                        .woocommerce-product-gallery__thumbs {
-                          display: flex !important;
-                          overflow-x: auto !important;
-                          display: flex;
-                          overflow-x: auto;
-                          scroll-snap-type: x mandatory;
-                          gap: var(--space-2) !important;
-                          gap: var(--space-2);
-                          padding-block-end: 6px;
-                          -webkit-overflow-scrolling: touch;
-                          scrollbar-width: thin;
-                        }
+/* Mobile PDP Gallery: horizontal scrollable thumbnails with touch-friendly snap */
+@media (max-width: 639px) {
+  .woocommerce-product-gallery__thumbs {
+    display: flex !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    gap: var(--space-2) !important;
+    padding-block-end: 6px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
 
-                        .woocommerce-product-gallery__thumb {
-                          flex: 0 0 68px !important;
-                          height: 68px !important;
-                          flex: 0 0 72px;
-                          width: 72px;
-                          scroll-snap-align: start;
-                        }
+  .woocommerce-product-gallery__thumb {
+    flex: 0 0 68px !important;
+    height: 68px !important;
+    scroll-snap-align: start;
+  }
 
-                        /* Clean horizontal tab scroll with scroll-snap for mobile */
-                        .wc-tabs {
-                          flex-wrap: nowrap !important;
-                          overflow-x: auto !important;
-                          scroll-snap-type: x mandatory;
-                          scrollbar-width: none !important;
-                          -webkit-overflow-scrolling: touch;
-                          gap: 4px !important;
-                          padding-block-end: 4px;
-                          margin-block-end: var(--space-4) !important;
-                        }
+  /* Clean horizontal tab scroll with scroll-snap for mobile */
+  .wc-tabs {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none !important;
+    -webkit-overflow-scrolling: touch;
+    gap: 4px !important;
+    padding-block-end: 4px;
+    margin-block-end: var(--space-4) !important;
+  }
 
-                        .wc-tabs::-webkit-scrollbar {
-                          display: none;
-                        }
+  .wc-tabs::-webkit-scrollbar {
+    display: none;
+  }
 
-                        .wc-tabs li {
-                          flex-shrink: 0;
-                          scroll-snap-align: start;
-                        }
+  .wc-tabs li {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
 
-                        .wc-tabs li button,
-                        .wc-tabs li a {
-                          white-space: nowrap;
-                          padding: var(--space-3) var(--space-4) !important;
-                          font-size: var(--text-xs) !important;
-                        }
-                      }
+  .wc-tabs li button,
+  .wc-tabs li a {
+    white-space: nowrap;
+    padding: var(--space-3) var(--space-4) !important;
+    font-size: var(--text-xs) !important;
+  }
+}
 
-                      /* FIX #6: Sticky PDP bar on iPhone — must clear the home indicator.
+/* FIX #6: Sticky PDP bar on iPhone — must clear the home indicator.
    Add safe-area inset to the bottom padding. */
-                      .rg-sticky-pdp-bar {
-                        padding-block-end: var(--safe-area-bottom);
-                      }
+.rg-sticky-pdp-bar {
+  padding-block-end: var(--safe-area-bottom);
+}
 
-                      /* On mobile (below 1080px), the PDP bar sits ABOVE the mobile bottom bar.
+/* On mobile (below 1080px), the PDP bar sits ABOVE the mobile bottom bar.
    Bottom bar is ~58px + safe-area. PDP bar needs to clear both. */
-                      @media (max-width: 1079px) {
-                        .rg-sticky-pdp-bar {
-                          inset-block-end: var(--bottom-bar-height);
-                          /* was hard-coded 58px */
-                          padding-block-end: 0;
-                          /* safe-area already baked into --bottom-bar-height */
-                        }
-                      }
+@media (max-width: 1079px) {
+  .rg-sticky-pdp-bar {
+    inset-block-end: var(--bottom-bar-height);
+    /* was hard-coded 58px */
+    padding-block-end: 0;
+    /* safe-area already baked into --bottom-bar-height */
+  }
+}
 
-                      /* On desktop, no bottom bar — reset to default */
-                      @media (min-width: 1080px) {
-                        .rg-sticky-pdp-bar {
-                          inset-block-end: 0;
-                          padding-block-end: 0;
-                        }
-                      }
+/* On desktop, no bottom bar — reset to default */
+@media (min-width: 1080px) {
+  .rg-sticky-pdp-bar {
+    inset-block-end: 0;
+    padding-block-end: 0;
+  }
+}
 
-                      /* ==========================================================================
+/* ==========================================================================
    7. CART & CHECKOUT PATCHES
    ========================================================================== */
 
-                      /* FIX #3 & #13: Cart table is a wide horizontal table that breaks on mobile.
+/* FIX #3 & #13: Cart table is a wide horizontal table that breaks on mobile.
    Solution: Wrap the table in a scroll container AND transform below 640px
    to a card-stack layout using CSS `display` tricks. */
 
-                      /* Wrapper approach: at minimum, allow horizontal scroll */
-                      .rg-cart-table-wrap,
-                      .woocommerce-cart-form {
-                        overflow-x: auto;
-                        -webkit-overflow-scrolling: touch;
-                        width: 100%;
-                      }
+/* Wrapper approach: at minimum, allow horizontal scroll */
+.rg-cart-table-wrap,
+.woocommerce-cart-form {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  width: 100%;
+}
 
-                      /* Card-stack transformation on small screens — scoped strictly to checkout/cart forms */
-                      @media (max-width: 639px) {
+/* Card-stack transformation on small screens — scoped strictly to checkout/cart forms */
+@media (max-width: 639px) {
 
-                        /* Hide the thead in cart form only — we'll use data-label pseudo-elements */
-                        /* Cart Table Mobile Card Stack */
-                        .woocommerce-cart-form table.shop_table.cart thead {
-                          display: none;
-                        }
+  /* Hide the thead in cart form only — we'll use data-label pseudo-elements */
+  .woocommerce-cart-form table.shop_table.cart thead {
+    display: none;
+  }
 
-                        /* Make each cart item row a card */
-                        .woocommerce-cart-form table.shop_table.cart,
-                        .woocommerce-cart-form table.shop_table.cart tbody,
-                        .woocommerce-cart-form table.shop_table.cart tr {
-                          display: block;
-                          width: 100%;
-                        }
+  /* Make each cart item row a card */
+  .woocommerce-cart-form table.shop_table.cart,
+  .woocommerce-cart-form table.shop_table.cart tbody,
+  .woocommerce-cart-form table.shop_table.cart tr {
+    display: block;
+    width: 100%;
+  }
 
-                        .woocommerce-cart-form table.shop_table.cart tr {
-                          border: 1px solid var(--rg-border);
-                          border-radius: var(--radius-card);
-                          margin-block-end: var(--space-4);
-                          padding: var(--space-4);
-                          background: var(--bg-elevated);
-                          box-shadow: var(--shadow-xs);
-                        }
+  .woocommerce-cart-form table.shop_table.cart tr {
+    border: 1px solid var(--rg-border);
+    border-radius: var(--radius-card);
+    margin-block-end: var(--space-4);
+    padding: var(--space-4);
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow-xs);
+  }
 
-                        /* Each cart cell becomes a flex row: label -> value */
-                        .woocommerce-cart-form table.shop_table.cart td {
-                          display: flex;
-                          align-items: center;
-                          justify-content: space-between;
-                          padding: var(--space-2) 0;
-                          border-block-end: 1px solid var(--rg-border);
-                          font-size: var(--text-sm);
-                          text-align: start;
-                        }
+  /* Each cart cell becomes a flex row: label -> value */
+  .woocommerce-cart-form table.shop_table.cart td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-2) 0;
+    border-block-end: 1px solid var(--rg-border);
+    font-size: var(--text-sm);
+    text-align: start;
+  }
 
-                        .woocommerce-cart-form table.shop_table.cart td:last-child {
-                          border-block-end: none;
-                        }
+  .woocommerce-cart-form table.shop_table.cart td:last-child {
+    border-block-end: none;
+  }
 
-                        /* Add data-label content via attribute in cart */
-                        .woocommerce-cart-form table.shop_table.cart td[data-label]::before {
-                          content: attr(data-label);
-                          font-size: var(--text-xs);
-                          font-weight: 700;
-                          text-transform: uppercase;
-                          letter-spacing: 0.06em;
-                          font-size: 13px;
-                          font-weight: 600;
-                          color: var(--text-secondary);
-                          margin-inline-end: var(--space-3);
-                          flex-shrink: 0;
-                        }
+  /* Add data-label content via attribute in cart */
+  .woocommerce-cart-form table.shop_table.cart td[data-label]::before {
+    content: attr(data-label);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+    margin-inline-end: var(--space-3);
+    flex-shrink: 0;
+  }
 
-                        /* Product cell: stack image + name vertically */
-                        .woocommerce-cart-form table.shop_table.cart td.product-name {
-                          flex-direction: column;
-                          align-items: flex-start;
-                          gap: var(--space-2);
-                        }
+  /* Product cell: stack image + name vertically */
+  .woocommerce-cart-form table.shop_table.cart td.product-name {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
 
-                        /* Remove button: full-width at bottom of card */
-                        .woocommerce-cart-form table.shop_table.cart td.product-remove {
-                          justify-content: center;
-                          padding-block-start: var(--space-3);
-                        }
+  /* Remove button: full-width at bottom of card */
+  .woocommerce-cart-form table.shop_table.cart td.product-remove {
+    justify-content: center;
+    padding-block-start: var(--space-3);
+  }
 
-                        /* Quantity stepper adapts */
-                        .woocommerce-cart-form table.shop_table.cart .quantity {
-                          margin: 0;
-                        }
+  /* Quantity stepper adapts */
+  .woocommerce-cart-form table.shop_table.cart .quantity {
+    margin: 0;
+  }
 
-                        /* Responsive Research & Measurement Tables: preserve thead and allow smooth horizontal swipe */
-                        .rg-table-scroll {
-                          overflow-x: auto;
-                          -webkit-overflow-scrolling: touch;
-                          width: 100%;
-                          margin-block: var(--space-3);
-                          border: 1px solid var(--rg-border);
-                          border-radius: var(--radius-card);
-                        }
+  /* Responsive Research & Measurement Tables: preserve thead and allow smooth horizontal swipe */
+  .rg-table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    margin-block: var(--space-3);
+    border: 1px solid var(--rg-border);
+    border-radius: var(--radius-card);
+  }
 
-                        .rg-table-scroll table.shop_table:not(.woocommerce-cart-form table),
-                        .rg-table-scroll .rg-table {
-                          min-width: 460px;
-                          margin-block: 0;
-                          border: none;
-                        }
-                      }
+  .rg-table-scroll table.shop_table:not(.woocommerce-cart-form table),
+  .rg-table-scroll .rg-table {
+    min-width: 460px;
+    margin-block: 0;
+    border: none;
+  }
+}
 
-                      /* Cart layout: items left, totals right */
-                      .rg-cart-layout {
-                        display: grid;
-                        grid-template-columns: 1fr;
-                        gap: var(--space-8);
-                        align-items: start;
-                      }
+/* Cart layout: items left, totals right */
+.rg-cart-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: start;
+}
 
-                      @media (min-width: 960px) {
-                        .rg-cart-layout {
-                          grid-template-columns: 1.4fr 0.6fr;
-                        }
+@media (min-width: 960px) {
+  .rg-cart-layout {
+    grid-template-columns: 1.4fr 0.6fr;
+  }
 
-                        /* Sticky order summary on desktop */
-                        .rg-cart-layout>.cart_totals,
-                        .rg-cart-layout>[data-cart-summary] {
-                          position: sticky;
-                          inset-block-start: calc(var(--header-height-scrolled) + var(--space-4));
-                        }
-                      }
+  /* Sticky order summary on desktop */
+  .rg-cart-layout>.cart_totals,
+  .rg-cart-layout>[data-cart-summary] {
+    position: sticky;
+    inset-block-start: calc(var(--header-height-scrolled) + var(--space-4));
+  }
+}
 
-                      /* Checkout: form inputs need correct keyboard types for mobile */
-                      /* These should already be in the HTML but reinforce with CSS hinting */
-                      input[name="billing_phone"],
-                      input[name="phone"],
-                      input[type="tel"] {
-                        /* Force numeric keyboard on iOS when type isn't set by JS */
-                        -webkit-text-size-adjust: 100%;
-                      }
+/* Checkout: form inputs need correct keyboard types for mobile */
+/* These should already be in the HTML but reinforce with CSS hinting */
+input[name="billing_phone"],
+input[name="phone"],
+input[type="tel"] {
+  /* Force numeric keyboard on iOS when type isn't set by JS */
+  -webkit-text-size-adjust: 100%;
+}
 
-                      /* Mobile Forms: ensure single-column stack and prevent iOS auto-zoom on inputs */
-                      @media (max-width: 639px) {
+/* Mobile Forms: ensure single-column stack and prevent iOS auto-zoom on inputs */
+@media (max-width: 639px) {
 
-                        .woocommerce-billing-fields,
-                        #customer_details,
-                        .rg-form-row,
-                        form.checkout {
-                          width: 100%;
-                        }
+  .woocommerce-billing-fields,
+  #customer_details,
+  .rg-form-row,
+  form.checkout {
+    width: 100%;
+  }
 
-                        /* Any inline grid in billing details collapses to single column on mobile */
-                        .woocommerce-billing-fields div[style*="grid-template-columns"] {
-                          grid-template-columns: 1fr !important;
-                          gap: var(--space-3) !important;
-                        }
+  /* Any inline grid in billing details collapses to single column on mobile */
+  .woocommerce-billing-fields div[style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+    gap: var(--space-3) !important;
+  }
 
-                        .woocommerce-billing-fields {
-                          padding: var(--space-4) !important;
-                        }
+  .woocommerce-billing-fields {
+    padding: var(--space-4) !important;
+  }
 
-                        /* 16px font-size prevents iOS Safari from automatically zooming the page on focus */
-                        .rg-form-row input,
-                        .rg-form-row select,
-                        .rg-form-row textarea,
-                        input.qty {
-                          min-height: 48px;
-                          font-size: 16px !important;
-                          font-size: 16px;
-                        }
-                      }
+  /* 16px font-size prevents iOS Safari from automatically zooming the page on focus */
+  .rg-form-row input,
+  .rg-form-row select,
+  .rg-form-row textarea,
+  input.qty {
+    min-height: 48px;
+    font-size: 16px !important;
+  }
+}
 
-                      /* Checkout collapsible order summary on mobile */
-                      @media (max-width: 767px) {
+/* Checkout collapsible order summary on mobile */
+@media (max-width: 767px) {
 
-                        /* The order summary panel should be collapsible.
+  /* The order summary panel should be collapsible.
      The checkout.js already handles this — we just ensure the container
      is properly sized and doesn't overflow. */
-                        #rg-checkout-summary-panel,
-                        .rg-checkout-order-summary {
-                          max-height: 260px;
-                          overflow: hidden;
-                          transition: max-height var(--duration-base) var(--ease-out);
+  #rg-checkout-summary-panel,
+  .rg-checkout-order-summary {
+    max-height: 260px;
+    overflow: hidden;
+    transition: none;
+  }
 
-                          @media (max-width: 1079px) {
-                            .rg-shop-toolbar {
-                              position: relative;
-                              inset-block-start: 0;
-                              z-index: auto;
-                            }
+  #rg-checkout-summary-panel.is-expanded,
+  .rg-checkout-order-summary.is-expanded {
+    max-height: none;
+  }
+}
 
-                            #rg-checkout-summary-panel.is-expanded,
-                            .rg-checkout-order-summary.is-expanded {
-                              max-height: none;
-
-                              .rg-sticky-pdp-bar {
-                                inset-block-end: var(--bottom-bar-height);
-                              }
-                            }
-
-                            /* ==========================================================================
+/* ==========================================================================
    8. COMPONENT PATCHES — FLOATS, BOTTOM BAR, MODALS
    ========================================================================== */
 
-                            /* FIX #14: Mobile bottom bar — add safe-area inset for iPhone notch */
-                            .rg-mobile-bottom-bar {
-                              padding-block-end: var(--safe-area-bottom);
-                              /* was missing entirely */
-                            }
+/* FIX #14: Mobile bottom bar — add safe-area inset for iPhone notch */
+.rg-mobile-bottom-bar {
+  padding-block-end: var(--safe-area-bottom);
+  /* was missing entirely */
+}
 
-                            /* FIX #12: WhatsApp float button — must clear bottom bar + safe area on mobile */
-                            @media (max-width: 1079px) {
-                              .rg-whatsapp-float {
-                                /* Bottom bar ~58px + safe-area + a small gap */
-                                inset-block-end: calc(var(--bottom-bar-height) + 12px);
-                                inset-inline-start: max(12px, var(--safe-area-left));
-                                max-width: calc(100vw - 24px);
-                                padding: 9px 12px;
-                                font-size: 11px;
+/* FIX #12: WhatsApp float button — must clear bottom bar + safe area on mobile */
+@media (max-width: 1079px) {
+  .rg-whatsapp-float {
+    /* Bottom bar ~58px + safe-area + a small gap */
+    inset-block-end: calc(var(--bottom-bar-height) + 12px);
+    inset-inline-start: max(12px, var(--safe-area-left));
+    max-width: calc(100vw - 24px);
+    padding: 9px 12px;
+    font-size: var(--text-xs);
+  }
+}
 
-                                .rg-compare-bar {
-                                  inset-block-end: var(--bottom-bar-height);
-                                }
-                              }
+/* FIX #12 continued: Back-to-top button — same issue */
+@media (max-width: 1079px) {
+  .rg-back-to-top {
+    inset-block-end: calc(var(--bottom-bar-height) + 12px);
+  }
+}
 
-                              /* FIX #12 continued: Back-to-top button — same issue */
-                              @media (max-width: 1079px) {
-                                .rg-back-to-top {
-                                  inset-block-end: calc(var(--bottom-bar-height) + 12px);
-                                }
-                              }
+/* Toast stack — clear mobile bottom bar and back-to-top button */
+@media (max-width: 1079px) {
+  .rg-toast-stack {
+    inset-block-end: calc(var(--bottom-bar-height) + 64px);
+  }
+}
 
-                              /* Toast stack — clear mobile bottom bar and back-to-top button */
-                              @media (max-width: 1079px) {
-                                .rg-toast-stack {
-                                  inset-block-end: calc(var(--bottom-bar-height) + 64px);
-                                }
-                              }
+/* Focus styles are defined centrally in base.css */
 
-                              button:focus-visible,
-                              a:focus-visible,
-                              input:focus-visible,
-                              select:focus-visible,
-                              textarea:focus-visible,
-                              [tabindex]:focus-visible {
-                                outline: 2px solid var(--brand-accent);
-                                outline-offset: 3px;
-                                box-shadow: 0 0 0 3px rgba(184, 145, 58, 0.35);
+/* Modal sizing — ensure it fits inside viewport on small screens */
+@media (max-width: 639px) {
+  .rg-modal {
+    padding: var(--space-2);
+    /* tighter padding on small phones (was space-4) */
+    align-items: flex-end;
+    /* slide up from bottom on mobile */
+  }
 
-                                /* Cart Layout & Sticky Summary */
-                                .rg-cart-layout {
-                                  display: grid;
-                                  grid-template-columns: 1fr;
-                                  gap: var(--space-8);
-                                  align-items: start;
-                                }
+  .rg-modal__dialog {
+    width: 100%;
+    /* full width on phone */
+    max-width: 100%;
+    max-height: 92dvh;
+    /* leave space for close gesture */
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+    /* bottom sheet style */
+    padding: var(--space-5) var(--space-4);
+  }
+}
 
-                                /* Modal sizing — ensure it fits inside viewport on small screens */
-                                @media (max-width: 639px) {
-                                  .rg-modal {
-                                    padding: var(--space-2);
-                                    /* tighter padding on small phones (was space-4) */
-                                    align-items: flex-end;
+/* Compare bar also clears mobile bottom bar */
+@media (max-width: 1079px) {
+  .rg-compare-bar {
+    inset-block-end: var(--bottom-bar-height);
+    padding-block-end: 0;
+  }
+}
 
-                                    /* slide up from bottom on mobile */
-                                    @media (min-width: 960px) {
-                                      .rg-cart-layout {
-                                        grid-template-columns: 1.4fr 0.6fr;
-                                      }
-
-                                      .rg-modal__dialog {
-                                        width: 100%;
-                                        /* full width on phone */
-                                        max-width: 100%;
-                                        max-height: 92dvh;
-                                        /* leave space for close gesture */
-                                        border-radius: var(--radius-card) var(--radius-card) 0 0;
-                                        /* bottom sheet style */
-                                        padding: var(--space-5) var(--space-4);
-
-                                        .rg-cart-layout>.cart_totals {
-                                          position: sticky;
-                                          inset-block-start: calc(var(--header-height-scrolled) + var(--space-4));
-                                        }
-                                      }
-
-                                      /* Compare bar also clears mobile bottom bar */
-                                      @media (max-width: 1079px) {
-                                        .rg-compare-bar {
-                                          inset-block-end: var(--bottom-bar-height);
-                                          padding-block-end: 0;
-                                        }
-                                      }
-
-                                      /* ==========================================================================
+/* ==========================================================================
    9. TOUCH & INTERACTION PATCHES
    ========================================================================== */
 
-                                      /* Touch-friendly hover alternatives: disable translateY hover lifts on touch */
-                                      /* Touch Devices */
-                                      @media (hover: none) {
-                                        ul.products>li.product:hover {
-                                          transform: none;
-                                          /* no lift on touch — only show on tap */
-                                          box-shadow: var(--shadow-xs);
-                                          border-color: var(--rg-border);
+/* Touch-friendly hover alternatives: disable translateY hover lifts on touch */
+@media (hover: none) {
+  ul.products>li.product:hover {
+    transform: none;
+    /* no lift on touch — only show on tap */
+    box-shadow: var(--shadow-xs);
+    border-color: var(--rg-border);
+  }
 
-                                          .rg-product-card__actions {
-                                            opacity: 1;
-                                            transform: translateY(0);
-                                            position: relative;
-                                            inset: auto;
-                                            padding: 0 var(--space-4) var(--space-3);
-                                            background: var(--bg-elevated);
-                                          }
+  .rg-btn:hover {
+    transform: none;
+    /* remove hover lift — tap gives :active state */
+  }
 
-                                          .rg-btn:hover {
-                                            transform: none;
-                                            /* remove hover lift — tap gives :active state */
-                                          }
+  .rg-cat-tile:hover img {
+    transform: none;
+    /* no ken-burns on touch */
+  }
 
-                                          .rg-cat-tile:hover img {
-                                            transform: none;
-                                            /* no ken-burns on touch */
-                                          }
+  .rg-mega-col a:hover {
+    transform: none;
+    /* no translate on touch */
+  }
 
-                                          .rg-mega-col a:hover {
-                                            transform: none;
-                                            /* no translate on touch */
-                                          }
+  .rg-dropdown-item:hover {
+    transform: none;
+  }
+}
 
-                                          ul.products>li.product:hover,
-                                          .rg-btn:hover,
-                                          .rg-cat-tile:hover img,
-                                          .rg-mega-col a:hover,
-                                          .rg-dropdown-item:hover {
-                                            transform: none;
-                                          }
-                                        }
+/* Tap highlight removal for cards and buttons (iOS default is ugly) */
+ul.products>li.product,
+.rg-btn,
+.rg-icon-btn,
+.rg-mobile-pill,
+.rg-cat-tile {
+  -webkit-tap-highlight-color: transparent;
+}
 
-                                        /* Tap highlight removal for cards and buttons (iOS default is ugly) */
-                                        ul.products>li.product,
-                                        .rg-btn,
-                                        .rg-icon-btn,
-                                        .rg-mobile-pill,
-                                        .rg-cat-tile {
-                                          -webkit-tap-highlight-color: transparent;
-                                        }
+/* Active state feedback for buttons on touch */
+.rg-btn:active {
+  transform: scale(0.97);
+  opacity: 0.88;
+}
 
-                                        /* Active state feedback for buttons on touch */
-                                        .rg-btn:active {
-                                          transform: scale(0.97);
-                                          opacity: 0.88;
-                                        }
+/* Size buttons — ensure they're big enough to tap */
+.rg-size-btn {
+  min-width: 52px;
+  /* keep existing 58px but set a lower floor */
+  min-height: 44px;
+  /* was already 44px — good */
+}
 
-                                        /* Size buttons — ensure they're big enough to tap */
-                                        .rg-size-btn {
-                                          min-width: 52px;
-                                          /* keep existing 58px but set a lower floor */
-                                          min-height: 44px;
-                                          /* was already 44px — good */
-                                        }
-
-                                        /* ==========================================================================
+/* ==========================================================================
    10. LANDSCAPE ORIENTATION & SMALL-SCREEN PATCHES
    ========================================================================== */
 
-                                        /* Short landscape phones (e.g. iPhone SE landscape: ~375×667px rotated = 667×375px)
+/* Short landscape phones (e.g. iPhone SE landscape: ~375×667px rotated = 667×375px)
    Reduce hero vertical padding so CTAs remain visible without scrolling */
-                                        /* Landscape & Narrow Viewports */
-                                        @media (max-height: 500px) and (orientation: landscape) {
-                                          .rg-hero {
-                                            min-height: 100svh;
-                                            /* small viewport height — avoids address bar overlap */
-                                            min-height: 100svh;
-                                          }
+@media (max-height: 500px) and (orientation: landscape) {
+  .rg-hero {
+    min-height: 100svh;
+    /* small viewport height — avoids address bar overlap */
+  }
 
-                                          .rg-hero__content {
-                                            padding-block: var(--space-8);
-                                            /* was space-16 (64px) — reduce to 32px */
-                                            padding-block: var(--space-8);
-                                          }
+  .rg-hero__content {
+    padding-block: var(--space-8);
+    /* was space-16 (64px) — reduce to 32px */
+  }
 
-                                          .rg-hero__title {
-                                            font-size: clamp(1.6rem, 5vw, 2.5rem);
-                                            /* tone down on landscape */
-                                            margin-block-end: var(--space-3);
-                                          }
+  .rg-hero__title {
+    font-size: clamp(1.6rem, 5vw, 2.5rem);
+    /* tone down on landscape */
+    margin-block-end: var(--space-3);
+  }
 
-                                          .rg-hero__subline {
-                                            display: none;
-                                            /* hide subline in landscape to save vertical space */
-                                            display: none;
-                                          }
+  .rg-hero__subline {
+    display: none;
+    /* hide subline in landscape to save vertical space */
+  }
 
-                                          .rg-hero__trust {
-                                            display: none;
-                                            /* hide trust badges in landscape */
-                                          }
+  .rg-hero__trust {
+    display: none;
+    /* hide trust badges in landscape */
+  }
 
-                                          /* Video controls reposition for landscape */
-                                          .rg-hero__video-controls {
-                                            inset-block-end: 8px;
-                                            inset-inline-end: 8px;
-                                          }
-                                        }
+  /* Video controls reposition for landscape */
+  .rg-hero__video-controls {
+    inset-block-end: 8px;
+    inset-inline-end: 8px;
+  }
+}
 
-                                        /* Foldable / ultra-narrow screens (320px) — extra overrides */
-                                        @media (max-width: 359px) {
+/* Foldable / ultra-narrow screens (320px) — extra overrides */
+@media (max-width: 359px) {
 
-                                          /* Header: reduce logo size on extremely small screens */
-                                          .site-branding img,
-                                          .site-branding svg {
-                                            height: 36px;
-                                            /* was 46px */
-                                          }
+  /* Header: reduce logo size on extremely small screens */
+  .site-branding img,
+  .site-branding svg {
+    height: 36px;
+    /* was 46px */
+  }
 
-                                          /* Reduce header icon gaps */
-                                          .site-header__actions {
-                                            gap: 0;
-                                          }
+  /* Reduce header icon gaps */
+  .site-header__actions {
+    gap: 0;
+  }
 
-                                          /* Hide wishlist icon on header to save space; it's in bottom bar */
-                                          .site-header__actions a[href="wishlist.html"] {
-                                            display: none;
-                                          }
+  /* Hide wishlist icon on header to save space; it's in bottom bar */
+  .site-header__actions a[href="wishlist.html"] {
+    display: none;
+  }
 
-                                          /* Hero text smaller on tiny screens */
-                                          .rg-hero__title {
-                                            font-size: clamp(2rem, 8vw, 2.8rem);
-                                          }
+  /* Hero text smaller on tiny screens */
+  .rg-hero__title {
+    font-size: clamp(2rem, 8vw, 2.8rem);
+  }
 
-                                          /* Stack CTA buttons vertically */
-                                          .rg-hero__ctas {
-                                            flex-direction: column;
-                                          }
+  /* Stack CTA buttons vertically */
+  .rg-hero__ctas {
+    flex-direction: column;
+  }
 
-                                          /* Footer wordmark: hide on very small screens to prevent overflow */
-                                          .site-header__actions a[href="wishlist.html"],
-                                          .site-footer__wordmark {
-                                            display: none;
-                                          }
+  /* Footer wordmark: hide on very small screens to prevent overflow */
+  .site-footer__wordmark {
+    display: none;
+  }
 
-                                          /* Announcement bar: allow text to wrap */
-                                          .rg-announcement__text {
-                                            font-size: 11px;
-                                            line-height: 1.4;
-                                          }
-                                        }
+  /* Announcement bar: allow text to wrap */
+  .rg-announcement__text {
+    font-size: var(--text-xs);
+    line-height: 1.4;
+  }
+}
 
-                                        /* ==========================================================================
+/* ==========================================================================
    11. IMAGE & MEDIA PATCHES
    ========================================================================== */
 
-                                        /* Ensure all img/video/iframe are responsive (safety net) */
-                                        img,
-                                        video,
-                                        iframe {
-                                          max-width: 100%;
-                                          height: auto;
-                                        }
+/* Ensure all img/video/iframe are responsive (safety net) */
+img,
+video,
+iframe {
+  max-width: 100%;
+  height: auto;
+}
 
-                                        /* Video within hero should maintain aspect-ratio */
-                                        .rg-hero__video {
-                                          /* Already has position:absolute + 100% w/h + object-fit:cover — good */
-                                          /* Ensure it doesn't affect layout flow */
-                                          pointer-events: none;
-                                        }
+/* Video within hero should maintain aspect-ratio */
+.rg-hero__video {
+  /* Already has position:absolute + 100% w/h + object-fit:cover — good */
+  /* Ensure it doesn't affect layout flow */
+  pointer-events: none;
+}
 
-                                        /* iFrame embeds (e.g. maps) — force responsive */
-                                        .rg-embed-responsive iframe,
-                                        iframe[src*="maps"] {
-                                          display: block;
-                                          width: 100%;
-                                          aspect-ratio: 16 / 9;
-                                          height: auto;
-                                        }
+/* iFrame embeds (e.g. maps) — force responsive */
+.rg-embed-responsive iframe,
+iframe[src*="maps"] {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
 
-                                        /* ==========================================================================
+/* ==========================================================================
    12. SCROLL & OVERFLOW SAFETY NET
    ========================================================================== */
 
-                                        /* Global horizontal overflow prevention.
+/* Global horizontal overflow prevention.
    clip preserves position: sticky inside <main> while stopping horizontal scroll. */
-                                        /* Overflow Prevention */
-                                        main,
-                                        .site-main,
-                                        #main-content {
-                                          overflow-x: hidden;
-                                          overflow-x: clip;
-                                          min-width: 0;
-                                          /* prevents flex children from overflowing */
-                                          min-width: 0;
-                                        }
+main,
+.site-main,
+#main-content {
+  overflow-x: hidden;
+  overflow-x: clip;
+  min-width: 0;
+  /* prevents flex children from overflowing */
+}
 
-                                        /* Containers: ensure padding-inline uses safe viewport units */
-                                        .rg-container {
-                                          padding-inline: max(var(--gutter), env(safe-area-inset-left));
-                                          /* This ensures content doesn't go under the notch in landscape */
-                                        }
+/* Containers: ensure padding-inline uses safe viewport units */
+.rg-container {
+  padding-inline: max(var(--gutter), env(safe-area-inset-left));
+  /* This ensures content doesn't go under the notch in landscape */
+}
 
-                                        /* ==========================================================================
+/* ==========================================================================
    13. PRINT PATCHES (additive)
    ========================================================================== */
-                                        @media print {
+@media print {
 
-                                          /* Hide interactive widgets not useful in print */
-                                          .rg-style-switcher,
-                                          .rg-mobile-bottom-bar,
-                                          .rg-whatsapp-float,
-                                          .rg-back-to-top,
-                                          .rg-reading-progress,
-                                          .rg-toast-stack,
-                                          .rg-sticky-pdp-bar,
-                                          .rg-compare-bar {
-                                            display: none !important;
-                                          }
+  /* Hide interactive widgets not useful in print */
+  .rg-style-switcher,
+  .rg-mobile-bottom-bar,
+  .rg-whatsapp-float,
+  .rg-back-to-top,
+  .rg-reading-progress,
+  .rg-toast-stack,
+  .rg-sticky-pdp-bar,
+  .rg-compare-bar {
+    display: none !important;
+  }
 
-                                          /* Expand cart table for print (undo card-stack) */
-                                          table.shop_table.cart thead {
-                                            display: table-header-group !important;
-                                          }
+  /* Expand cart table for print (undo card-stack) */
+  table.shop_table.cart thead {
+    display: table-header-group !important;
+  }
 
-                                          table.shop_table.cart,
-                                          table.shop_table.cart tbody,
-                                          table.shop_table.cart tr,
-                                          table.shop_table.cart td {
-                                            display: table !important;
-                                          }
+  table.shop_table.cart,
+  table.shop_table.cart tbody,
+  table.shop_table.cart tr,
+  table.shop_table.cart td {
+    display: table !important;
+  }
 
-                                          table.shop_table.cart tr {
-                                            display: table-row !important;
-                                          }
+  table.shop_table.cart tr {
+    display: table-row !important;
+  }
 
-                                          table.shop_table.cart td {
-                                            display: table-cell !important;
-                                          }
+  table.shop_table.cart td {
+    display: table-cell !important;
+  }
 
-                                          table.shop_table.cart td::before {
-                                            display: none !important;
-                                            /* hide data-labels */
-                                          }
-                                        }
+  table.shop_table.cart td::before {
+    display: none !important;
+    /* hide data-labels */
+  }
+}

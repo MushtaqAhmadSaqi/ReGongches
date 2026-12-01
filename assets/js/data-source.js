@@ -98,78 +98,105 @@
       return syncProductCache().list;
     },
 
-    getProductById(idOrSlug) {
-      const c = syncProductCache();
-      if (!idOrSlug) return c.list[0] || null;
-      const key = String(idOrSlug);
-      return c.byId.get(key) || c.bySlug.get(key) || c.list[0] || null;
-    },
+      getProductById(idOrSlug, strict = false) {
+        const c = syncProductCache();
+        if (idOrSlug === undefined || idOrSlug === null || idOrSlug === '') return strict ? null : (c.list[0] || null);
+        const key = String(idOrSlug);
+        return c.byId.get(key) || c.bySlug.get(key) || (strict ? null : (c.list[0] || null));
+      },
 
-    getArtisans() {
-      const raw = (window.RG_DATA && window.RG_DATA.artisans) || [];
-      return syncSimpleCache('artisans', raw, (a) => a && a.id).list;
-    },
+      getArtisans() {
+        const raw = (window.RG_DATA && window.RG_DATA.artisans) || [];
+        return syncSimpleCache('artisans', raw, (a) => a && a.id).list;
+      },
 
-    getArtisanById(id) {
-      const raw = (window.RG_DATA && window.RG_DATA.artisans) || [];
-      const c = syncSimpleCache('artisans', raw, (a) => a && a.id);
-      if (!id) return c.list[0] || null;
-      return c.byId.get(id) || c.list[0] || null;
-    },
+        getArtisanById(id, strict = false) {
+          const raw = (window.RG_DATA && window.RG_DATA.artisans) || [];
+          const c = syncSimpleCache('artisans', raw, (a) => a && a.id);
+          if (id === undefined || id === null || id === '') return strict ? null : (c.list[0] || null);
+          return c.byId.get(id) || (strict ? null : (c.list[0] || null));
+        },
 
-    getRegions() {
-      const raw = (window.RG_DATA && window.RG_DATA.regions) || [];
-      return syncSimpleCache('regions', raw, (r) => r && r.id && r.id.toLowerCase()).list;
-    },
+        getRegions() {
+          const raw = (window.RG_DATA && window.RG_DATA.regions) || [];
+          return syncSimpleCache('regions', raw, (r) => r && r.id && r.id.toLowerCase()).list;
+        },
 
-    getRegionById(id) {
-      const raw = (window.RG_DATA && window.RG_DATA.regions) || [];
-      const c = syncSimpleCache('regions', raw, (r) => r && r.id && r.id.toLowerCase());
-      if (!id) return c.list[0] || null;
-      return c.byId.get(String(id).toLowerCase()) || c.list[0] || null;
-    },
+          getRegionById(id, strict = false) {
+            const raw = (window.RG_DATA && window.RG_DATA.regions) || [];
+            const c = syncSimpleCache('regions', raw, (r) => r && r.id && r.id.toLowerCase());
+            if (id === undefined || id === null || id === '') return strict ? null : (c.list[0] || null);
+            return c.byId.get(String(id).toLowerCase()) || (strict ? null : (c.list[0] || null));
+          },
 
-    getReviews(productId) {
-      const raw = (window.RG_DATA && window.RG_DATA.reviews) || [];
-      if (!Array.isArray(raw)) return [];
-      if (_cache.reviews.ref !== raw || _cache.reviews.len !== raw.length) {
-        const list = raw.map(sanitizeRecord);
-        const byProduct = new Map();
-        for (let i = 0; i < list.length; i++) {
-          const rev = list[i];
-          const pid = String(rev.productId || '');
-          if (!byProduct.has(pid)) byProduct.set(pid, []);
-          byProduct.get(pid).push(rev);
-        }
-        _cache.reviews = { ref: raw, len: raw.length, list, byProduct };
-      }
-      if (!productId) return _cache.reviews.list;
-      const filtered = _cache.reviews.byProduct.get(String(productId));
-      return filtered && filtered.length ? filtered : _cache.reviews.list.slice(0, 4);
-    },
+          getReviews(productId) {
+            const raw = (window.RG_DATA && window.RG_DATA.reviews) || [];
+            if (!Array.isArray(raw)) return [];
+            if (_cache.reviews.ref !== raw || _cache.reviews.len !== raw.length) {
+              const list = raw.map(sanitizeRecord);
+              const byProduct = new Map();
+              for (let i = 0; i < list.length; i++) {
+                const rev = list[i];
+                const pid = String(rev.productId || '');
+                if (!byProduct.has(pid)) byProduct.set(pid, []);
+                byProduct.get(pid).push(rev);
+              }
+              _cache.reviews = { ref: raw, len: raw.length, list, byProduct };
+            }
+            if (!productId) return _cache.reviews.list;
+            const filtered = _cache.reviews.byProduct.get(String(productId));
+            return filtered || [];
+          },
 
-    getJournalPosts() {
-      const raw = (window.RG_DATA && window.RG_DATA.journal) || [];
-      return syncSimpleCache('journal', raw, (j) => j && j.id).list;
-    },
+          getJournalPosts() {
+            const raw = (window.RG_DATA && window.RG_DATA.journal) || [];
+            return syncSimpleCache('journal', raw, (j) => j && j.id).list;
+          },
 
-    getJournalPostById(id) {
-      const raw = (window.RG_DATA && window.RG_DATA.journal) || [];
-      const c = syncSimpleCache('journal', raw, (j) => j && j.id);
-      if (!id) return c.list[0] || null;
-      return c.byId.get(id) || c.list[0] || null;
-    },
+            getJournalPostById(id, strict = false) {
+              const raw = (window.RG_DATA && window.RG_DATA.journal) || [];
+              const c = syncSimpleCache('journal', raw, (j) => j && j.id);
+              if (id === undefined || id === null || id === '') return strict ? null : (c.list[0] || null);
+              return c.byId.get(id) || (strict ? null : (c.list[0] || null));
+            },
 
-    formatPKR(amount) {
-      const num = Number(amount) || 0;
-      try {
-        return 'PKR ' + new Intl.NumberFormat('en-PK', { maximumFractionDigits: 0 }).format(num);
-      } catch (e) {
-        return 'PKR ' + num.toLocaleString();
-      }
-    }
-  };
+            getSavedOrders() {
+              try {
+                window.localStorage.removeItem('rg_demo_orders_v1');
+                const parsed = JSON.parse(window.sessionStorage.getItem('rg_demo_orders_v1') || '[]');
+                return Array.isArray(parsed) ? parsed : [];
+              } catch (e) {
+                return [];
+              }
+            },
 
-  window.RG = window.RG || {};
-  window.RG.data = RGDataSource;
-})(window);
+            formatPKR(amount) {
+              const num = Number(amount) || 0;
+              try {
+                return 'PKR ' + new Intl.NumberFormat('en-PK', { maximumFractionDigits: 0 }).format(num);
+              } catch (e) {
+                return 'PKR ' + num.toLocaleString();
+              }
+            }
+          };
+
+          window.RG = window.RG || {};
+          // Sanitize rendered markup before attaching it, including HTML descriptions supplied by the catalog.
+          // Table bodies require a table parsing context to preserve rows.
+          window.RG.render = function render(target, markup) {
+            const purifier = window.DOMPurify;
+            const isTableBody = target.tagName === 'TBODY';
+            const source = isTableBody ? '<table><tbody>' + markup + '</tbody></table>' : String(markup);
+            const fragment = purifier.sanitize(source, {
+              RETURN_DOM_FRAGMENT: true,
+              ADD_TAGS: ['use'],
+              FORBID_TAGS: ['style', 'iframe', 'object', 'embed', 'foreignObject', 'animate', 'set'],
+              FORBID_ATTR: ['style', 'srcdoc', 'autofocus', 'formaction', 'xlink:href']
+            });
+            fragment.querySelectorAll('use').forEach(icon => {
+              if (!/^#icon-[a-z-]+$/.test(icon.getAttribute('href') || '')) icon.remove();
+            });
+            target.replaceChildren(...(isTableBody ? fragment.querySelector('tbody').childNodes : fragment.childNodes));
+          };
+          window.RG.data = RGDataSource;
+        }) (window);

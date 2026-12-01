@@ -14,7 +14,7 @@ window.RG_DATA.products = [
    "Caps & Headwear"
   ],
   "region": "Gilgit",
-  "district": "Gilgit ",
+  "district": "Gilgit",
   "price": 1800,
   "regular_price": 1800,
   "sale_price": null,
@@ -145,7 +145,7 @@ window.RG_DATA.products = [
    "Caps & Headwear"
   ],
   "region": "Hunza",
-  "district": "Hunza ",
+  "district": "Hunza",
   "price": 2600,
   "regular_price": 2600,
   "sale_price": null,
@@ -262,7 +262,7 @@ window.RG_DATA.products = [
    "Custom & Festive Wear"
   ],
   "region": "Gilgit",
-  "district": "Gilgit ",
+  "district": "Gilgit",
   "price": 2900,
   "regular_price": 2900,
   "sale_price": null,
@@ -371,7 +371,7 @@ window.RG_DATA.products = [
    "Caps & Headwear"
   ],
   "region": "Skardu",
-  "district": "Skardu ",
+  "district": "Skardu",
   "price": 1600,
   "regular_price": 1600,
   "sale_price": null,
@@ -489,7 +489,7 @@ window.RG_DATA.products = [
    "Heritage Gifts"
   ],
   "region": "Ghizer",
-  "district": "Ghizer ",
+  "district": "Ghizer",
   "price": 1200,
   "regular_price": 1200,
   "sale_price": null,
@@ -592,7 +592,7 @@ window.RG_DATA.products = [
    "Shawls & Scarves"
   ],
   "region": "Hunza",
-  "district": "Hunza ",
+  "district": "Hunza",
   "price": 5000,
   "regular_price": 5000,
   "sale_price": null,
@@ -706,7 +706,7 @@ window.RG_DATA.products = [
    "Shawls & Scarves"
   ],
   "region": "Nagar",
-  "district": "Nagar ",
+  "district": "Nagar",
   "price": 4200,
   "regular_price": 4500,
   "sale_price": 4200,
@@ -821,7 +821,7 @@ window.RG_DATA.products = [
    "Textile Accessories"
   ],
   "region": "Gilgit",
-  "district": "Gilgit ",
+  "district": "Gilgit",
   "price": 3200,
   "regular_price": 3200,
   "sale_price": null,
@@ -930,7 +930,7 @@ window.RG_DATA.products = [
    "Heritage Gifts"
   ],
   "region": "Shigar",
-  "district": "Shigar ",
+  "district": "Shigar",
   "price": 1900,
   "regular_price": 1900,
   "sale_price": null,
@@ -1038,7 +1038,7 @@ window.RG_DATA.products = [
    "Waistcoats & Outerwear"
   ],
   "region": "Gilgit",
-  "district": "Gilgit ",
+  "district": "Gilgit",
   "price": 6500,
   "regular_price": 6500,
   "sale_price": null,
@@ -1158,7 +1158,7 @@ window.RG_DATA.products = [
    "Custom & Festive Wear"
   ],
   "region": "Hunza",
-  "district": "Hunza ",
+  "district": "Hunza",
   "price": 7200,
   "regular_price": 7200,
   "sale_price": null,
@@ -1277,7 +1277,7 @@ window.RG_DATA.products = [
    "Custom & Festive Wear"
   ],
   "region": "Ghizer",
-  "district": "Ghizer ",
+  "district": "Ghizer",
   "price": 18500,
   "regular_price": 18500,
   "sale_price": null,
@@ -1390,7 +1390,7 @@ window.RG_DATA.products = [
    "Waistcoats & Outerwear"
   ],
   "region": "Skardu",
-  "district": "Skardu ",
+  "district": "Skardu",
   "price": 9800,
   "regular_price": 9800,
   "sale_price": null,
@@ -1502,7 +1502,7 @@ window.RG_DATA.products = [
    "Custom & Festive Wear"
   ],
   "region": "Hunza",
-  "district": "Hunza ",
+  "district": "Hunza",
   "price": 14500,
   "regular_price": 14500,
   "sale_price": null,
@@ -1609,7 +1609,7 @@ window.RG_DATA.products = [
    "Traditional Dresses"
   ],
   "region": "Nagar",
-  "district": "Nagar ",
+  "district": "Nagar",
   "price": 8900,
   "regular_price": 8900,
   "sale_price": null,
@@ -1714,7 +1714,7 @@ window.RG_DATA.products = [
    "Traditional Dresses"
   ],
   "region": "Hunza",
-  "district": "Hunza ",
+  "district": "Hunza",
   "price": 38000,
   "regular_price": 38000,
   "sale_price": null,
@@ -1821,7 +1821,7 @@ window.RG_DATA.products = [
    "Waistcoats & Outerwear"
   ],
   "region": "Gilgit",
-  "district": "Gilgit ",
+  "district": "Gilgit",
   "price": 24000,
   "regular_price": 24000,
   "sale_price": null,
@@ -1920,7 +1920,7 @@ window.RG_DATA.products = [
    "Textile Accessories"
   ],
   "region": "Hunza",
-  "district": "Hunza ",
+  "district": "Hunza",
   "price": 2200,
   "regular_price": 2200,
   "sale_price": null,
@@ -2029,7 +2029,7 @@ window.RG_DATA.products = [
    "Heritage Gifts"
   ],
   "region": "Gilgit",
-  "district": "Gilgit ",
+  "district": "Gilgit",
   "price": 900,
   "regular_price": 900,
   "sale_price": null,
@@ -2128,7 +2128,7 @@ window.RG_DATA.products = [
    "Textile Accessories"
   ],
   "region": "Astore",
-  "district": "Astore ",
+  "district": "Astore",
   "price": 1500,
   "regular_price": 1500,
   "sale_price": null,
@@ -2231,7 +2231,7 @@ window.RG_DATA.products = [
    "Heritage Gifts"
   ],
   "region": "Ghanche",
-  "district": "Ghanche ",
+  "district": "Ghanche",
   "price": 1400,
   "regular_price": 1400,
   "sale_price": null,
@@ -2332,7 +2332,7 @@ window.RG_DATA.products = [
    "Heritage Gifts"
   ],
   "region": "Hunza",
-  "district": "Hunza ",
+  "district": "Hunza",
   "price": 3400,
   "regular_price": 3400,
   "sale_price": null,
@@ -2439,7 +2439,7 @@ window.RG_DATA.products = [
    "Home Textiles"
   ],
   "region": "Shigar",
-  "district": "Shigar ",
+  "district": "Shigar",
   "price": 2800,
   "regular_price": 2800,
   "sale_price": null,
@@ -2546,7 +2546,7 @@ window.RG_DATA.products = [
    "Heritage Gifts"
   ],
   "region": "Mixed",
-  "district": "Gilgit & Hunza ",
+  "district": "Gilgit & Hunza",
   "price": 5500,
   "regular_price": 5900,
   "sale_price": 5500,
@@ -2660,7 +2660,7 @@ window.RG_DATA.products = [
    "Textile Accessories"
   ],
   "region": "Mixed",
-  "district": "Gilgit & Ghanche ",
+  "district": "Gilgit & Ghanche",
   "price": 2900,
   "regular_price": 3200,
   "sale_price": 2900,

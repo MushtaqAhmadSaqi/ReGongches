@@ -18,12 +18,6 @@
       const container = document.getElementById('rg-account-container');
       if (!container) return;
 
-      this.restoreSession();
-      this.renderOrders();
-
-      if (container.dataset.rgBound === '1') return;
-      container.dataset.rgBound = '1';
-
       const tabList = container.querySelector('.woocommerce-MyAccount-navigation ul');
       if (tabList) tabList.setAttribute('role', 'tablist');
 
@@ -77,6 +71,8 @@
         });
       });
 
+      this.restoreSession();
+      this.renderOrders();
       this.bindAuthDemo();
       this.bindOrderTracker();
     },
@@ -101,31 +97,32 @@
     renderOrders() {
       const tbody = document.getElementById('rg-account-orders-tbody');
       if (!tbody) return;
-      const orders = (window.RG.checkout && window.RG.checkout.getSavedOrders()) || [];
+      const orders = (window.RG.checkout && window.RG.checkout.getSavedOrders()) ||
+        (window.RG.data && window.RG.data.getSavedOrders ? window.RG.data.getSavedOrders() : []);
       const fmt = window.RG.data.formatPKR;
 
       if (!orders.length) {
-        tbody.innerHTML = `
+        window.RG.render(tbody, `
           <tr>
-            <td><strong>RG-202647</strong></td>
+            <td><strong>RG-202647</strong> <span class="rg-badge rg-badge--hand-finished">Sample Prototype Order</span></td>
             <td>2026-10-18</td>
-            <td><span class="rg-text-sm">Quality Checked</span></td>
+            <td><span class="rg-badge rg-badge--verified">Quality Checked (Sample)</span></td>
             <td>PKR 6,800 (2 items)</td>
-            <td><a href="order-confirmation.html?order=RG-202647" class="rg-btn rg-btn--outline rg-btn--sm">View Receipt</a></td>
+            <td><a href="order-confirmation.html?order=RG-202647" class="rg-btn rg-btn--outline rg-btn--sm">View Sample Receipt</a></td>
           </tr>
-        `;
+        `);
         return;
       }
 
-      tbody.innerHTML = orders.map((o) => `
+      window.RG.render(tbody, orders.map((o) => `
         <tr>
           <td><strong>${escHtml(o.orderNumber)}</strong></td>
           <td>${escHtml(o.date)}</td>
-          <td><span class="rg-text-sm">${escHtml(o.status)}</span></td>
+          <td><span class="rg-badge rg-badge--verified">${escHtml(o.status)}</span></td>
           <td>${fmt(o && o.summary ? o.summary.total : 0)}</td>
           <td><a href="order-confirmation.html?order=${encodeURIComponent(o.orderNumber || '')}" class="rg-btn rg-btn--outline rg-btn--sm">View Receipt</a></td>
         </tr>
-      `).join('');
+      `).join(''));
     },
 
     bindAuthDemo() {
@@ -152,22 +149,38 @@
       const statusMsg = document.getElementById('rg-track-order-status');
       if (!trackBtn || !resultBox) return;
       trackBtn.addEventListener('click', () => {
-        const ordId = inputEl ? String(inputEl.value || '').trim().toUpperCase() : 'RG-202647';
+        const ordId = inputEl ? String(inputEl.value || '').trim().toUpperCase() : '';
         if (!ordId) {
+          resultBox.hidden = true;
+          if (statusMsg) statusMsg.textContent = 'Enter an Order ID from this browser session or sample ID RG-202647.';
           window.RG.ui.toast('Please enter an Order ID (for example RG-202647).');
           if (inputEl) inputEl.focus();
           return;
         }
-        const saved = (window.RG.checkout && window.RG.checkout.getSavedOrders()) || [];
+        const saved = (window.RG.checkout && window.RG.checkout.getSavedOrders()) ||
+          (window.RG.data && window.RG.data.getSavedOrders ? window.RG.data.getSavedOrders() : []);
         const match = saved.find((o) => String(o.orderNumber || '').toUpperCase() === ordId);
-        if (statusMsg) {
-          statusMsg.innerHTML = match
-            ? `Showing live batch timeline for <strong>${escHtml(match.orderNumber)}</strong> (${escHtml(match.customer && match.customer.city ? match.customer.city : 'Pakistan')} · Placed ${escHtml(match.date)}).`
-            : `Showing benchmark dispatch timeline for sample order <strong>${escHtml(ordId)}</strong>.`;
-        }
-        resultBox.hidden = false;
-        window.RG.ui.toast(`Updated timeline for ${ordId}.`);
-      });
+          const isSample = ['RG-202647', 'RG-2026-0104', 'RG-2026-0089'].includes(ordId);
+          if (match) {
+            if (statusMsg) {
+              window.RG.render(statusMsg, `Showing recorded prototype order <strong>${escHtml(match.orderNumber)}</strong> (${escHtml(match.customer && match.customer.city ? match.customer.city : 'Pakistan')} · Placed ${escHtml(match.date)}). No live courier dispatch active in static preview.`);
+            }
+            resultBox.hidden = false;
+            window.RG.ui.toast(`Loaded prototype status for ${ordId}.`);
+          } else if (isSample) {
+            if (statusMsg) {
+              window.RG.render(statusMsg, `Showing illustrative sample timeline for <strong>${escHtml(ordId)}</strong> (prototype sample — not a live courier parcel).`);
+            }
+            resultBox.hidden = false;
+            window.RG.ui.toast(`Showing sample timeline for ${ordId}.`);
+          } else {
+            resultBox.hidden = true;
+            if (statusMsg) {
+              window.RG.render(statusMsg, `No recorded session or sample order matched <strong>${escHtml(ordId)}</strong>. Place a prototype order at checkout or test sample ID <code>RG-202647</code>.`);
+            }
+            window.RG.ui.toast(`Order ${ordId} not found.`);
+          }
+        });
     }
   };
 

@@ -17,9 +17,26 @@
   }
 
   function formatPkPhoneMask(raw) {
-    const digits = String(raw || '').replace(/\D/g, '').slice(0, 11);
+    let digits = String(raw || '').replace(/\D/g, '');
+    digits = digits.replace(/^(?:0092|92)(?=3)/, '0');
+    if (digits.length >= 10 && digits.startsWith('3')) {
+      digits = '0' + digits;
+    }
+    digits = digits.slice(0, 11);
     if (digits.length <= 4) return digits;
     return `${digits.slice(0, 4)}-${digits.slice(4)}`;
+  }
+
+  function mapDigitCaret(masked, digitsBefore) {
+    if (digitsBefore <= 0) return 0;
+    let seen = 0;
+    for (let i = 0; i < masked.length; i++) {
+      if (/\d/.test(masked[i])) {
+        seen++;
+        if (seen >= digitsBefore) return i + 1;
+      }
+    }
+    return masked.length;
   }
 
   function getOrders() {
@@ -42,6 +59,7 @@
 
   const RGCheckout = {
     _globalCartBound: false,
+    _submitting: false,
     _qtyDebounce: null,
 
     init() {
@@ -68,22 +86,22 @@
       const fmt = window.RG.data.formatPKR;
 
       if (summary.items.length === 0) {
-        wrap.innerHTML = `
+        window.RG.render(wrap, `
           <div class="rg-cart-empty">
             <h2>Your bag is currently empty</h2>
             <p class="rg-text-muted rg-mb-6">Start with our most-loved pieces from Gilgit and Hunza, or explore caps, hand-loomed shawls, and heritage gifts by valley.</p>
             <a href="shop.html" class="rg-btn rg-btn--primary">Explore the collection</a>
           </div>
-        `;
+        `);
         return;
       }
 
-      wrap.innerHTML = `
+      window.RG.render(wrap, `
         <div class="rg-shipping-bar ${summary.freeShippingRemaining === 0 ? 'is-unlocked' : ''}">
           <div>
             ${summary.freeShippingRemaining > 0
           ? `Add <strong>${fmt(summary.freeShippingRemaining)}</strong> more for free delivery across Pakistan.`
-              : `< strong > Free nationwide delivery unlocked.</strong > `}
+          : `<strong > Free nationwide delivery unlocked.</strong> `}
           </div>
           <div class="rg-shipping-bar__track"><div class="rg-shipping-bar__fill" data-progress="${summary.freeShippingProgress}"></div></div>
         </div>
@@ -107,8 +125,8 @@
                     <td class="product-name" data-label="Product">
                       <div class="rg-cart-product-cell">
                         ${item.image
-                          ? `< img src = "${escHtml(item.image)}" alt = "${escHtml(item.name)}" width = "64" height = "80" /> `
-                          : `< span class= "rg-cart-thumb-fallback" > ${ window.RG.ui.renderMediaPlaceholder(item, 'thumb') }</span > `}
+              ? `<img src = "${escHtml(item.image)}" alt = "${escHtml(item.name)}" width = "64" height = "80" /> `
+              : `<span class= "rg-cart-thumb-fallback" > ${window.RG.ui.renderMediaPlaceholder(item, 'thumb')}</span> `}
                         <div>
                           <a href="product.html?id=${encodeURIComponent(item.productId)}"><strong>${escHtml(item.name)}</strong></a>
                           <div class="rg-text-sm">Origin: ${escHtml(item.region)} · ${escHtml(item.craft_type)}</div>
@@ -163,7 +181,7 @@
           <div class="cart_totals">
             <h2 class="rg-mb-4">Order Summary</h2>
             <div class="rg-stack-sm">
-              <div class="rg-totals-row"><span>Subtotal (${summary.count} items)</span><strong>${fmt(summary.subtotal)}</strong></div>
+              <div class="rg-totals-row"><span>Subtotal (${summary.count} ${summary.count === 1 ? 'item' : 'items'})</span><strong>${fmt(summary.subtotal)}</strong></div>
               ${summary.discount > 0 ? `<div class="rg-totals-row"><span>Discount (${escHtml(summary.couponCode)})</span><strong>− ${fmt(summary.discount)}</strong></div>` : ''}
               ${summary.giftWrapCost > 0 ? `<div class="rg-totals-row"><span>Heritage Gift Wrap</span><strong>${fmt(summary.giftWrapCost)}</strong></div>` : ''}
               <div class="rg-totals-row"><span>Tracked Delivery</span><strong>${summary.delivery === 0 ? 'FREE' : fmt(summary.delivery)}</strong></div>
@@ -180,7 +198,7 @@
             </div>
           </div>
         </div>
-      `;
+      `);
 
       const fill = wrap.querySelector('.rg-shipping-bar__fill');
       if (fill) fill.style.width = `${summary.freeShippingProgress}%`;
@@ -188,7 +206,8 @@
       wrap.querySelectorAll('[data-rg-cart-qty-input]').forEach((qtyField) => {
         qtyField.addEventListener('change', () => {
           const k = qtyField.getAttribute('data-rg-cart-qty-input');
-          window.RG.cart.updateQty(k, qtyField.value);
+          const qty = Math.max(1, Math.min(99, Math.trunc(Number(qtyField.value)) || 1));
+          window.RG.cart.updateQty(k, qty);
         });
       });
 
@@ -229,7 +248,7 @@
 
     getSelectedCarrier() {
       const checked = document.querySelector('input[name="shipping_method"]:checked');
-      return checked ? checked.value : 'leopards_tcs';
+      return checked ? checked.value : 'leopards';
     },
 
     renderCheckoutSummary() {
@@ -238,11 +257,15 @@
       const summary = window.RG.cart.getSummary();
       const fmt = window.RG.data.formatPKR;
       const carrier = this.getSelectedCarrier();
-      const deliveryWindow = window.RG.cart.getEstimatedDeliveryWindow(carrier);
+      const city = document.getElementById('billing_city')?.value || '';
+      const deliveryWindow = window.RG.cart.getEstimatedDeliveryWindow(carrier, city);
+      const carrierName = { leopards: 'Leopards Courier', tcs: 'TCS Express', pakistan_post: 'Pakistan Post' }[carrier] || 'Leopards Courier';
+      document.querySelectorAll('[data-estimate]').forEach(el => { el.textContent = 'Est. delivery ' + window.RG.cart.getEstimatedDeliveryWindow(el.dataset.estimate, city); });
+      const submit = document.querySelector('#rg-checkout-form [type=submit]'); if (submit) submit.disabled = !summary.count;
 
       const windowBanner = document.getElementById('rg-checkout-delivery-window');
       if (windowBanner) {
-        windowBanner.textContent = `Estimated arrival: ${deliveryWindow} via ${carrier === 'pakistan_post' ? 'Pakistan Post' : 'Leopards / TCS Tracked'}.`;
+        windowBanner.textContent = `Estimated arrival: ${deliveryWindow} via ${carrierName}.`;
       }
 
       const codInput = document.querySelector('input[name="payment_method"][value="cod"]');
@@ -262,15 +285,15 @@
       }
 
       if (summary.count === 0) {
-        box.innerHTML = `
+        window.RG.render(box, `
           <div class="woocommerce-info">
             <span>Your shopping bag is currently empty. <a href="shop.html"><strong>Browse the collection</strong></a> to add pieces before checking out.</span>
           </div>
-        `;
+        `);
         return;
       }
 
-      box.innerHTML = `
+      window.RG.render(box, `
         <div class="rg-stack-sm rg-mb-4">
           ${summary.items.map((i) => `
             <div class="rg-checkout-item">
@@ -283,13 +306,13 @@
           <div class="rg-totals-row"><span>Subtotal</span><span class="rg-tabular">${fmt(summary.subtotal)}</span></div>
           ${summary.discount > 0 ? `<div class="rg-totals-row"><span>Promo (${escHtml(summary.couponCode)})</span><strong class="rg-tabular">− ${fmt(summary.discount)}</strong></div>` : ''}
           ${summary.giftWrapCost > 0 ? `<div class="rg-totals-row"><span>Heritage Gift Wrap</span><span class="rg-tabular">${fmt(summary.giftWrapCost)}</span></div>` : ''}
-          <div class="rg-totals-row"><span>Delivery (${carrier === 'pakistan_post' ? 'Pakistan Post' : 'Leopards / TCS'})</span><strong class="rg-tabular">${summary.delivery === 0 ? 'FREE' : fmt(summary.delivery)}</strong></div>
+          <div class="rg-totals-row"><span>Delivery (${carrierName})</span><strong class="rg-tabular">${summary.delivery === 0 ? 'FREE' : fmt(summary.delivery)}</strong></div>
           <div class="rg-totals-row"><span>Est. delivery</span><strong class="rg-tabular">${escHtml(deliveryWindow)}</strong></div>
           <div class="rg-totals-row rg-totals-row--grand">
             <span>Total Payable</span><span class="rg-tabular">${fmt(summary.total)}</span>
           </div>
         </div>
-      `;
+      `);
     },
 
     validateField(field, form) {
@@ -316,18 +339,19 @@
         errorMsg = entry ? entry.msg : 'This field is required.';
       }
 
+      if (typeof field.setCustomValidity === 'function') field.setCustomValidity(errorMsg);
       if (errorMsg) {
         if (field.classList) field.classList.add('is-invalid');
         if (field.setAttribute) {
           field.setAttribute('aria-invalid', 'true');
-          if (entry && entry.el && entry.el.id) field.setAttribute('aria-describedby', entry.el.id);
+          if (entry?.el?.id) field.setAttribute('aria-describedby', field.name === 'billing_phone' ? 'rg-phone-help rg-phone-error' : entry.el.id);
         }
         if (entry && entry.el) entry.el.textContent = errorMsg;
       } else {
         if (field.classList) field.classList.remove('is-invalid');
         if (field.removeAttribute) {
           field.removeAttribute('aria-invalid');
-          field.removeAttribute('aria-describedby');
+          if (field.name === 'billing_phone') field.setAttribute('aria-describedby', 'rg-phone-help rg-phone-error');
         }
         if (entry && entry.el) entry.el.textContent = '';
       }
@@ -341,11 +365,22 @@
 
       this.renderCheckoutSummary();
 
+      form.elements.billing_city?.addEventListener?.('change', () => this.renderCheckoutSummary());
+      form.elements.billing_city?.addEventListener?.('input', () => this.renderCheckoutSummary());
       const phoneEl = form.elements.billing_phone;
       if (phoneEl && typeof phoneEl.addEventListener === 'function') {
         phoneEl.addEventListener('input', () => {
-          const masked = formatPkPhoneMask(phoneEl.value);
-          if (phoneEl.value !== masked) phoneEl.value = masked;
+          const oldVal = phoneEl.value;
+          const caret = typeof phoneEl.selectionStart === 'number' ? phoneEl.selectionStart : oldVal.length;
+          const digitsBefore = oldVal.slice(0, caret).replace(/\D/g, '').replace(/^(?:0092|92)(?=3)/, '0').length;
+          const masked = formatPkPhoneMask(oldVal);
+          if (oldVal !== masked) {
+            phoneEl.value = masked;
+            if (typeof phoneEl.setSelectionRange === 'function') {
+              const nextCaret = mapDigitCaret(masked, digitsBefore);
+              phoneEl.setSelectionRange(nextCaret, nextCaret);
+            }
+          }
         });
       }
 
@@ -355,8 +390,11 @@
 
       form.querySelectorAll('input, select').forEach((field) => {
         field.addEventListener('input', () => {
-          field.classList.remove('is-invalid');
-          field.removeAttribute('aria-invalid');
+          if (field.classList.contains('is-invalid') || field.getAttribute('aria-invalid') === 'true') {
+            this.validateField(field, form);
+          } else if (typeof field.setCustomValidity === 'function') {
+            field.setCustomValidity('');
+          }
         });
         field.addEventListener('blur', () => {
           this.validateField(field, form);
@@ -368,98 +406,178 @@
 
       form.addEventListener('submit', (e) => {
         e.preventDefault();
+        if (this._submitting) return;
+
         let valid = true;
         let firstInvalid = null;
         const errors = [];
 
-            const fieldNames = ['billing_full_name', 'billing_phone', 'billing_email', 'billing_state', 'billing_city', 'billing_address_1'];
-            fieldNames.forEach((fname) => {
-              const field = form.elements[fname];
-              if (!field) return;
-              const msg = this.validateField(field, form);
-              if (msg) {
-                valid = false;
-                errors.push(msg);
-                if (!firstInvalid) firstInvalid = field;
-              }
-            });
-
-            const summaryBox = document.getElementById('rg-checkout-error-summary');
-            if (!valid) {
-              if (summaryBox) {
-                summaryBox.hidden = false;
-                summaryBox.innerHTML = `<span>Please fix ${errors.length} ${errors.length === 1 ? 'field' : 'fields'} below before placing your order.</span>`;
-              }
-              if (firstInvalid && typeof firstInvalid.focus === 'function') {
-                if (typeof firstInvalid.scrollIntoView === 'function') {
-                  firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
-                firstInvalid.focus({ preventScroll: true });
-              }
-              window.RG.ui.toast('Please check the highlighted delivery fields.');
-              return;
-            }
-            if (summaryBox) summaryBox.hidden = true;
-
-            const summary = window.RG.cart.getSummary();
-            const orderNumber = 'RG-' + Math.floor(100000 + Math.random() * 900000);
-            const order = {
-              orderNumber,
-              date: new Date().toISOString().slice(0, 10),
-              status: 'Confirmed',
-              customer: {
-                name: String(form.elements.billing_full_name.value || '').trim().slice(0, 80),
-                province: String(form.elements.billing_state.value || '').slice(0, 60),
-                city: String(form.elements.billing_city.value || '').trim().slice(0, 60)
-              },
-              shippingMethod: this.getSelectedCarrier(),
-              paymentMethod: form.elements.payment_method.value,
-              summary
-            };
-
-            saveOrder(order);
-            window.RG.cart.clear();
-            window.location.href = `order-confirmation.html?order=${orderNumber}`;
-          });
-      },
-
-        initOrderConfirmationPage() {
-        const box = document.getElementById('rg-order-confirmation-box');
-        if(!box) return;
-
-        const orders = getOrders();
-        const params = new URLSearchParams(window.location.search);
-        const ordId = params.get('order');
-        const order = orders.find((o) => o.orderNumber === ordId) || orders[0] || {
-          orderNumber: 'RG-202647',
-          date: '2026-10-22',
-          status: 'Confirmed',
-          customer: { name: 'ReGongches Customer', city: 'Islamabad', province: 'Islamabad Capital Territory' },
-          paymentMethod: 'Cash on Delivery (COD)',
-          summary: {
-            items: [{ name: 'Traditional Gilgiti Cap (Hand-Woven Patti)', size: '56 cm (M)', qty: 1, price: 1800, region: 'Gilgit' }],
-          total: 2050,
-            estimatedDelivery: window.RG.cart.getEstimatedDeliveryWindow()
+        const fieldNames = ['billing_full_name', 'billing_phone', 'billing_email', 'billing_state', 'billing_city', 'billing_address_1'];
+        fieldNames.forEach((fname) => {
+          const field = form.elements[fname];
+          if (!field) return;
+          const msg = this.validateField(field, form);
+          if (msg) {
+            valid = false;
+            errors.push({ id: field.id, msg });
+            if (!firstInvalid) firstInvalid = field;
           }
+        });
+
+        const summaryBox = document.getElementById('rg-checkout-error-summary');
+        if (!valid) {
+          if (summaryBox) {
+            summaryBox.hidden = false;
+            window.RG.render(summaryBox, `
+                  <div>
+                    <strong>Please fix ${errors.length} ${errors.length === 1 ? 'field' : 'fields'} below before placing your order:</strong>
+                    <ul>${errors.map((err) => `<li><a href="#${escHtml(err.id)}">${escHtml(err.msg)}</a></li>`).join('')}</ul>
+                  </div>
+                `);
+          }
+          if (firstInvalid && typeof firstInvalid.focus === 'function') {
+            if (typeof firstInvalid.scrollIntoView === 'function') {
+              firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            firstInvalid.focus({ preventScroll: true });
+          }
+          window.RG.ui.toast('Please check the highlighted delivery fields.');
+          return;
+        }
+        if (summaryBox) summaryBox.hidden = true;
+
+        const summary = window.RG.cart.getSummary();
+        summary.estimatedDelivery = window.RG.cart.getEstimatedDeliveryWindow(this.getSelectedCarrier(), form.elements.billing_city?.value || '');
+        if (!summary.count || (summary.hasMadeToOrder && form.elements.payment_method.value === 'cod')) return;
+
+        this._submitting = true;
+        const submitBtn = document.getElementById('place_order');
+        if (submitBtn) submitBtn.disabled = true;
+
+        const orderNumber = 'RG-' + Math.floor(100000 + Math.random() * 900000);
+        const order = {
+          orderNumber,
+          date: new Date().toISOString().slice(0, 10),
+          status: 'Demo Order Recorded',
+          customer: {
+            name: String(form.elements.billing_full_name.value || '').trim().slice(0, 80),
+            province: String(form.elements.billing_state.value || '').slice(0, 60),
+            city: String(form.elements.billing_city.value || '').trim().slice(0, 60)
+          },
+          shippingMethod: this.getSelectedCarrier(),
+          paymentMethod: form.elements.payment_method.value,
+          summary
         };
 
-        const fmt = window.RG.data.formatPKR;
-        const cfg = window.RG.data.getConfig();
-        const firstName = escHtml(String(order.customer.name || '').split(' ')[0] || 'Valued Customer');
-        const waMsg = encodeURIComponent(`Assalam-o-Alaikum ReGongches! Please confirm my order ${order.orderNumber} (${fmt(order.summary.total)}) for ${order.customer.name} in ${order.customer.city}.`);
+        saveOrder(order);
+        window.RG.cart.clear();
+        window.location.href = `order-confirmation.html?order=${orderNumber}`;
+      });
+    },
 
-        box.innerHTML = `
+    initOrderConfirmationPage() {
+      const box = document.getElementById('rg-order-confirmation-box');
+      if (!box) return;
+
+      const orders = getOrders();
+      const params = new URLSearchParams(window.location.search);
+      const ordId = params.get('order');
+      const fmt = window.RG.data.formatPKR;
+      const cfg = window.RG.data.getConfig();
+
+      let order = ordId ? orders.find((o) => o.orderNumber === ordId) : orders[0];
+      let isSampleOrder = false;
+      if (!order && ordId && ordId.toUpperCase() === 'RG-202647') {
+        isSampleOrder = true;
+        order = {
+          orderNumber: 'RG-202647',
+          date: '2026-10-18',
+          status: 'Sample Prototype Order',
+          customer: { name: 'Areeba Khan', province: 'Islamabad Capital Territory', city: 'Islamabad' },
+          shippingMethod: 'leopards',
+          paymentMethod: 'bacs',
+          summary: {
+            items: [
+              { productId: 1, name: 'Traditional Gilgiti Cap', size: '56 cm (M)', region: 'Gilgit', price: 1800, qty: 1 },
+              { productId: 6, name: 'Embroidered Wool Shawl', size: 'One size (100×220 cm)', region: 'Hunza', price: 5000, qty: 1 }
+            ],
+            total: 6800,
+            estimatedDelivery: 'Sample 2–3 working days'
+          }
+        };
+      }
+
+      if (!order) {
+        window.RG.render(box, `
+            <div class="rg-cart-empty">
+              <h2>${ordId ? `No receipt found for "${escHtml(ordId)}"` : 'No order receipt is available in this session.'}</h2>
+              <p class="rg-text-muted rg-mb-6">Prototype checkout receipts are stored only for your current browser session.</p>
+              <div class="rg-flex-wrap">
+                <a href="shop.html" class="rg-btn rg-btn--primary">Browse the collection</a>
+                <a href="account.html" class="rg-btn rg-btn--outline">Go to My Account</a>
+              </div>
+            </div>
+          `);
+        return;
+      }
+
+      const firstName = escHtml(String((order.customer && order.customer.name) || '').split(' ')[0] || 'Valued Customer');
+      const courierLabel = {
+        leopards: 'Leopards Courier',
+        tcs: 'TCS Express',
+        pakistan_post: 'Pakistan Post Registered Parcel'
+      }[order.shippingMethod] || 'Leopards Courier';
+      const payMethod = String(order.paymentMethod || 'cod').toLowerCase();
+      const payLabels = {
+        cod: 'Cash on Delivery (COD)',
+        bacs: 'Raast / Bank Transfer (IBFT)',
+        easypaisa: 'Easypaisa Mobile Wallet',
+        jazzcash: 'JazzCash Mobile Wallet'
+      };
+      const payLabel = payLabels[payMethod] || payMethod.toUpperCase();
+      const supportPhone = escHtml(cfg.supportPhone || '+92 340 8500976');
+      const supportEmail = escHtml(cfg.supportEmail || 'care@regongches.store');
+
+      let paymentInstructionsHtml = '';
+      if (payMethod === 'bacs') {
+        paymentInstructionsHtml = `
+            <div class="rg-checkout-card rg-mb-6" id="rg-payment-instructions">
+              <h2 class="rg-mb-4">Raast / Bank Transfer (IBFT) Next Steps</h2>
+              <p>This static storefront prototype records your summary locally without taking a live payment. To arrange an actual Raast or IBFT transfer for Order <strong>${escHtml(order.orderNumber)}</strong> (${fmt(order.summary.total)}), quote this reference when messaging <strong>${supportPhone}</strong> on WhatsApp or writing to <strong>${supportEmail}</strong> for verified account details.</p>
+            </div>
+          `;
+      } else if (payMethod === 'easypaisa' || payMethod === 'jazzcash') {
+        paymentInstructionsHtml = `
+            <div class="rg-checkout-card rg-mb-6" id="rg-payment-instructions">
+              <h2 class="rg-mb-4">${escHtml(payLabel)} Next Steps</h2>
+              <p>No automated wallet debit occurred in this prototype checkout. Quote reference <strong>${escHtml(order.orderNumber)}</strong> (${fmt(order.summary.total)}) via WhatsApp at <strong>${supportPhone}</strong> to confirm transfer details before sending funds.</p>
+            </div>
+          `;
+      } else {
+        paymentInstructionsHtml = `
+            <div class="rg-checkout-card rg-mb-6" id="rg-payment-instructions">
+              <h2 class="rg-mb-4">Cash on Delivery (COD) Summary</h2>
+              <p>No advance online charge was taken. In live dispatch, ${fmt(order.summary.total)} is payable in cash to ${escHtml(courierLabel)} upon parcel arrival in ${escHtml(order.customer.city)}.</p>
+            </div>
+          `;
+      }
+
+      const waMsg = encodeURIComponent(`Assalam-o-Alaikum ReGongches! Order ref ${order.orderNumber} (${fmt(order.summary.total)}, ${payLabel}, ${courierLabel}) for ${order.customer.name} in ${order.customer.city}.`);
+
+      window.RG.render(box, `
         <div class="woocommerce-message">
-          <span><strong>Thank you, ${firstName}. Order ${escHtml(order.orderNumber)} is confirmed.</strong> We will message you on WhatsApp once dispatched.</span>
+          <span><strong>${isSampleOrder ? `Sample Prototype Order ${escHtml(order.orderNumber)}.` : `Thank you, ${firstName}. Prototype order ${escHtml(order.orderNumber)} is recorded locally.`}</strong> No live charge or courier dispatch was triggered.</span>
           <button type="button" class="rg-btn rg-btn--outline rg-btn--sm no-print" data-rg-print-receipt="1">Print Receipt</button>
         </div>
 
         <div class="rg-grid rg-grid--4 rg-checkout-card rg-mb-6">
           <div><span class="rg-text-sm">Order Number</span><br><strong class="rg-tabular">${escHtml(order.orderNumber)}</strong></div>
-          <div><span class="rg-text-sm">Date</span><br><strong class="rg-tabular">${escHtml(order.date)}</strong></div>
-          <div><span class="rg-text-sm">Destination</span><br><strong>${escHtml(order.customer.city)}, ${escHtml(order.customer.province)}</strong></div>
-          <div><span class="rg-text-sm">Payment &amp; Total</span><br><strong class="rg-tabular">${escHtml(String(order.paymentMethod).toUpperCase())} · ${fmt(order.summary.total)}</strong></div>
+          <div><span class="rg-text-sm">Date &amp; Status</span><br><strong class="rg-tabular">${escHtml(order.date)}</strong><br><span class="rg-text-sm">${escHtml(order.status || 'Demo Order Recorded')}</span></div>
+          <div><span class="rg-text-sm">Destination &amp; Courier</span><br><strong>${escHtml(order.customer.city)}, ${escHtml(order.customer.province)}</strong><br><span class="rg-text-sm">${escHtml(courierLabel)}${order.summary && order.summary.estimatedDelivery ? ` · Est. ${escHtml(order.summary.estimatedDelivery)}` : ''}</span></div>
+          <div><span class="rg-text-sm">Payment &amp; Total</span><br><strong class="rg-tabular">${escHtml(payLabel)} · ${fmt(order.summary.total)}</strong></div>
         </div>
+
+        ${paymentInstructionsHtml}
 
         <div class="rg-checkout-card rg-mb-6">
           <h2 class="rg-mb-4">Items &amp; Origin Summary</h2>
@@ -475,19 +593,19 @@
 
         <div class="no-print rg-flex-wrap">
           <a href="https://wa.me/${encodeURIComponent(cfg.whatsappNumber)}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="rg-btn rg-btn--primary">
-            Confirm Order on WhatsApp
+            Share Order via WhatsApp
           </a>
           <a href="account.html" class="rg-btn rg-btn--secondary">Track Order in My Account</a>
           <a href="shop.html" class="rg-btn rg-btn--outline">Continue Shopping</a>
         </div>
-      `;
-      },
+      `);
+    },
 
-        getSavedOrders() {
-        return getOrders();
-      }
+    getSavedOrders() {
+      return getOrders();
+    }
   };
 
-    window.RG = window.RG || {};
-    window.RG.checkout = RGCheckout;
-  })(window, document);
+  window.RG = window.RG || {};
+  window.RG.checkout = RGCheckout;
+})(window, document);

@@ -1,3 +1,77 @@
+# Storefront audit and upgrade blueprint
+
+## Six-phase upgrade verification summary (1 December 2026)
+
+All six implementation and verification phases in `docs/GEMINI-UI-UX-HANDOFF.md` have been executed and verified against the 29 root HTML routes (`404.html` included) and 27 catalog records (`assets/js/data/products.js`), preserving all 9 photo-pending placeholders, WooCommerce selectors, WordPress partial comments, local fonts (`Cormorant Garamond`, `Plus Jakarta Sans`), bundled DOMPurify renderer (`window.RG.render`), `script-src 'self'` CSP, and local prototype data contracts.
+
+### Phase completion log
+
+| Phase | Scope | Verification outcome |
+| --- | --- | --- |
+| Phase 1 | Baseline route/script/heading/reference audit & priority inventory | Verified 29 HTML routes, 27 products, 9 photo-pending records, and prioritized blockers across CSS tokens/contrast, filtering, gift-set mapping, PDP validation, and checkout/tracking. |
+| Phase 2 | Design system & shared shell (`tokens.css`, `themes.css`, `storefront.css`, `storefront.js`, `ui.js`, `main.js`, 29 HTML files) | Removed `scrollbar-gutter: stable` hero gap, fixed `900px` filter reparenting breakpoint & focus restore, added fallback `<dialog>` `inert`/Tab trap + popover positioning, added `favicon.svg` to 13 routes and `Help & FAQs` to `#rg-mobile-menu-drawer`. Measured text contrast `13.13:1–18.88:1`, muted origins `6.63:1–10.36:1`, and interactive borders `3.11:1–4.91:1` across all 5 theme presets. |
+| Phase 3 | Discovery & merchandising (`filters.js`, `ui.js`, `main.js`, `collections.html`, `gift-sets.html`, `shop.html`, `category.html`, `region.html`, `search.html`) | Fixed effective-price sorting (`sale_price \|\| price`), word/bracket size matching (`M` vs `cm`), `specs.material` filtering, Winter occasion + catalog-accurate dropdowns, `pushState`/`popstate` history + `limit` + `scrollY` restoration, route scope preservation on `Clear all`, card title clamping, swatch `aria-pressed`, outlined collection CTAs, and verified 0/1/3-piece Gift Builder parity with `RG.cart`. |
+| Phase 4 | Product detail & editorial routes (`product.js`, `data-source.js`, `main.js`, `ui.js`, `products.js`, `artisans.js`, `about.html`, `artisans.html`, `journal.html`, 12 route `<title>`s) | Trimmed trailing spaces on `district` (25 products, 6 artisans), added `strict` explicit-ID lookup so invalid `?id=`/`?region=` renders not-found recovery, dynamically adjusted PDP delivery & COD strips for ready vs made-to-order looms, synced gallery captions/swatches/zoom modal labels/focus return, differentiated `about.html` vs `our-story.html`, fixed heading skips (`h1 -> h2 -> h3`). |
+| Phase 5 | Cart, checkout, confirmation & tracking (`cart.js`, `checkout.js`, `checkout.html`, `account.js`, `main.js`, `data-source.js`) | Added legacy cart item hydration, singular `"1 item"` copy, editable mini-cart qty with focus retention, digit-preserving `03XX-XXXXXXX` phone masking, clickable error summary + first-invalid focus, duplicate-submit lock, `Demo Order Recorded` status, Raast/IBFT/wallet confirmation instructions, and shared `sessionStorage` lookup (`RG.data.getSavedOrders`) with honest unknown-ID recovery on `account.html` & `contact.html`. |
+| Phase 6 | Performance, security, accessibility & dual HTTP/`file://` verification | Pruned unused `reviews.js` from `index.html`, reserved container heights for dynamic routes (`CLS <= 0.0063`), confirmed `8/8` pass on `node tests/security-audit.mjs`, zero inline styles/handlers/scripts, `0` HTTP/`file://` audit failures across 29 routes, `0` reflow overflows at `320/640/768px`, and captured 20 fresh screenshots in `scratch/storefront-qa-final/` (keeping baseline `scratch/storefront-qa/` intact). |
+
+### Before / After scorecard
+
+| Category | Phase 1 Baseline (1440 & 390) | Post-Upgrade Verified | Verified Evidence |
+| --- | --- | --- | --- |
+| Visual hierarchy | 6 / 10 | 9 / 10 | Hero right cream gutter resolved (`heroMatchesCW: true`), collections CTAs visually separated from gift builder, PDP sections and card rows aligned without overlap across `320–1440px`. |
+| Navigation | 7 / 10 | 9 / 10 | Desktop header single-line (`navWrapDiff: 0`) at `901/1024/1280/1440px`, 44px hit targets, `#shop-links` Escape & focus restore, modal `Tab`/`Shift+Tab` trap, direct `Help & FAQs` drawer route. |
+| Typography | 6 / 10 | 9 / 10 | Card titles clamped cleanly at line 2 without bleeding into prices at `320px`/`390px`; heading hierarchy normalized across all 29 routes (`0` heading-level skips); trailing `district` spaces removed. |
+| Color & contrast | 5 / 10 | 9 / 10 | All 5 presets pass >=4.5:1 text (`13.13:1–18.88:1`), >=3:1 input/control borders (`3.11:1–4.91:1`), `>=6.0:1` placeholders, and crisp dual-ring `:focus-visible`. |
+| Discovery & merchandising | 4 / 10 | 9 / 10 | `Material` (`Wool`/`Patti`/`Silk`/`Cotton`), `Size` (`M` vs `54 cm`), `Winter` occasion, effective-price sort, `Back`/`Forward`/`limit=24`/`scrollY=1250` restoration, and Gift Builder 0/1/3 exact bag matching verified. |
+| Product detail | 5 / 10 | 9 / 10 | Ready vs made-to-order dispatch & COD policy dynamic across strip/Shipping/estimator, colour-linked gallery & `Photo X of Y` caption synced, zoom dialog titled & focus-returned, sticky bar flush at `320px`, invalid `?id=` handled cleanly. |
+| Cart & checkout | 5 / 10 | 9 / 10 | Legacy bag shape hydrated, phone mask `+92`/`03XX` caret-safe, mixed-bag COD disabled, error summary + first-invalid focus, prototype confirmation + Raast/wallet guidance, zero fabricated tracking results. |
+| Performance & accessibility | 6 / 10 | 9 / 10 | Security suite `8/8`; `0` errors across all 29 HTTP & `file://` routes; Lab LCP `236ms` (`index`), `332ms` (`shop`), `420ms` (`product`); Lab CLS `0.0063` (`index`), `0.0039` (`shop`), `0.0006` (`product`). |
+
+### Verification scope & caveats
+
+- **Verified locally (headless Chromium + HTTP & `file://`):** Automated DOM contrast calculations, keyboard focus traps, `prefers-reduced-motion: reduce`, reflow (`320–1440px`), 29-route HTTP & `file://` smoke/a11y checks, lab LCP/CLS, and `node tests/security-audit.mjs` (`8/8`).
+- **Not verified in this environment:** Full manual assistive-technology testing (NVDA/VoiceOver screen-reader walkthroughs), external production hosting/CDN caching, and real-user production Core Web Vitals (`CrUX`) telemetry. Checkout, tracking, login, and newsletter remain client-side local prototype workflows.
+- **Screenshot evidence:** Baseline comparisons preserved in `scratch/storefront-qa/`; fresh 20-image post-upgrade set stored in `scratch/storefront-qa-final/` (`1440-*` and `390-*` top/scrolled across `index.html`, `shop.html`, `product.html`, `cart.html`, `checkout.html`).
+
+---
+
+## Historical pre-upgrade blueprint (30 November 2026)
+
+30 November 2026. Baseline references point to revision `05b7c7f`. All 29 local HTML pages match that revision after line-ending normalization. Its matching asset tree and hosting configuration were recovered from the neighboring Git checkout. The catalog contains 27 records, including two items beyond the 25 described in the brief.
+
+| Area | Score out of 10 | Baseline evidence |
+| --- | --- | --- |
+| Visual hierarchy | 4 | index.html:1804–1822 combines two competing actions and four trust claims. Six hidden sections start at index.html:3044. |
+| Navigation | 5 | index.html:466 and :1344 place dropdown and bag headings before the page title. The header repeats account, wishlist and bag links across surfaces. |
+| Typography | 4 | assets/css/tokens.css:86 and assets/css/layout.css:419 mix display families and use 11px labels. |
+| Color and contrast | 5 | assets/css/themes.css:20 and assets/css/woocommerce.css:827 produce gold text with 2.68:1 contrast on limestone. |
+| Merchandising and filtering | 6 | assets/js/filters.js:305 and :311 repeat selected filters. assets/js/ui.js:71 puts labels over product photos. Nine catalog records have no supplied photo. |
+| Product detail | 6 | assets/js/product.js:98 includes thumbnails, :197 specifies a 30px size-guide control and :339 hides care and provenance behind tabs. |
+| Cart and checkout | 5 | assets/js/checkout.js:112 marks quantities read-only. At :247 visiting checkout silently adds a cap. checkout.html:679 gives a phone format without explaining the courier's need for it. |
+| Performance and accessibility | 4 | index.html:4427 starts a 21-script bundle. Other routes load 20. Across 29 pages there are 2,053 inline style attributes. The two inline script elements contain JSON-LD. Product images and literal local asset references resolve after restoration. |
+
+The unmodified regression suite passes 8/8 on the recovered source. It does not exercise browser layout, focus containment or the empty-checkout defect.
+
+## Implementation blueprint
+
+| Files | Change |
+| --- | --- |
+| All route HTML, _headers and .htaccess | Preserve route names and integration hooks. Put the primary heading before auxiliary panels, move styling and executable behavior into local assets, align CSP across serving modes. |
+| assets/fonts, tokens.css, themes.css, layout.css, components.css | Use bundled Cormorant Garamond and Plus Jakarta Sans. Establish readable surface/ink pairs, 44px controls, a single-line desktop header and named mobile dialogs. |
+| index.html, collections.html, gift-sets.html, region.html | Make photography, craft and region the entry points. Remove hidden campaigns and decorative indicators. Give the homepage one shop CTA and prioritize its poster. |
+| shop.html, category.html, search.html, filters.js, ui.js | Use responsive product cards, removable applied filters, stable image dimensions and native sort controls. Keep navigation state on return. |
+| product.html, product.js | Expose gallery position, size and color selection, delivery and maker information. Keep bag actions reachable on mobile. |
+| cart.html, checkout.html, order-confirmation.html, cart.js and checkout.js | Editable quantities, field-level errors, honest empty state, courier estimates, and COD versus bank-transfer eligibility. |
+| Editorial, policy and utility routes, main.js, data-source.js | Preserve the stories and navigation destinations. Scope controllers by route, index catalog data, and constrain prose widths. |
+| tests/security-audit.mjs and browser verification | Maintain defensive checks, exercise real purchase state, test file URLs and inspect the five flagship pages at both requested viewports. |
+
+The Modern Web Guidance CLI returned `dialog`, `light-dismiss-a-dialog`, `animate-to-from-top-layer`, `viewport-aware-dropdowns`, `css-layout`, `card`, `motion`, `cross-document-transitions`, `forms`, `autofill-address-form`, `validate-input-after-interaction`, `performance` and `optimize-image-priority`. Apply native focus containment and Escape dismissal, feature-detect anchored popovers, progressively enhance grid sizing, honor reduced motion, associate validation with the affected field, and prioritize only the opening image. [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance)
+
+Keyboard semantics, accessible names, hit areas, visible focus and input labels follow the [Vercel interface checklist](https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md). The review also drew on Baymard's [product lists](https://baymard.com/research-articles/current-state-product-list-and-filtering), [product detail](https://baymard.com/research-articles/current-state-ecommerce-product-page-ux) and [checkout](https://baymard.com/research-articles/current-state-of-checkout-ux) research.
+
+## Previous audit
+
 # ReGongches Upgrade Audit Report
 
 **Date:** 2026-10-22  
