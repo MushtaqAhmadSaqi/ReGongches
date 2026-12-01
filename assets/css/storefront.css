@@ -1,4 +1,5 @@
 /* Shared editorial and transactional surfaces */
+:root {
 --text-sm: .875rem;
 --text-base: 1rem;
 --text-md: 1.125rem;
@@ -1702,4 +1703,125 @@ ul.products>li.product {
 .rg-cart-layout td.product-price,
 .rg-cart-layout td.product-subtotal {
   white-space: nowrap;
+}
+
+/* Brand shell and shopping hierarchy. Keep the full mark visible at every size. */
+.mast-wordmark { gap: 10px; letter-spacing: -.04em; font-size: 2rem; }
+.mast-logo { width: 60px; height: 48px; flex: none; object-fit: contain; }
+.mast-wordmark span { display: flex; flex-direction: column; gap: 5px; }
+.mast-wordmark small {
+  font: 500 .625rem/1.2 var(--font-sans);
+  letter-spacing: .1em; text-transform: uppercase;
+}
+.home .site-header, .home .site-header:not(.is-scrolled) {
+  position: sticky; color: var(--text-primary); background: var(--bg-primary);
+  border-bottom: 1px solid var(--rg-border);
+}
+.mast-row { min-height: 88px; }
+.mast-actions { gap: 4px; }
+.mast-action:hover, .mast-bag:hover { background: var(--rg-surface-hover); border-radius: 4px; }
+.mast-bag [data-rg-cart-count] {
+  display: inline-grid; place-items: center; min-width: 24px; height: 24px;
+  border-radius: 50%; background: var(--brand-primary); color: white;
+}
+.shop-popover { border-radius: 4px; padding: 12px; max-height: 75svh; overflow-y: auto; }
+.shop-popover a { padding-inline: 12px; border-radius: 2px; }
+.shop-popover a:hover { background: var(--bg-secondary); }
+.opening { min-height: clamp(540px, 76svh, 820px); }
+.opening-copy { padding-block: 80px; }
+.eyebrow {
+  display: block; margin-bottom: 16px; font: 600 .875rem/1.5 var(--font-sans);
+  letter-spacing: .12em; text-transform: uppercase; color: var(--brand-accent-text);
+}
+.opening .eyebrow { color: #fff; letter-spacing: .16em; }
+.opening h1 { max-width: 11ch; font-size: clamp(4rem, 6.8vw, 6.75rem); }
+.opening .rg-btn { font-weight: 600; min-height: 54px; }
+.opening .rg-btn:hover { background: white; }
+.hero-motion-control {
+  position: absolute; right: 24px; bottom: 24px; padding: 10px 16px;
+  color: white; background: #132b35; border: 1px solid #ffffff80;
+  border-radius: 3px; font: 500 .875rem/1.4 var(--font-sans);
+}
+.service-strip {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 24px clamp(18px, 5vw, 80px); gap: 20px;
+  border-bottom: 1px solid var(--rg-border); background: var(--bg-elevated);
+}
+.service-strip a { display: flex; align-items: center; gap: 14px; color: inherit; text-decoration: none; }
+.service-strip a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.service-strip svg { width: 25px; height: 25px; flex: none; color: var(--brand-primary); }
+.service-strip strong, .service-strip small { display: block; font-size: .875rem; line-height: 1.6; }
+.service-strip small { color: var(--text-secondary); }
+.section-heading h2 { margin: 0; }
+.section-heading .eyebrow { margin-bottom: 8px; }
+.section-heading > a { flex-shrink: 0; font-size: .875rem; }
+.craft-tile { border-radius: 4px; }
+.craft-tile img { transition: transform 400ms ease; }
+.craft-tile:hover img { transform: scale(1.035); }
+.category-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.category-links a {
+  display: inline-flex; align-items: center; padding: 10px 18px; min-height: 44px;
+  border: 1px solid var(--rg-border-strong); border-radius: 2px;
+  color: var(--text-primary); font-size: .875rem; text-decoration: none;
+}
+.category-links a:hover { background: var(--brand-primary); border-color: var(--brand-primary); color: white; }
+.piece-media { border-radius: 4px; }
+.piece-copy { gap: 9px; padding-top: 18px; }
+.piece-copy :is(h2, h3).woocommerce-loop-product__title {
+  display: block; max-height: none; overflow: visible; font-size: 1.5rem;
+}
+.piece-copy .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.piece-copy .price del { font-size: .875rem; font-weight: 400; color: var(--text-secondary); }
+.piece-actions { margin-top: auto; padding-top: 5px; }
+.piece-actions button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.piece-view { min-height: 44px; display: inline-flex; align-items: center; font-size: .875rem; text-underline-offset: 4px; }
+.rg-shop-toolbar { padding-block: 14px; border-block: 1px solid var(--rg-border); gap: 12px; }
+.rg-checkout-summary-card, .cart_totals {
+  background: var(--bg-elevated); border: 1px solid var(--rg-border);
+  border-radius: 4px; padding: 24px;
+}
+.rg-form-row input:focus, .rg-form-row select:focus, .rg-form-row textarea:focus {
+  outline: 2px solid var(--brand-primary); outline-offset: 2px;
+}
+.rg-totals-row--grand { margin-top: 12px; padding-top: 18px; font-size: 1.125rem; }
+@media (max-width: 1100px) {
+  .mast-nav { gap: 12px; }
+  .mast-wordmark { font-size: 1.7rem; gap: 6px; }
+  .mast-logo { width: 48px; height: 42px; }
+  .mast-wordmark small { font-size: .55rem; letter-spacing: .07em; }
+  .mast-row { padding-inline: 18px; gap: 12px; }
+  .service-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .mast-row { min-height: 74px; }
+  .mast-wordmark { font-size: 1.9rem; }
+  .mast-wordmark small { font-size: .55rem; }
+}
+@media (max-width: 640px) {
+  .mast-row { padding-inline: 8px; gap: 2px; }
+  .mast-wordmark { font-size: 1.5rem; gap: 3px; }
+  .mast-wordmark small { display: none; }
+  .mast-logo { width: 40px; height: 38px; }
+  .mast-actions { gap: 0; }
+  .mast-bag { gap: 3px; padding-inline: 2px; }
+  .mast-bag [data-rg-cart-count] { min-width: 20px; height: 20px; }
+  .opening { min-height: 660px; min-height: min(760px, 85svh); }
+  .opening-copy { padding: 64px 22px 88px; }
+  .opening h1 { font-size: clamp(3.3rem, 14vw, 5rem); }
+  .opening .eyebrow { font-size: .75rem; max-width: 26ch; }
+  .hero-motion-control { bottom: 18px; right: 18px; }
+  .service-strip { padding: 22px 18px; gap: 24px 14px; }
+  .service-strip a { align-items: flex-start; gap: 8px; }
+  .service-strip svg { width: 20px; height: 24px; }
+  .service-strip strong, .service-strip small { font-size: .8125rem; }
+  .section-heading { flex-wrap: wrap; align-items: start; gap: 8px; }
+  .category-links { gap: 8px; }
+  .category-links a { padding-inline: 12px; }
+  .piece-copy :is(h2, h3).woocommerce-loop-product__title { font-size: 1.25rem; }
+  .piece-copy .price { font-size: .875rem; }
+  .piece-actions { flex-wrap: wrap; gap: 0 8px; }
+  .rg-checkout-summary-card, .cart_totals { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .craft-tile:hover img { transform: none; }
 }

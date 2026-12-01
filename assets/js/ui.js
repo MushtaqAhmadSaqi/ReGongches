@@ -97,6 +97,7 @@
             <${hTag} class="woocommerce-loop-product__title"><!-- WP: the_title() --><a href="${href}">${name}</a></${hTag}>
             <span class="price"><!-- WP: wc_price() -->${price(product.sale_price || product.price)} ${product.sale_price && product.sale_price < product.regular_price ? `<del>${price(product.regular_price)}</del>` : ''}</span>
             <div class="piece-options">${swatches}</div>
+            <a class="piece-view" href="${href}" aria-label="View details for ${name}">View piece</a>
             <div class="piece-actions"><button type="button" data-rg-quick-view="${id}">Quick view</button><label><input type="checkbox" data-rg-compare-toggle="${id}" ${liveCompare.includes(Number(product.id)) ? 'checked' : ''}> Compare</label></div>
           </div>
         </li>`;

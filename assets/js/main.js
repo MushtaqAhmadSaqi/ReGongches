@@ -41,19 +41,80 @@
     const active = urlTheme || saved || 'heritage';
     document.documentElement.setAttribute('data-theme', active);
 
-    const switcher = document.getElementById('rg-style-switcher');
+    let switcher = document.getElementById('rg-style-switcher');
+    let toggle = document.querySelector('[data-rg-toggle-styles]');
+
+    if (!switcher) {
+      switcher = document.createElement('section');
+      switcher.id = 'rg-style-switcher';
+      switcher.className = 'rg-style-switcher';
+      switcher.hidden = true;
+      switcher.setAttribute('aria-label', 'Theme');
+
+      const title = document.createElement('p');
+      title.className = 'rg-style-switcher__title';
+      title.textContent = 'Choose a theme';
+      switcher.appendChild(title);
+
+      const buttons = document.createElement('div');
+      buttons.className = 'rg-style-switcher__btns';
+
+      const themes = [
+        ['heritage', 'Heritage'],
+        ['mountain-night', 'Mountain Night'],
+        ['minimal-gallery', 'Minimal'],
+        ['festive', 'Festive'],
+        ['walnut-ochre', 'Walnut & Ochre']
+      ];
+
+      themes.forEach(([theme, label]) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'rg-style-switcher__btn';
+        button.setAttribute('data-rg-theme-set', theme);
+        button.setAttribute('aria-label', `Use ${label} theme`);
+        button.innerHTML = `<span class="rg-style-switcher__swatch rg-style-switcher__swatch--${theme}" aria-hidden="true"></span><span>${label}</span>`;
+        buttons.appendChild(button);
+      });
+
+      switcher.appendChild(buttons);
+      document.body.appendChild(switcher);
+    }
+
+    if (!toggle) {
+      const mastActions = document.querySelector('.mast-actions');
+      if (mastActions) {
+        toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'mast-action rg-theme-toggle';
+        toggle.setAttribute('data-rg-toggle-styles', '');
+        toggle.setAttribute('aria-label', 'Change theme');
+        toggle.setAttribute('aria-controls', 'rg-style-switcher');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.innerHTML = '<svg aria-hidden="true" width="21" height="21"><use href="#icon-sparkles"></use></svg>';
+        mastActions.insertBefore(toggle, mastActions.querySelector('[data-rg-open-search]')?.nextElementSibling || null);
+      }
+    }
+
     if (switcher) {
       if (params.get('styles') === '1') {
         switcher.hidden = false;
+        if (toggle) toggle.setAttribute('aria-expanded', 'true');
       }
       switcher.querySelectorAll('[data-rg-theme-set]').forEach((btn) => {
-        btn.classList.toggle('is-active', btn.getAttribute('data-rg-theme-set') === active);
+        const isActive = btn.getAttribute('data-rg-theme-set') === active;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
         btn.addEventListener('click', () => {
           const next = btn.getAttribute('data-rg-theme-set');
           if (!ALLOWED_THEMES.has(next)) return;
           document.documentElement.setAttribute('data-theme', next);
           try { window.localStorage.setItem(THEME_KEY, next); } catch (e) { }
-          switcher.querySelectorAll('[data-rg-theme-set]').forEach((b) => b.classList.toggle('is-active', b === btn));
+          switcher.querySelectorAll('[data-rg-theme-set]').forEach((b) => {
+            const selected = b === btn;
+            b.classList.toggle('is-active', selected);
+            b.setAttribute('aria-pressed', selected ? 'true' : 'false');
+          });
           window.RG.ui.toast(`Switched theme preset to "${next}"`);
         });
       });
@@ -653,7 +714,10 @@
 
       if (target.closest('[data-rg-toggle-styles]')) {
         const sw = document.getElementById('rg-style-switcher');
-        if (sw) sw.hidden = !sw.hidden;
+        if (sw) {
+          sw.hidden = !sw.hidden;
+          target.closest('[data-rg-toggle-styles]').setAttribute('aria-expanded', sw.hidden ? 'false' : 'true');
+        }
         return;
       }
 

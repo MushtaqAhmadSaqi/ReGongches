@@ -1,4 +1,32 @@
 (() => {
+  // A visible pause control lets shoppers stop decorative video independently
+  // of the system motion preference. Never restart a manually paused video.
+  const heroVideo = document.querySelector('.opening video');
+  if (heroVideo) {
+    const control = document.createElement('button');
+    control.type = 'button';
+    control.className = 'hero-motion-control';
+    const syncVideoControl = () => {
+      control.textContent = heroVideo.paused ? 'Play background video' : 'Pause background video';
+    };
+    control.addEventListener('click', () => {
+      if (heroVideo.paused) heroVideo.play().catch(syncVideoControl);
+      else heroVideo.pause();
+    });
+    heroVideo.addEventListener('play', syncVideoControl);
+    heroVideo.addEventListener('pause', syncVideoControl);
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const respectMotion = () => {
+      if (motion.matches) {
+        heroVideo.removeAttribute('autoplay');
+        heroVideo.pause();
+      }
+      syncVideoControl();
+    };
+    motion.addEventListener('change', respectMotion);
+    heroVideo.after(control);
+    respectMotion();
+  }
   const menu = document.getElementById('shop-links');
   const trigger = document.getElementById('shop-menu-trigger');
     if (menu && trigger) {
@@ -122,4 +150,12 @@
             }
           });
         });
+
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (reducedMotion && reducedMotion.matches) {
+        document.querySelectorAll('video[autoplay]').forEach((v) => {
+          v.removeAttribute('autoplay');
+          v.pause();
+        });
+      }
       })();
