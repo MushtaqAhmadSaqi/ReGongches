@@ -44,6 +44,10 @@ P1 catalogue: active filter chip templates contained `< button` and spaced `data
 
 ## Changes delivered
 
+### Product-page simplification
+
+Reviewed Traditional Gilgiti Cap (product 1) against its renderer. Moved repeated highlights and SKU into materials/care details. Replaced the large buying-area reassurance strip with concise dispatch timing and payment eligibility, keeping policy links visible. Materials/care, delivery/exchanges, maker/heritage and provenance now use native keyboard-accessible disclosures. Existing variant, quantity, gift-wrap, wishlist and add-to-bag hooks are retained. All eight existing regression groups pass. Browser inspection was attempted but the native pipe remains unavailable; rendered layout and full interaction verification are pending.
+
 ### Screenshot-driven follow-up
 
 Removed sticky positioning from the global header. Wide screens now place a compact search field alongside navigation in one row; narrower screens retain the existing search dialog button without a second search row. Updated scroll offsets to match the non-sticky header. Fixed the missing `.rg-journal-grid` layout: three columns on desktop, two on tablet, and compact image/text cards on the mobile homepage. Images now remain inside their card bounds. Existing eight regression groups and whitespace checks pass. Browser preview remains unavailable (native pipe error), so rendered verification is still pending.

@@ -1918,6 +1918,38 @@ html { scroll-padding-top: 170px; }
 @media print { .purchase-progress, .checkout-back { display: none; } }
 
 /* Compact navigation and journal layout. The header scrolls with the page. */
+/* Product details stay available without overwhelming the buying area. */
+.pdp-disclosure {
+  border-bottom: 1px solid var(--rg-border);
+  margin: 0;
+  background: var(--bg-elevated);
+}
+.pdp-disclosure > summary {
+  padding: 20px 24px;
+  cursor: pointer;
+  font: 600 1rem/1.5 var(--font-sans);
+  color: var(--text-primary);
+}
+.pdp-disclosure > summary:hover { background: var(--bg-secondary); }
+.pdp-disclosure > summary h2 { display: inline; font: inherit; letter-spacing: normal; margin: 0; }
+.pdp-disclosure[open] > summary { border-bottom: 1px solid var(--rg-border); }
+.pdp-disclosure > .rg-product-section { padding: 24px; border: 0; }
+.pdp-origin { margin-top: 32px; border-top: 1px solid var(--rg-border); }
+.pdp-origin > .rg-origin-card { margin: 0; border: 0; box-shadow: none; }
+.pdp-purchase-note { margin-top: 16px; font-size: .875rem; color: var(--text-secondary); }
+.pdp-purchase-note p { margin: 4px 0; }
+.summary.entry-summary .woocommerce-product-details__short-description { margin-bottom: 20px; }
+.summary.entry-summary .woocommerce-product-details__short-description p { font-size: 1rem; line-height: 1.6; }
+.summary.entry-summary .product_title { margin-bottom: 16px; }
+.summary.entry-summary .rg-cart-actions-row { margin-top: 20px; }
+.summary.entry-summary .product-policy-links { margin-block: 0 12px; }
+.pdp-disclosure .detail-display-15 { gap: 24px; }
+@media (max-width: 640px) {
+  .pdp-disclosure > summary { padding: 18px 16px; }
+  .pdp-disclosure > .rg-product-section { padding: 16px; }
+  .pdp-disclosure :is(.detail-display-15, .detail-display-16, .detail-display-18) { display: grid; grid-template-columns: minmax(0, 1fr); }
+}
+
 .site-header,
 .home .site-header,
 .home .site-header:not(.is-scrolled) {

@@ -173,11 +173,6 @@
           <div class="summary entry-summary">
             <h1 itemprop="name" class="product_title entry-title detail-margin-block-end-4">${escHtml(product.name)}</h1>
 
-            <!-- Product code -->
-            <div class="detail-display-8">
-              <span class="detail-color-4">SKU: ${escHtml(product.sku)}</span>
-            </div>
-
             <!-- Price Display -->
             <div class="detail-margin-block-end-5">
               <p class="price detail-font-size-12">
@@ -189,18 +184,6 @@
             <div class="woocommerce-product-details__short-description detail-margin-block-end-6">
               <p class="detail-font-size-15">${escHtml(product.short_description)}</p>
             </div>
-
-            <!-- Top 3 Key Highlights -->
-            ${(product.highlights && product.highlights.length) ? `
-              <ul class="detail-list-style-1">
-                ${product.highlights.slice(0, 3).map((h) => `
-                  <li class="detail-display-9">
-                    <svg width="14" height="14" viewBox="0 0 20 20" fill="#2E7D32" class="detail-flex-shrink-1"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                    <span>${escHtml(h)}</span>
-                  </li>
-                `).join('')}
-              </ul>
-            ` : ''}
 
             <form class="cart" id="rg-single-product-form">
               <div class="variations">
@@ -266,23 +249,11 @@
                 </button>
               </div>
 
-              <nav class="product-policy-links" aria-label="Purchase policies"><a href="shipping-policy.html">Delivery details</a><a href="returns-exchange.html">Exchange policy</a></nav>
-              <!-- Trust & Value Assurance Strip -->
-              <div class="detail-background-3">
-                <div class="detail-display-11">
-                  <svg width="18" height="18" aria-hidden="true" class="detail-color-5"><use href="#icon-truck"></use></svg>
-                  <span><strong>${isMto ? 'Craft & Dispatch:' : 'Tracked Delivery:'}</strong> ${isMto ? `Made to order in ${minD}–${maxD} working days (${escHtml(estRange)})` : `Dispatches in ${minD}–${maxD} working days`} · Free over PKR 5,000</span>
-                </div>
-                <div class="detail-display-11">
-                  <svg width="18" height="18" aria-hidden="true" class="detail-color-5"><use href="#icon-shield"></use></svg>
-                  <span><strong>${isMto ? 'Bespoke Sizing Check:' : '7-Day Easy Exchange:'}</strong> ${isMto ? 'Tailored to your confirmed measurements before dispatch' : 'Hassle-free size & fit replacement guarantee'}</span>
-                </div>
-                <div class="detail-display-11">
-                  <svg width="18" height="18" aria-hidden="true" class="detail-color-5"><use href="#icon-sparkles"></use></svg>
-                  <span><strong>${isMto ? 'Payment Policy:' : 'Cash on Delivery (COD):'}</strong> ${isMto ? 'Advance Bank Transfer / Raast / Mobile Wallet required' : 'Available nationwide (or Bank Transfer / Raast)'}</span>
-                </div>
+              <div class="pdp-purchase-note">
+                <p>${isMto ? 'Made to order' : 'Dispatch'}: ${minD}–${maxD} working days.</p>
+                <p>${isMto ? 'Advance payment required; Cash on Delivery unavailable.' : 'Cash on Delivery available.'}</p>
               </div>
-
+              <nav class="product-policy-links" aria-label="Purchase policies"><a href="shipping-policy.html">Delivery details</a><a href="returns-exchange.html">Exchange policy</a></nav>
               <!-- Gift wrap & WhatsApp -->
               <div class="detail-display-12">
                 <label class="detail-font-size-16">
@@ -297,6 +268,7 @@
         </div>
 
         <!-- The Origin Card (.rg-origin-card) -->
+        <details class="pdp-disclosure pdp-origin"><summary>Origin & provenance</summary>
         <aside class="rg-origin-card" aria-label="Product Origin & Provenance Card">
           <div class="rg-origin-card__header">
             <div class="rg-origin-card__title">
@@ -350,18 +322,33 @@
           </div>
         </aside>
 
+        </details>
+
         <!-- Clean 3-Tab Section (.woocommerce-tabs.wc-tabs-wrapper) -->
         <div class="woocommerce-tabs wc-tabs-wrapper">
           
 
           <!-- Tab 1: Specs -->
-          <div class="rg-product-section" id="rg-tab-panel-specs"><h2>Materials and care</h2>
+          <details class="pdp-disclosure"><summary><h2>Materials and care</h2></summary>
+          <div class="rg-product-section" id="rg-tab-panel-specs">
             <div class="detail-display-15">
               <div>
                 <h3 class="detail-font-size-19">About This Piece</h3>
                 <p class="detail-font-size-20">
                   ${cleanCraftSummary}
                 </p>
+            <!-- Top 3 Key Highlights -->
+            ${(product.highlights && product.highlights.length) ? `
+              <ul class="detail-list-style-1">
+                ${product.highlights.slice(0, 3).map((h) => `
+                  <li class="detail-display-9">
+                    <svg width="14" height="14" viewBox="0 0 20 20" fill="#2E7D32" class="detail-flex-shrink-1"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    <span>${escHtml(h)}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            ` : ''}
+
                 <h4 class="detail-font-size-21">Care Instructions</h4>
                 <ul class="detail-list-style-2">
                   ${(product.care || ['Air outdoors in shade to refresh the natural fibers', 'Spot-clean marks with mild wool shampoo or dry clean']).map((c) => `<li>${c}</li>`).join('')}
@@ -372,6 +359,7 @@
                 <h3 class="detail-font-size-19">Technical Specifications</h3>
                 <table class="shop_table cart">
                   <tbody>
+                    <tr><th>Product code</th><td>${escHtml(product.sku)}</td></tr>
                     <tr><th>Material</th><td>${materialText}</td></tr>
                     <tr><th>Technique</th><td>${(product.specs && product.specs.technique) || product.craft_type}</td></tr>
                     <tr><th>Dimensions</th><td>${(product.specs && product.specs.dimensions) || sizes.join(' · ')}</td></tr>
@@ -384,9 +372,11 @@
               </div>
             </div>
           </div>
+          </details>
 
           <!-- Tab 2: Shipping & Returns -->
-          <div class="rg-product-section" id="rg-tab-panel-shipping"><h2>Delivery and returns</h2>
+          <details class="pdp-disclosure"><summary><h2>Delivery and returns</h2></summary>
+          <div class="rg-product-section" id="rg-tab-panel-shipping">
             <div class="detail-display-16">
               <div class="detail-background-4">
                 <div class="detail-display-17">
@@ -434,9 +424,11 @@
               </span>
             </div>
           </div>
+          </details>
 
           <!-- Tab 3: Artisan & Heritage -->
-          <div class="rg-product-section" id="rg-tab-panel-maker"><h2>Meet the maker</h2>
+          <details class="pdp-disclosure"><summary><h2>Meet the maker</h2></summary>
+          <div class="rg-product-section" id="rg-tab-panel-maker">
             <div class="detail-display-18">
               ${artisan ? `
                 <div class="detail-background-6">
@@ -477,6 +469,7 @@
               </div>
             ` : ''}
           </div>
+          </details>
         </div>
 
         ${pairProducts.length ? `
