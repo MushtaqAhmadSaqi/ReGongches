@@ -164,4 +164,11 @@
   --duration-ui: 200ms;
   --duration-base: 240ms;
   --duration-slow: 600ms;
+
+  /* Storefront controls and purchase flow */
+  --control-height: 48px;
+  --control-radius: 4px;
+  --surface-padding: clamp(1rem, 2.5vw, 2rem);
+  --focus-ring-color: var(--text-primary);
+  --purchase-gap: clamp(1.5rem, 3vw, 3rem);
 }
