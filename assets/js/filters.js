@@ -442,6 +442,8 @@
                 const visible = matched.slice(0, this.state.limit);
 
                 document.querySelectorAll('[data-rg-result-count]').forEach((el) => {
+                  el.setAttribute('role', 'status');
+                  el.setAttribute('aria-atomic', 'true');
                   el.textContent = matched.length === 0
                     ? '0 matching products found'
                     : `Showing ${visible.length} of ${matched.length} authentic ${matched.length === 1 ? 'product' : 'products'}`;
@@ -476,10 +478,10 @@
 
         if (activeEntries.length) {
           window.RG.render(chipsWrap, scopeHtml + activeEntries.map((item) => `
-                        < button type = "button" class= "rg-chip" data - rg - remove - filter="${escHtml(item.key)}" aria - label="Remove filter: ${escHtml(item.label)}" >
+                        <button type="button" class="rg-chip" data-rg-remove-filter="${escHtml(item.key)}" aria-label="Remove filter: ${escHtml(item.label)}">
                       ${ escHtml(item.label)} <span aria-hidden="true">✕</span>
-            </button >
-    `).join('') + ` < button type = "button" class="rg-btn rg-btn--outline rg-btn--sm" id = "rg-clear-all-filters" > Clear all</button > `);
+            </button>
+    `).join('') + ` <button type="button" class="rg-btn rg-btn--outline rg-btn--sm" id="rg-clear-all-filters">Clear all</button>`);
 
           chipsWrap.querySelectorAll('[data-rg-remove-filter]').forEach((btn, idx) => {
             btn.addEventListener('click', () => {

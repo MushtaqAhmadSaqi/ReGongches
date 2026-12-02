@@ -246,6 +246,7 @@
                     + Optional Custom Tailoring Note
                   </summary>
                   <div class="detail-margin-block-start-2">
+                    <label for="rg-custom-note-input">Tailoring instructions (optional)</label>
                     <input type="text" id="rg-custom-note-input" placeholder="E.g., Head 57.5cm, or preferred border thread colour" class="detail-padding-2">
                   </div>
                 </details>
@@ -267,6 +268,7 @@
                 </button>
               </div>
 
+              <nav class="product-policy-links" aria-label="Purchase policies"><a href="shipping-policy.html">Delivery details</a><a href="returns-exchange.html">Exchange policy</a></nav>
               <!-- Trust & Value Assurance Strip -->
               <div class="detail-background-3">
                 <div class="detail-display-11">
