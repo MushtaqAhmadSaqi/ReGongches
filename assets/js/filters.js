@@ -154,7 +154,10 @@
         this.state.occasion = params.get('occasion') || '';
         this.state.dispatch = params.get('dispatch') || '';
         this.state.q = params.get('q') || '';
-        this.state.sort = params.get('sort') || 'featured';
+        const requestedSort = params.get('sort') || 'featured';
+        this.state.sort = ['featured', 'newest', 'price-asc', 'price-desc'].includes(requestedSort)
+          ? requestedSort
+          : 'featured';
         const parsedLimit = Number(params.get('limit'));
         this.state.limit = parsedLimit >= PAGE_SIZE ? parsedLimit : PAGE_SIZE;
       },
@@ -250,7 +253,6 @@
           filtered.sort((a, b) => {
             if (s.sort === 'price-asc') return effectivePrice(a) - effectivePrice(b);
             if (s.sort === 'price-desc') return effectivePrice(b) - effectivePrice(a);
-            if (s.sort === 'rating') return b.rating - a.rating;
             if (s.sort === 'newest') return String(b.date_added).localeCompare(String(a.date_added));
             return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
           });

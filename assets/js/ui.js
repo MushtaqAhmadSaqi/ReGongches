@@ -162,37 +162,6 @@
       `;
         },
 
-        /* <!-- WP PARTIAL: template-parts/content-review-card.php --> */
-        renderReviewCard(rev) {
-          if (!rev) return '';
-          const rating = Math.max(0, Math.min(5, Number(rev.rating) || 0));
-          const stars = '★'.repeat(rating) + '☆'.repeat(Math.max(0, 5 - rating));
-          const helpful = Number(rev.helpfulCount) || 4;
-          return `
-        <!-- WP PARTIAL: template-parts/content-review-card.php (Sample placeholder review) -->
-        <article class="rg-review-card detail-background-11" data-review-rating="${rating}">
-          <div class="detail-display-30">
-            <span class="star-rating" aria-label="${rating} out of 5 stars">${stars}</span>
-            <span class="rg-badge rg-badge--hand-finished">${escHtml(rev.source)} · ${escHtml(rev.date)}</span>
-          </div>
-          <h3 class="detail-font-size-45">"${escHtml(rev.title)}"</h3>
-          <p class="detail-font-size-46">${escHtml(rev.comment)}</p>
-          ${rev.photo ? `
-            <button type="button" data-rg-lightbox-img="${escHtml(safeUrl(rev.photo, ''))}" class="detail-align-self-1">
-              <img src="${escHtml(safeUrl(rev.photo, ''))}" alt="Customer review photo" width="56" height="56" loading="lazy" class="detail-width-16">
-            </button>
-          ` : ''}
-          <div class="detail-display-31">
-            <div>
-              <strong>${escHtml(rev.reviewer)}</strong>
-              <span class="detail-display-32">Fit: ${escHtml(rev.fitScore)}</span>
-            </div>
-            <button type="button" class="rg-chip" data-rg-helpful-btn="${escHtml(rev.id)}">Helpful (${helpful})</button>
-          </div>
-        </article>
-      `;
-        },
-
         toast(message, options = {}) {
           let stack = document.getElementById('rg-toast-stack');
           if (!stack) {
@@ -458,7 +427,7 @@
                   if (p.featured) score += 0.5;
                   return { p, score };
                 })
-                .sort((a, b) => b.score - a.score || b.p.rating - a.p.rating)
+                .sort((a, b) => b.score - a.score)
                 .map((entry) => entry.p);
 
               let matches = scored;

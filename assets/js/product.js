@@ -71,7 +71,6 @@
     renderProduct(container, product) {
       const fmt = window.RG.data.formatPKR;
       const artisan = window.RG.data.getArtisanById(product.artisan_id);
-      const reviews = window.RG.data.getReviews(product.id);
       const cfg = window.RG.data.getConfig();
 
       const breadcrumbEl = document.getElementById('rg-product-breadcrumb-current');
@@ -174,9 +173,8 @@
           <div class="summary entry-summary">
             <h1 itemprop="name" class="product_title entry-title detail-margin-block-end-4">${escHtml(product.name)}</h1>
 
-            <!-- Rating & SKU -->
+            <!-- Product code -->
             <div class="detail-display-8">
-              <a href="#tab-reviews" class="star-rating">★ ${product.rating.toFixed(1)} (${Number(product.review_count) || 0} reviews)</a>
               <span class="detail-color-4">SKU: ${escHtml(product.sku)}</span>
             </div>
 
@@ -531,41 +529,6 @@
           </button>
         </section>
         ` : ''}
-
-        <!-- Reviews Section with Interactive Star Filter -->
-        <section id="tab-reviews" class="detail-padding-block-2">
-          <div class="detail-display-24">
-            <div>
-              <span class="rg-section__eyebrow">Customer Ratings</span>
-              <h2>Customer Reviews</h2>
-              <p class="detail-font-size-37">Fit Meter Consensus: <strong>92% say True to Size</strong> (Runs small: 4% · Runs large: 4%)</p>
-            </div>
-            <div class="detail-display-25">
-              <button type="button" class="rg-btn rg-btn--secondary rg-btn--sm" data-rg-rev-filter="all" aria-pressed="true">All Stars</button>
-              <button type="button" class="rg-btn rg-btn--outline rg-btn--sm" data-rg-rev-filter="5" aria-pressed="false">5 ★ Only</button>
-              <button type="button" class="rg-btn rg-btn--outline rg-btn--sm" data-rg-rev-filter="4" aria-pressed="false">4 ★ Only</button>
-              <button type="button" class="rg-btn rg-btn--outline rg-btn--sm" id="rg-toggle-review-form" aria-expanded="false">Write a Review</button>
-            </div>
-          </div>
-
-          <form id="rg-demo-review-form" hidden class="detail-background-9">
-            <h3>Submit a Customer Review</h3>
-            <div class="rg-review-form-grid">
-              <input type="text" aria-label="Your Name and City" placeholder="Your Name & City" required class="detail-padding-4">
-              <select aria-label="Star rating" class="detail-padding-4">
-                <option value="5">★★★★★ (5/5)</option>
-                <option value="4">★★★★☆ (4/5)</option>
-              </select>
-            </div>
-            <textarea rows="3" aria-label="Review comment" placeholder="Share how the size fit and what you thought of the wool/embroidery quality..." required class="detail-padding-4"></textarea>
-            <button type="submit" class="rg-btn rg-btn--primary rg-btn--sm detail-justify-self-1">Submit Review</button>
-          </form>
-
-          <div class="rg-grid rg-grid--3" id="rg-pdp-reviews-list">
-            ${reviews.map((r) => window.RG.ui.renderReviewCard(r)).join('')}
-          </div>
-          <p id="rg-pdp-reviews-empty" hidden class="detail-text-align-1">No reviews match that star rating filter yet.</p>
-        </section>
 
         <!-- Sticky Add-to-Cart Bar on Scroll -->
         <div class="rg-sticky-pdp-bar" id="rg-sticky-pdp-bar">
@@ -936,27 +899,6 @@
               stickyBar.classList.toggle('is-visible', rect.bottom < 0);
             }, { passive: true });
           }
-
-          // Tabs (WAI-ARIA Keyboard + Click)
-          // Interactive Review Star Filter
-          container.querySelectorAll('[data-rg-rev-filter]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              const rating = btn.getAttribute('data-rg-rev-filter');
-              container.querySelectorAll('[data-rg-rev-filter]').forEach((b) => {
-                b.classList.toggle('rg-btn--secondary', b === btn);
-                b.classList.toggle('rg-btn--outline', b !== btn);
-                b.setAttribute('aria-pressed', String(b === btn));
-              });
-              let shownCount = 0;
-              container.querySelectorAll('[data-review-rating]').forEach((card) => {
-                const hidden = rating !== 'all' && card.getAttribute('data-review-rating') !== rating;
-                card.hidden = hidden;
-                if (!hidden) shownCount++;
-              });
-              const emptyRev = document.getElementById('rg-pdp-reviews-empty');
-              if (emptyRev) emptyRev.hidden = shownCount > 0;
-            });
-          });
 
           // Mount Product Video Showcase inside gallery
           if (window.RG.productVideo) {

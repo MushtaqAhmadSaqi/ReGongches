@@ -71,7 +71,7 @@
 │   │   │   ├── products.js     # 24 products across all 8 categories (WC field structure)
 │   │   │   ├── artisans.js     # 6 artisan profiles marked with [verify] placeholders
 │   │   │   ├── regions.js      # 10 districts of Gilgit-Baltistan with cultural notes
-│   │   │   ├── reviews.js      # 12 dated customer reviews with Fit sub-scores
+│   │   │   ├── reviews.js      # Empty until consented, verified customer reviews are available
 │   │   │   └── journal.js      # 6 editorial articles on sizing, wool care, and styling
 │   │   ├── data-source.js      # Adapter isolating window.RG_DATA for future WC Store API swap
 │   │   ├── cart.js             # Reactive localStorage cart store emitting 'rg:cart:updated'
