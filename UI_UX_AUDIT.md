@@ -44,4 +44,8 @@ P1 catalogue: active filter chip templates contained `< button` and spaced `data
 
 ## Changes delivered
 
+### Screenshot-driven follow-up
+
+Removed sticky positioning from the global header. Wide screens now place a compact search field alongside navigation in one row; narrower screens retain the existing search dialog button without a second search row. Updated scroll offsets to match the non-sticky header. Fixed the missing `.rg-journal-grid` layout: three columns on desktop, two on tablet, and compact image/text cards on the mobile homepage. Images now remain inside their card bounds. Existing eight regression groups and whitespace checks pass. Browser preview remains unavailable (native pipe error), so rendered verification is still pending.
+
 Existing shared design tokens and responsive refinements, native search, product hierarchy and policy links, purchase-stage indicators, checkout disclosures, and account-demo messaging were retained. This pass removed sample review records, customer-facing rating claims and “Best Rated” controls, and left a clearly marked TODO for verified reviews. No dependencies, imagery, pricing, API, analytics or payment logic changed. Product review/rating claims were removed from the customer-facing page because the review source was explicitly marked as sample content.
