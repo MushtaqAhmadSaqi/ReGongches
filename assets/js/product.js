@@ -250,8 +250,9 @@
               </div>
 
               <div class="pdp-purchase-note">
-                <p>${isMto ? 'Made to order' : 'Dispatch'}: ${minD}–${maxD} working days.</p>
-                <p>${isMto ? 'Advance payment required; Cash on Delivery unavailable.' : 'Cash on Delivery available.'}</p>
+                <p>${isMto
+          ? `Made to order · ${minD}–${maxD} working days · advance payment`
+          : `Dispatches in ${minD}–${maxD} working days · Cash on Delivery available`}</p>
               </div>
               <nav class="product-policy-links" aria-label="Purchase policies"><a href="shipping-policy.html">Delivery details</a><a href="returns-exchange.html">Exchange policy</a></nav>
               <!-- Gift wrap & WhatsApp -->
@@ -479,10 +480,11 @@
             <div>
               <span class="rg-section__eyebrow detail-margin-6">Curated Pairing</span>
               <h2 class="detail-font-size-30">Frequently Bought Together</h2>
+              <p class="pdp-bundle-note">Optional extras — ${escHtml(product.name)} is included.</p>
             </div>
             <div class="detail-display-20">
-              <span class="detail-font-size-31">Total Price:</span>
-              <strong id="rg-bundle-total-price" class="detail-font-size-32">${fmt(unitPrice + pairProducts.reduce((s, p) => s + ((Number(p.sale_price) > 0 ? Number(p.sale_price) : Number(p.price)) || 0), 0))}</strong>
+              <span class="detail-font-size-31">Total with selected pieces:</span>
+              <strong id="rg-bundle-total-price" class="detail-font-size-32">${fmt(unitPrice)}</strong>
             </div>
           </div>
 
@@ -503,7 +505,7 @@
               const ppPrice = (Number(pp.sale_price) > 0 ? Number(pp.sale_price) : Number(pp.price)) || 0;
               return `
               <label class="detail-display-23">
-                <input type="checkbox" checked data-rg-bundle-check="${Number(pp.id)}" data-rg-bundle-price="${ppPrice}" class="detail-width-9">
+                <input type="checkbox" data-rg-bundle-check="${Number(pp.id)}" data-rg-bundle-price="${ppPrice}" class="detail-width-9">
                 ${ppImg
                   ? `<img src="${escHtml(ppImg)}" alt="${escHtml(pp.name)}" width="54" height="66" class="detail-width-7">`
                   : `<span class="detail-width-8">${window.RG.ui.renderMediaPlaceholder(pp, 'thumb')}</span>`}
@@ -518,7 +520,7 @@
           </div>
 
           <button type="button" class="rg-btn rg-btn--secondary detail-width-10" id="rg-add-bundle-btn">
-            Add Selected Ensemble to Cart
+            Add selection to bag
           </button>
         </section>
         ` : ''}
@@ -785,6 +787,7 @@
               bundleTotalEl.textContent = window.RG.data.formatPKR(sum);
             };
             bundleChecks.forEach((c) => c.addEventListener('change', recalc));
+            recalc();
           }
           if (addBundleBtn) {
             addBundleBtn.addEventListener('click', () => {
