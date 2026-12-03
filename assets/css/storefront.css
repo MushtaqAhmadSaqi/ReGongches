@@ -1789,6 +1789,29 @@ ul.products>li.product {
   margin-block: 0;
 }
 
+.rg-concept-label,
+.rg-concept-note {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.rg-concept-label {
+  display: block;
+  margin-block: var(--space-1);
+}
+
+.rg-concept-note {
+  margin-block-start: var(--space-2);
+}
+
+.woocommerce-product-gallery__main.is-illustration {
+  aspect-ratio: 4 / 5;
+}
+
+.woocommerce-product-gallery .rg-concept-note {
+  margin: 0;
+}
+
 div.product .rg-single-product-grid {
   row-gap: var(--space-4);
 }

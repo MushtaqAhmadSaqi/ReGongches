@@ -74,6 +74,8 @@
         const href = 'product.html?id=' + id;
         const name = escHtml(product.name);
         const image = product.images?.find(item => item.src);
+        const isConcept = product.availability === 'concept';
+        const region = isConcept && product.region === 'Mixed' ? 'Multiple valleys' : product.region;
         const imageSet = image?.card_src && Number(image.image_width) > 384
           ? `srcset="${escHtml(image.card_src)} 384w, ${escHtml(image.src)} ${Number(image.image_width)}w" sizes="auto, (max-width: 959px) 46vw, 360px"`
           : '';
@@ -96,9 +98,10 @@
             <a href="${href}" class="woocommerce-LoopProduct-link">${image ? `<img class="rg-product-card__img-primary" width="640" height="800" loading="lazy" decoding="async" ${opts.lowPriority ? 'fetchpriority="low"' : ''} src="${escHtml(image.card_src || image.src)}" ${imageSet} alt="${escHtml(image.alt || product.name)}">` : this.renderMediaPlaceholder(product)}</a>
             <button class="save-piece" data-rg-wishlist-toggle="${id}" type="button" aria-label="Save ${name}" aria-pressed="${saved}"><svg width="19" height="19" aria-hidden="true"><use href="#icon-heart"></use></svg></button>
           </div>
-          <div class="piece-copy"><a class="piece-origin" href="region.html?region=${encodeURIComponent(product.region)}">${escHtml(product.region)}</a>
+          <div class="piece-copy"><a class="piece-origin" href="region.html?region=${encodeURIComponent(product.region)}">${escHtml(region)}</a>
             <${hTag} class="woocommerce-loop-product__title"><!-- WP: the_title() --><a href="${href}">${name}</a></${hTag}>
             <span class="price"><!-- WP: wc_price() -->${price(product.sale_price || product.price)} ${product.sale_price && product.sale_price < product.regular_price ? `<del>${price(product.regular_price)}</del>` : ''}</span>
+            ${isConcept ? '<small class="rg-concept-label">Catalog concept</small>' : ''}
             <div class="piece-options">${swatches}</div>
             <a class="piece-view" href="${href}" aria-label="View details for ${name}">View piece</a>
             <div class="piece-actions"><button type="button" data-rg-quick-view="${id}">Quick view</button><label><input type="checkbox" data-rg-compare-toggle="${id}" ${liveCompare.includes(Number(product.id)) ? 'checked' : ''}> Compare</label></div>
@@ -461,6 +464,7 @@
           if (!product || !modal || !body) return;
 
           const fmt = window.RG.data.formatPKR;
+          const isConcept = product.availability === 'concept';
           const sizes = (product.attributes && product.attributes.size) || ['Standard'];
           const colours = (product.attributes && product.attributes.colour) || ['Default'];
           const qvImages = Array.isArray(product.images) ? product.images.filter((im) => im && im.src) : [];
@@ -480,12 +484,14 @@
                 ▶ Play Craft Demonstration Video
               </button>
             ` : ''}
-            <small class="detail-display-39">${qvHero ? 'Illustrative image' : 'Photo pending'} · ${escHtml(product.region)}</small>
+            <small class="detail-display-39">${qvHero?.generated ? 'AI-generated product illustration' : (qvHero ? 'Illustrative image' : 'Photo pending')}</small>
           </div>
           <div>
             <div class="detail-display-40">
-              <span class="rg-badge rg-badge--handmade">${escHtml(product.region)}</span>
-              <span class="rg-badge rg-badge--hand-finished">${escHtml(product.craft_type)}</span>
+              ${isConcept ? '<span class="rg-concept-label">Catalog concept</span>' : `
+                <span class="rg-badge rg-badge--handmade">${escHtml(product.region)}</span>
+                <span class="rg-badge rg-badge--hand-finished">${escHtml(product.craft_type)}</span>
+              `}
             </div>
             <h2 class="detail-font-size-50">${escHtml(product.name)}</h2>
             <p class="price detail-font-size-51">${fmt(product.sale_price || product.price)} ${product.sale_price && product.sale_price < product.regular_price ? `<del>${fmt(product.regular_price)}</del>` : ''}</p>
@@ -493,7 +499,7 @@
             <div class="detail-margin-block-6">
               <div class="detail-display-41">
                 <strong class="detail-font-size-11">Select Size</strong>
-                <button type="button" data-rg-open-size-guide="${escHtml(product.size_guide_type)}" class="detail-font-size-52">Size Guide (cm/in)</button>
+                ${product.size_guide_type && product.size_guide_type !== 'none' ? `<button type="button" data-rg-open-size-guide="${escHtml(product.size_guide_type)}" class="detail-font-size-52">Size Guide (cm/in)</button>` : ''}
               </div>
               <div class="rg-size-buttons" data-qv-sizes>
                 ${sizes.map((s, idx) => `<button type="button" class="rg-size-btn ${idx === 0 ? 'is-selected' : ''}" data-qv-size="${escHtml(s)}" aria-pressed="${idx === 0 ? 'true' : 'false'}">${escHtml(s)}</button>`).join('')}
@@ -507,7 +513,7 @@
             </div>
             <div class="detail-display-43">
               <button type="button" class="rg-btn rg-btn--primary detail-flex-3" data-qv-add="${Number(product.id)}">Add to bag · ${fmt(product.sale_price || product.price)}</button>
-              <a href="product.html?id=${encodeURIComponent(product.id)}" class="rg-btn rg-btn--outline">Full Details &amp; Origin Card</a>
+              <a href="product.html?id=${encodeURIComponent(product.id)}" class="rg-btn rg-btn--outline">${isConcept ? 'View concept details' : 'Full Details &amp; Origin Card'}</a>
             </div>
           </div>
         </div>

@@ -771,7 +771,15 @@
 
   function initHomeSections() {
     const featured = document.getElementById('rg-featured-collection');
-    if (featured) window.RG.render(featured, window.RG.data.getProducts().filter(p => p.images?.length).slice(0, 4).map(p => window.RG.ui.renderProductCard(p, { headingTag: 'h3' })).join(''));
+    if (featured) {
+      const pictured = window.RG.data.getProducts().filter((product) => product.images?.length);
+      const categories = ['Caps & Headwear', 'Shawls & Scarves', 'Waistcoats & Outerwear', 'Home Textiles'];
+      const picks = categories.map((category) => {
+        const matches = pictured.filter((product) => product.categories[0] === category);
+        return matches.find((product) => product.featured) || matches[0];
+      }).filter(Boolean);
+      window.RG.render(featured, picks.map((product) => window.RG.ui.renderProductCard(product, { headingTag: 'h3' })).join(''));
+    }
     const journal = document.getElementById('rg-home-journal-grid');
     if (journal) window.RG.render(journal, window.RG.data.getJournalPosts().slice(0, 3).map(j => window.RG.ui.renderJournalCard(j)).join(''));
   }

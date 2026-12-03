@@ -1,6 +1,6 @@
 /* ==========================================================================
- ReGongches Master 27-Product Catalogue Data File (assets/js/data/products.js)
- Single source of truth for all 27 documented heritage pieces.
+ ReGongches Catalogue Data File (assets/js/data/products.js)
+ Storefront catalogue with product listings and clearly marked design concepts.
  Assigned strictly to window.RG_DATA.products.
  ========================================================================== */
 window.RG_DATA = window.RG_DATA || {};
@@ -589,7 +589,17 @@ window.RG_DATA.products = [
    "title": "Children's Gilgiti Cap | Ages 3–13 — ReGongches",
    "meta_description": "Handmade children's Gilgiti cap from Ghizer. Extra-soft wool, itch-free cotton lining, 3 age-graded sizes. Dispatches in 1–2 days."
   },
-  "images": []
+  "images": [
+   {
+    "src": "assets/img/products/childrens-gilgiti-cap/childrens-gilgiti-cap-illustration.webp",
+    "card_src": "assets/img/products/childrens-gilgiti-cap/childrens-gilgiti-cap-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Children's Gilgiti Cap in Cream",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Cream"
+   }
+  ]
  },
  {
   "id": 6,
@@ -1728,7 +1738,17 @@ window.RG_DATA.products = [
    "title": "Embroidered Women's Kameez | Nagar — ReGongches",
    "meta_description": "Hand-embroidered 100% cotton women's kameez from Nagar. Detailed neckline and cuffs, sizes XS–XL in Ivory & Blue. Dispatches in 3–5 days."
   },
-  "images": []
+  "images": [
+   {
+    "src": "assets/img/products/embroidered-womens-kameez/embroidered-womens-kameez-illustration.webp",
+    "card_src": "assets/img/products/embroidered-womens-kameez/embroidered-womens-kameez-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Embroidered Women's Kameez in Ivory",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Ivory"
+   }
+  ]
  },
  {
   "id": 16,
@@ -1937,7 +1957,17 @@ window.RG_DATA.products = [
    "title": "Groom's Festive Set (Chogha & Cap) — ReGongches",
    "meta_description": "Bespoke 2-piece groom set from Gilgit: wool chogha coat + plume cap. Tailored to your measurements in 4–5 weeks. Tracked nationwide delivery."
   },
-  "images": []
+  "images": [
+   {
+    "src": "assets/img/products/grooms-festive-set/grooms-festive-set-illustration.webp",
+    "card_src": "assets/img/products/grooms-festive-set/grooms-festive-set-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Groom's Festive Set in Cream",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Cream"
+   }
+  ]
  },
  {
   "id": 18,
@@ -2147,7 +2177,17 @@ window.RG_DATA.products = [
    "title": "Embroidered Coin Purse | Gilgit Handwork — ReGongches",
    "meta_description": "Hand-embroidered coin and card purse from Gilgit. 12×9 cm, zip closure, cotton lined, assorted colours. Dispatches in 1–2 days."
   },
-  "images": []
+  "images": [
+   {
+    "src": "assets/img/products/embroidered-coin-purse/embroidered-coin-purse-illustration.webp",
+    "card_src": "assets/img/products/embroidered-coin-purse/embroidered-coin-purse-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Embroidered Coin Purse in Assorted",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Assorted"
+   }
+  ]
  },
  {
   "id": 20,
@@ -2249,7 +2289,17 @@ window.RG_DATA.products = [
    "title": "Hand-Woven Wool Belt | Astore Origin — ReGongches",
    "meta_description": "Hand-woven sheep wool belt from Astore with solid brass buckle. Width 3.8 cm, sizes S–L in Brown & Charcoal. Dispatches in 2–3 days."
   },
-  "images": []
+  "images": [
+   {
+    "src": "assets/img/products/hand-woven-wool-belt/hand-woven-wool-belt-illustration.webp",
+    "card_src": "assets/img/products/hand-woven-wool-belt/hand-woven-wool-belt-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Hand-Woven Wool Belt in Brown",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Brown"
+   }
+  ]
  },
  {
   "id": 21,
@@ -2350,7 +2400,17 @@ window.RG_DATA.products = [
    "title": "Embroidered Fabric Necklace | Ghanche — ReGongches",
    "meta_description": "Hand-embroidered textile necklace from Ghanche with bead accents and adjustable braided cord. Lightweight, unique. Dispatches in 1–2 days."
   },
-  "images": []
+  "images": [
+   {
+    "src": "assets/img/products/embroidered-fabric-necklace/embroidered-fabric-necklace-illustration.webp",
+    "card_src": "assets/img/products/embroidered-fabric-necklace/embroidered-fabric-necklace-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Embroidered Fabric Necklace in Red & gold",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Red & gold"
+   }
+  ]
  },
  {
   "id": 22,
@@ -2785,7 +2845,17 @@ window.RG_DATA.products = [
    "title": "Mountain Keepsake Box | Gifts Under PKR 3,000 — ReGongches",
    "meta_description": "Charming gift box with Embroidered Coin Purse & Fabric Necklace. Under PKR 3,000. Gift-wrapped with origin card. Dispatches in 1–2 days."
   },
-  "images": []
+  "images": [
+   {
+    "src": "assets/img/products/mountain-keepsake-box/mountain-keepsake-box-illustration.webp",
+    "card_src": "assets/img/products/mountain-keepsake-box/mountain-keepsake-box-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Mountain Keepsake Box in Red & Gold Edition",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Red & Gold Edition"
+   }
+  ]
  },
  {
   "id": 26,
@@ -2802,7 +2872,17 @@ window.RG_DATA.products = [
   "regular_price": 4800,
   "sale_price": null,
   "currency": "PKR",
-  "images": [],
+  "images": [
+   {
+    "src": "assets/img/products/embroidered-heritage-wall-tapestry/embroidered-heritage-wall-tapestry-illustration.webp",
+    "card_src": "assets/img/products/embroidered-heritage-wall-tapestry/embroidered-heritage-wall-tapestry-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Embroidered Heritage Wall Tapestry in Natural Ivory",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Natural Ivory"
+   }
+  ],
   "short_description": "A traditional hand-embroidered wall tapestry crafted in Hunza. Woven on a durable cotton canvas base with dense silk-thread geometric motifs and hand-knotted tassels for bringing mountain heritage into the home.",
   "description_html": "<p>This wall tapestry brings the geometric needlework of Hunza valley into interior spaces. Master Artisan Collective crafts each piece on a hand-woven cotton canvas foundation, using traditional counted-thread embroidery techniques passed down through generations of mountain women. Woven and shaped slowly according to generations of northern highland tradition, each piece reflects the unique hand and climate of Hunza.</p>\n <p>The embroidery utilizes naturally dyed mulberry silk thread worked in repeating diamond and stepped lozenge configurations. The hand-spun threads are tested for uniform tension and natural density, ensuring dependable thermal insulation during crisp valley mornings while allowing breathability indoors.</p>\n <p>Designed to be hung from a wooden dowel or wrought-iron hanging rod, the tapestry anchors reading alcoves, entryways, and formal living rooms. It pairs naturally with everyday cotton shirts or formal festive attire, holding its tailored lines through seasons of continuous wear.</p>\n <p>Every piece is checked for consistent needle tension, balanced tassel spacing, and clean edge binding before dispatch. Before leaving our northern workshop, every piece undergoes our documented 7-point quality inspection to verify precise measurements, stitch integrity, and clean finishing. Subtle variations in natural wool shading celebrate authentic handcraft rather than industrial uniformity.</p>",
   "highlights": [
@@ -2903,7 +2983,17 @@ window.RG_DATA.products = [
   "regular_price": 1600,
   "sale_price": null,
   "currency": "PKR",
-  "images": [],
+  "images": [
+   {
+    "src": "assets/img/products/highland-woven-wool-mittens/highland-woven-wool-mittens-illustration.webp",
+    "card_src": "assets/img/products/highland-woven-wool-mittens/highland-woven-wool-mittens-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Highland Woven Wool Mittens in Natural Charcoal",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Natural Charcoal"
+   }
+  ],
   "short_description": "Hand-knit sheep wool mittens crafted in the high pastures of Astore. Thick, water-resistant, and naturally insulating, designed for cold mornings, highland trekking, or winter evenings.",
   "description_html": "<p>These heavy wool mittens are crafted in the pastoral highland settlements of Astore, where winters are long and severe. Master Artisan Collective hand-spins unbleached local sheep wool into dense 2-ply yarn before hand-knitting each pair on double-pointed needles. Woven and shaped slowly according to generations of northern highland tradition, each piece reflects the unique hand and climate of Astore.</p>\n <p>The thick yarn retains natural lanolin oils, granting the knit light moisture resistance against drifting mountain snow. The hand-spun threads are tested for uniform tension and natural density, ensuring dependable thermal insulation during crisp valley mornings while allowing breathability indoors.</p>\n <p>A ribbed wrist cuff extends two inches past the wrist bone, sealing body warmth inside winter coat sleeves. It pairs naturally with everyday cotton shirts or formal festive attire, holding its tailored lines through seasons of continuous wear.</p>\n <p>Each pair is inspected for uniform hand tension and matching length before being steamed on wooden hand forms. Before leaving our northern workshop, every piece undergoes our documented 7-point quality inspection to verify precise measurements, stitch integrity, and clean finishing. Subtle variations in natural wool shading celebrate authentic handcraft rather than industrial uniformity.</p>",
   "highlights": [
@@ -2991,5 +3081,1362 @@ window.RG_DATA.products = [
    "title": "Astore Hand-Knit Wool Mittens — ReGongches",
    "meta_description": "Dense sheep wool winter mittens hand-knit in Astore valley. Natural thermal warmth for cold mountain weather. Tracked delivery across Pakistan."
   }
+ },
+ {
+  "id": 28,
+  "slug": "charcoal-wool-pakol",
+  "name": "Charcoal Wool Pakol",
+  "sku": "RG-CONCEPT-028",
+  "categories": [
+   "Caps & Headwear"
+  ],
+  "region": "Gilgit",
+  "district": "Gilgit",
+  "price": 1950,
+  "regular_price": 1950,
+  "sale_price": null,
+  "craft_type": "concept",
+  "availability": "concept",
+  "size_guide_type": "cap",
+  "attributes": {
+   "size": [
+    "54 cm (S)",
+    "56 cm (M)",
+    "58 cm (L)"
+   ],
+   "colour": [
+    "Charcoal"
+   ]
+  },
+  "specs": {
+   "material": "Wool"
+  },
+  "short_description": "A softly structured charcoal pakol with a deep rolled brim and a relaxed round crown.",
+  "description_html": "<p>A softly structured charcoal pakol with a deep rolled brim and a relaxed round crown.</p>",
+  "care": [
+   "Air in shade and keep dry.",
+   "Follow the final care label before washing."
+  ],
+  "occasions": [
+   "Everyday"
+  ],
+  "tags": [
+   "charcoal",
+   "wool",
+   "pakol",
+   "wool",
+   "gilgit"
+  ],
+  "featured": true,
+  "date_added": "2026-12-03",
+  "images": [
+   {
+    "src": "assets/img/products/charcoal-wool-pakol/charcoal-wool-pakol-illustration.webp",
+    "card_src": "assets/img/products/charcoal-wool-pakol/charcoal-wool-pakol-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Charcoal Wool Pakol in Charcoal",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Charcoal"
+   }
+  ]
+ },
+ {
+  "id": 29,
+  "slug": "ivory-quilted-cotton-cap",
+  "name": "Ivory Quilted Cotton Cap",
+  "sku": "RG-CONCEPT-029",
+  "categories": [
+   "Caps & Headwear"
+  ],
+  "region": "Hunza",
+  "district": "Hunza",
+  "price": 1450,
+  "regular_price": 1450,
+  "sale_price": null,
+  "craft_type": "concept",
+  "availability": "concept",
+  "size_guide_type": "cap",
+  "attributes": {
+   "size": [
+    "54 cm (S)",
+    "56 cm (M)",
+    "58 cm (L)"
+   ],
+   "colour": [
+    "Ivory"
+   ]
+  },
+  "specs": {
+   "material": "Cotton"
+  },
+  "short_description": "A light ivory cap with a low profile, neat diagonal quilting and a clean bound edge.",
+  "description_html": "<p>A light ivory cap with a low profile, neat diagonal quilting and a clean bound edge.</p>",
+  "care": [
+   "Store clean and dry.",
+   "Follow the final care label before washing."
+  ],
+  "occasions": [
+   "Everyday"
+  ],
+  "tags": [
+   "ivory",
+   "quilted",
+   "cotton",
+   "cap",
+   "cotton",
+   "hunza"
+  ],
+  "featured": false,
+  "date_added": "2026-12-03",
+  "images": [
+   {
+    "src": "assets/img/products/ivory-quilted-cotton-cap/ivory-quilted-cotton-cap-illustration.webp",
+    "card_src": "assets/img/products/ivory-quilted-cotton-cap/ivory-quilted-cotton-cap-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Ivory Quilted Cotton Cap in Ivory",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Ivory"
+   }
+  ]
+ },
+ {
+  "id": 30,
+  "slug": "rust-wool-ear-warmer",
+  "name": "Rust Wool Ear Warmer",
+  "sku": "RG-CONCEPT-030",
+  "categories": [
+   "Caps & Headwear"
+  ],
+  "region": "Astore",
+  "district": "Astore",
+  "price": 1250,
+  "regular_price": 1250,
+  "sale_price": null,
+  "craft_type": "concept",
+  "availability": "concept",
+  "size_guide_type": "none",
+  "attributes": {
+   "size": [
+    "One size"
+   ],
+   "colour": [
+    "Rust"
+   ]
+  },
+  "specs": {
+   "material": "Wool"
+  },
+  "short_description": "A twisted rust wool headband with a wide knit band that covers the ears.",
+  "description_html": "<p>A twisted rust wool headband with a wide knit band that covers the ears.</p>",
+  "care": [
+   "Air in shade and keep dry.",
+   "Follow the final care label before washing."
+  ],
+  "occasions": [
+   "Everyday"
+  ],
+  "tags": [
+   "rust",
+   "wool",
+   "ear",
+   "warmer",
+   "wool",
+   "astore"
+  ],
+  "featured": false,
+  "date_added": "2026-12-03",
+  "images": [
+   {
+    "src": "assets/img/products/rust-wool-ear-warmer/rust-wool-ear-warmer-illustration.webp",
+    "card_src": "assets/img/products/rust-wool-ear-warmer/rust-wool-ear-warmer-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Rust Wool Ear Warmer in Rust",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Rust"
+   }
+  ]
+ },
+ {
+  "id": 31,
+  "slug": "indigo-windowpane-wool-shawl",
+  "name": "Indigo Windowpane Wool Shawl",
+  "sku": "RG-CONCEPT-031",
+  "categories": [
+   "Shawls & Scarves"
+  ],
+  "region": "Nagar",
+  "district": "Nagar",
+  "price": 4600,
+  "regular_price": 4600,
+  "sale_price": null,
+  "craft_type": "concept",
+  "availability": "concept",
+  "size_guide_type": "shawl",
+  "attributes": {
+   "size": [
+    "One size"
+   ],
+   "colour": [
+    "Indigo"
+   ]
+  },
+  "specs": {
+   "material": "Wool"
+  },
+  "short_description": "A deep indigo wool shawl with a fine cream windowpane check and short fringe.",
+  "description_html": "<p>A deep indigo wool shawl with a fine cream windowpane check and short fringe.</p>",
+  "care": [
+   "Air in shade and keep dry.",
+   "Follow the final care label before washing."
+  ],
+  "occasions": [
+   "Winter",
+   "Everyday"
+  ],
+  "tags": [
+   "indigo",
+   "windowpane",
+   "wool",
+   "shawl",
+   "wool",
+   "nagar"
+  ],
+  "featured": true,
+  "date_added": "2026-12-03",
+  "images": [
+   {
+    "src": "assets/img/products/indigo-windowpane-wool-shawl/indigo-windowpane-wool-shawl-illustration.webp",
+    "card_src": "assets/img/products/indigo-windowpane-wool-shawl/indigo-windowpane-wool-shawl-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Indigo Windowpane Wool Shawl in Indigo",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Indigo"
+   }
+  ]
+ },
+ {
+  "id": 32,
+  "slug": "oatmeal-herringbone-scarf",
+  "name": "Oatmeal Herringbone Scarf",
+  "sku": "RG-CONCEPT-032",
+  "categories": [
+   "Shawls & Scarves"
+  ],
+  "region": "Shigar",
+  "district": "Shigar",
+  "price": 2200,
+  "regular_price": 2200,
+  "sale_price": null,
+  "craft_type": "concept",
+  "availability": "concept",
+  "size_guide_type": "shawl",
+  "attributes": {
+   "size": [
+    "One size"
+   ],
+   "colour": [
+    "Oatmeal"
+   ]
+  },
+  "specs": {
+   "material": "Wool"
+  },
+  "short_description": "A narrow oatmeal and walnut scarf with a tight herringbone weave and neatly fringed ends.",
+  "description_html": "<p>A narrow oatmeal and walnut scarf with a tight herringbone weave and neatly fringed ends.</p>",
+  "care": [
+   "Air in shade and keep dry.",
+   "Follow the final care label before washing."
+  ],
+  "occasions": [
+   "Winter",
+   "Everyday"
+  ],
+  "tags": [
+   "oatmeal",
+   "herringbone",
+   "scarf",
+   "wool",
+   "shigar"
+  ],
+  "featured": false,
+  "date_added": "2026-12-03",
+  "images": [
+   {
+    "src": "assets/img/products/oatmeal-herringbone-scarf/oatmeal-herringbone-scarf-illustration.webp",
+    "card_src": "assets/img/products/oatmeal-herringbone-scarf/oatmeal-herringbone-scarf-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Oatmeal Herringbone Scarf in Oatmeal",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Oatmeal"
+   }
+  ]
+ },
+ {
+  "id": 33,
+  "slug": "rust-stripe-cotton-stole",
+  "name": "Rust Stripe Cotton Stole",
+  "sku": "RG-CONCEPT-033",
+  "categories": [
+   "Shawls & Scarves"
+  ],
+  "region": "Ghizer",
+  "district": "Ghizer",
+  "price": 2450,
+  "regular_price": 2450,
+  "sale_price": null,
+  "craft_type": "concept",
+  "availability": "concept",
+  "size_guide_type": "shawl",
+  "attributes": {
+   "size": [
+    "One size"
+   ],
+   "colour": [
+    "Rust and Cream"
+   ]
+  },
+  "specs": {
+   "material": "Cotton"
+  },
+  "short_description": "A light cotton stole with fine rust stripes, twisted fringe and an easy drape.",
+  "description_html": "<p>A light cotton stole with fine rust stripes, twisted fringe and an easy drape.</p>",
+  "care": [
+   "Store clean and dry.",
+   "Follow the final care label before washing."
+  ],
+  "occasions": [
+   "Everyday"
+  ],
+  "tags": [
+   "rust",
+   "stripe",
+   "cotton",
+   "stole",
+   "cotton",
+   "ghizer"
+  ],
+  "featured": false,
+  "date_added": "2026-12-03",
+  "images": [
+   {
+    "src": "assets/img/products/rust-stripe-cotton-stole/rust-stripe-cotton-stole-illustration.webp",
+    "card_src": "assets/img/products/rust-stripe-cotton-stole/rust-stripe-cotton-stole-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Rust Stripe Cotton Stole in Rust and Cream",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Rust and Cream"
+   }
+  ]
+ },
+ {
+  "id": 34,
+  "slug": "slate-wool-cape",
+  "name": "Slate Wool Cape",
+  "sku": "RG-CONCEPT-034",
+  "categories": [
+   "Waistcoats & Outerwear"
+  ],
+  "region": "Skardu",
+  "district": "Skardu",
+  "price": 8900,
+  "regular_price": 8900,
+  "sale_price": null,
+  "craft_type": "concept",
+  "availability": "concept",
+  "size_guide_type": "none",
+  "attributes": {
+   "size": [
+    "One size"
+   ],
+   "colour": [
+    "Slate"
+   ]
+  },
+  "specs": {
+   "material": "Wool"
+  },
+  "short_description": "An open-front slate wool cape edged in oatmeal, with room to layer over a tunic or jacket.",
+  "description_html": "<p>An open-front slate wool cape edged in oatmeal, with room to layer over a tunic or jacket.</p>",
+  "care": [
+   "Air in shade and keep dry.",
+   "Follow the final care label before washing."
+  ],
+  "occasions": [
+   "Winter",
+   "Everyday"
+  ],
+  "tags": [
+   "slate",
+   "wool",
+   "cape",
+   "wool",
+   "skardu"
+  ],
+  "featured": false,
+  "date_added": "2026-12-03",
+  "images": [
+   {
+    "src": "assets/img/products/slate-wool-cape/slate-wool-cape-illustration.webp",
+    "card_src": "assets/img/products/slate-wool-cape/slate-wool-cape-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Slate Wool Cape in Slate",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Slate"
+   }
+  ]
+ },
+ {
+  "id": 35,
+  "slug": "olive-quilted-cotton-jacket",
+  "name": "Olive Quilted Cotton Jacket",
+  "sku": "RG-CONCEPT-035",
+  "categories": [
+   "Waistcoats & Outerwear"
+  ],
+  "region": "Gilgit",
+  "district": "Gilgit",
+  "price": 7900,
+  "regular_price": 7900,
+  "sale_price": null,
+  "craft_type": "concept",
+  "availability": "concept",
+  "size_guide_type": "waistcoat",
+  "attributes": {
+   "size": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colour": [
+    "Olive"
+   ]
+  },
+  "specs": {
+   "material": "Cotton"
+  },
+  "short_description": "A collarless olive cotton jacket with vertical quilting, dark buttons and two patch pockets.",
+  "description_html": "<p>A collarless olive cotton jacket with vertical quilting, dark buttons and two patch pockets.</p>",
+  "care": [
+   "Store clean and dry.",
+   "Follow the final care label before washing."
+  ],
+  "occasions": [
+   "Everyday"
+  ],
+  "tags": [
+   "olive",
+   "quilted",
+   "cotton",
+   "jacket",
+   "cotton",
+   "gilgit"
+  ],
+  "featured": true,
+  "date_added": "2026-12-03",
+  "images": [
+   {
+    "src": "assets/img/products/olive-quilted-cotton-jacket/olive-quilted-cotton-jacket-illustration.webp",
+    "card_src": "assets/img/products/olive-quilted-cotton-jacket/olive-quilted-cotton-jacket-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Olive Quilted Cotton Jacket in Olive",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Olive"
+   }
+  ]
+ },
+ {
+  "id": 36,
+  "slug": "walnut-double-breasted-waistcoat",
+  "name": "Walnut Double-Breasted Waistcoat",
+  "sku": "RG-CONCEPT-036",
+  "categories": [
+   "Waistcoats & Outerwear"
+  ],
+  "region": "Nagar",
+  "district": "Nagar",
+  "price": 6800,
+  "regular_price": 6800,
+  "sale_price": null,
+  "craft_type": "concept",
+  "availability": "concept",
+  "size_guide_type": "waistcoat",
+  "attributes": {
+   "size": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colour": [
+    "Walnut"
+   ]
+  },
+  "specs": {
+   "material": "Wool"
+  },
+  "short_description": "A walnut wool waistcoat with two rows of dark buttons and a softly curved neckline.",
+  "description_html": "<p>A walnut wool waistcoat with two rows of dark buttons and a softly curved neckline.</p>",
+  "care": [
+   "Air in shade and keep dry.",
+   "Follow the final care label before washing."
+  ],
+  "occasions": [
+   "Everyday"
+  ],
+  "tags": [
+   "walnut",
+   "double-breasted",
+   "waistcoat",
+   "wool",
+   "nagar"
+  ],
+  "featured": false,
+  "date_added": "2026-12-03",
+  "images": [
+   {
+    "src": "assets/img/products/walnut-double-breasted-waistcoat/walnut-double-breasted-waistcoat-illustration.webp",
+    "card_src": "assets/img/products/walnut-double-breasted-waistcoat/walnut-double-breasted-waistcoat-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Walnut Double-Breasted Waistcoat in Walnut",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Walnut"
+   }
+  ]
+ },
+ {
+  "id": 37,
+  "slug": "indigo-embroidered-kurta",
+  "name": "Indigo Embroidered Kurta",
+  "sku": "RG-CONCEPT-037",
+  "categories": [
+   "Traditional Dresses"
+  ],
+  "region": "Gilgit",
+  "district": "Gilgit",
+  "price": 6750,
+  "regular_price": 6750,
+  "sale_price": null,
+  "craft_type": "concept",
+  "availability": "concept",
+  "size_guide_type": "dress",
+  "attributes": {
+   "size": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colour": [
+    "Indigo"
+   ]
+  },
+  "specs": {
+   "material": "Cotton"
+  },
+  "short_description": "A straight-cut indigo cotton kurta with cream geometric stitching at the neck and cuffs.",
+  "description_html": "<p>A straight-cut indigo cotton kurta with cream geometric stitching at the neck and cuffs.</p>",
+  "care": [
+   "Store clean and dry.",
+   "Follow the final care label before washing."
+  ],
+  "occasions": [
+   "Everyday"
+  ],
+  "tags": [
+   "indigo",
+   "embroidered",
+   "kurta",
+   "cotton",
+   "gilgit"
+  ],
+  "featured": false,
+  "date_added": "2026-12-03",
+  "images": [
+   {
+    "src": "assets/img/products/indigo-embroidered-kurta/indigo-embroidered-kurta-illustration.webp",
+    "card_src": "assets/img/products/indigo-embroidered-kurta/indigo-embroidered-kurta-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Indigo Embroidered Kurta in Indigo",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Indigo"
+   }
+  ]
+ },
+ {
+  "id": 38,
+  "slug": "brick-red-embroidered-kameez",
+  "name": "Brick-Red Embroidered Kameez",
+  "sku": "RG-CONCEPT-038",
+  "categories": [
+   "Traditional Dresses"
+  ],
+  "region": "Hunza",
+  "district": "Hunza",
+  "price": 8200,
+  "regular_price": 8200,
+  "sale_price": null,
+  "craft_type": "concept",
+  "availability": "concept",
+  "size_guide_type": "dress",
+  "attributes": {
+   "size": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colour": [
+    "Brick Red"
+   ]
+  },
+  "specs": {
+   "material": "Cotton"
+  },
+  "short_description": "A brick-red cotton kameez with a geometric embroidered yoke and an uncluttered straight cut.",
+  "description_html": "<p>A brick-red cotton kameez with a geometric embroidered yoke and an uncluttered straight cut.</p>",
+  "care": [
+   "Store clean and dry.",
+   "Follow the final care label before washing."
+  ],
+  "occasions": [
+   "Cultural event",
+   "Wedding"
+  ],
+  "tags": [
+   "brick-red",
+   "embroidered",
+   "kameez",
+   "cotton",
+   "hunza"
+  ],
+  "featured": true,
+  "date_added": "2026-12-03",
+  "images": [
+   {
+    "src": "assets/img/products/brick-red-embroidered-kameez/brick-red-embroidered-kameez-illustration.webp",
+    "card_src": "assets/img/products/brick-red-embroidered-kameez/brick-red-embroidered-kameez-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Brick-Red Embroidered Kameez in Brick Red",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Brick Red"
+   }
+  ]
+ },
+ {
+  "id": 39,
+  "slug": "plum-festive-tunic",
+  "name": "Plum Festive Tunic",
+  "sku": "RG-CONCEPT-039",
+  "categories": [
+   "Custom & Festive Wear",
+   "Traditional Dresses"
+  ],
+  "region": "Hunza",
+  "district": "Hunza",
+  "price": 11200,
+  "regular_price": 11200,
+  "sale_price": null,
+  "craft_type": "concept",
+  "availability": "concept",
+  "size_guide_type": "dress",
+  "attributes": {
+   "size": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colour": [
+    "Plum"
+   ]
+  },
+  "specs": {
+   "material": "Cotton"
+  },
+  "short_description": "A long plum tunic with tonal burgundy needlework and muted gold accents at the neck and cuffs.",
+  "description_html": "<p>A long plum tunic with tonal burgundy needlework and muted gold accents at the neck and cuffs.</p>",
+  "care": [
+   "Store clean and dry.",
+   "Follow the final care label before washing."
+  ],
+  "occasions": [
+   "Cultural event",
+   "Wedding"
+  ],
+  "tags": [
+   "plum",
+   "festive",
+   "tunic",
+   "cotton",
+   "hunza"
+  ],
+  "featured": false,
+  "date_added": "2026-12-03",
+  "images": [
+   {
+    "src": "assets/img/products/plum-festive-tunic/plum-festive-tunic-illustration.webp",
+    "card_src": "assets/img/products/plum-festive-tunic/plum-festive-tunic-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Plum Festive Tunic in Plum",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Plum"
+   }
+  ]
+ },
+ {
+  "id": 40,
+  "slug": "woven-wool-crossbody-bag",
+  "name": "Woven Wool Crossbody Bag",
+  "sku": "RG-CONCEPT-040",
+  "categories": [
+   "Textile Accessories"
+  ],
+  "region": "Ghanche",
+  "district": "Ghanche",
+  "price": 3400,
+  "regular_price": 3400,
+  "sale_price": null,
+  "craft_type": "concept",
+  "availability": "concept",
+  "size_guide_type": "none",
+  "attributes": {
+   "size": [
+    "One size"
+   ],
+   "colour": [
+    "Charcoal and Cream"
+   ]
+  },
+  "specs": {
+   "material": "Wool"
+  },
+  "short_description": "A compact charcoal and cream crossbody bag with woven diamonds and a narrow strap.",
+  "description_html": "<p>A compact charcoal and cream crossbody bag with woven diamonds and a narrow strap.</p>",
+  "care": [
+   "Air in shade and keep dry.",
+   "Follow the final care label before washing."
+  ],
+  "occasions": [
+   "Everyday"
+  ],
+  "tags": [
+   "woven",
+   "wool",
+   "crossbody",
+   "bag",
+   "wool",
+   "ghanche"
+  ],
+  "featured": false,
+  "date_added": "2026-12-03",
+  "images": [
+   {
+    "src": "assets/img/products/woven-wool-crossbody-bag/woven-wool-crossbody-bag-illustration.webp",
+    "card_src": "assets/img/products/woven-wool-crossbody-bag/woven-wool-crossbody-bag-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Woven Wool Crossbody Bag in Charcoal and Cream",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Charcoal and Cream"
+   }
+  ]
+ },
+ {
+  "id": 41,
+  "slug": "loom-stripe-pencil-pouch",
+  "name": "Loom Stripe Pencil Pouch",
+  "sku": "RG-CONCEPT-041",
+  "categories": [
+   "Textile Accessories"
+  ],
+  "region": "Kharmang",
+  "district": "Kharmang",
+  "price": 1150,
+  "regular_price": 1150,
+  "sale_price": null,
+  "craft_type": "concept",
+  "availability": "concept",
+  "size_guide_type": "none",
+  "attributes": {
+   "size": [
+    "One size"
+   ],
+   "colour": [
+    "Ochre"
+   ]
+  },
+  "specs": {
+   "material": "Cotton"
+  },
+  "short_description": "A slim zip pouch in ochre and oatmeal cotton stripes for pens and small essentials.",
+  "description_html": "<p>A slim zip pouch in ochre and oatmeal cotton stripes for pens and small essentials.</p>",
+  "care": [
+   "Store clean and dry.",
+   "Follow the final care label before washing."
+  ],
+  "occasions": [
+   "Everyday"
+  ],
+  "tags": [
+   "loom",
+   "stripe",
+   "pencil",
+   "pouch",
+   "cotton",
+   "kharmang"
+  ],
+  "featured": false,
+  "date_added": "2026-12-03",
+  "images": [
+   {
+    "src": "assets/img/products/loom-stripe-pencil-pouch/loom-stripe-pencil-pouch-illustration.webp",
+    "card_src": "assets/img/products/loom-stripe-pencil-pouch/loom-stripe-pencil-pouch-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Loom Stripe Pencil Pouch in Ochre",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Ochre"
+   }
+  ]
+ },
+ {
+  "id": 42,
+  "slug": "felted-wool-slippers",
+  "name": "Felted Wool Slippers",
+  "sku": "RG-CONCEPT-042",
+  "categories": [
+   "Textile Accessories"
+  ],
+  "region": "Astore",
+  "district": "Astore",
+  "price": 2950,
+  "regular_price": 2950,
+  "sale_price": null,
+  "craft_type": "concept",
+  "availability": "concept",
+  "size_guide_type": "none",
+  "attributes": {
+   "size": [
+    "36-38",
+    "39-41",
+    "42-44"
+   ],
+   "colour": [
+    "Natural Grey"
+   ]
+  },
+  "specs": {
+   "material": "Wool"
+  },
+  "short_description": "A pair of low-back grey felt slippers finished with an oatmeal overcast seam.",
+  "description_html": "<p>A pair of low-back grey felt slippers finished with an oatmeal overcast seam.</p>",
+  "care": [
+   "Air in shade and keep dry.",
+   "Follow the final care label before washing."
+  ],
+  "occasions": [
+   "Winter",
+   "Everyday"
+  ],
+  "tags": [
+   "felted",
+   "wool",
+   "slippers",
+   "wool",
+   "astore"
+  ],
+  "featured": false,
+  "date_added": "2026-12-03",
+  "images": [
+   {
+    "src": "assets/img/products/felted-wool-slippers/felted-wool-slippers-illustration.webp",
+    "card_src": "assets/img/products/felted-wool-slippers/felted-wool-slippers-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Felted Wool Slippers in Natural Grey",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Natural Grey"
+   }
+  ]
+ },
+ {
+  "id": 43,
+  "slug": "embroidered-glasses-sleeve",
+  "name": "Embroidered Glasses Sleeve",
+  "sku": "RG-CONCEPT-043",
+  "categories": [
+   "Textile Accessories"
+  ],
+  "region": "Ghizer",
+  "district": "Ghizer",
+  "price": 1300,
+  "regular_price": 1300,
+  "sale_price": null,
+  "craft_type": "concept",
+  "availability": "concept",
+  "size_guide_type": "none",
+  "attributes": {
+   "size": [
+    "One size"
+   ],
+   "colour": [
+    "Ink Blue"
+   ]
+  },
+  "specs": {
+   "material": "Cotton"
+  },
+  "short_description": "A padded ink-blue glasses sleeve with an envelope opening and a small embroidered motif.",
+  "description_html": "<p>A padded ink-blue glasses sleeve with an envelope opening and a small embroidered motif.</p>",
+  "care": [
+   "Store clean and dry.",
+   "Follow the final care label before washing."
+  ],
+  "occasions": [
+   "Everyday"
+  ],
+  "tags": [
+   "embroidered",
+   "glasses",
+   "sleeve",
+   "cotton",
+   "ghizer"
+  ],
+  "featured": false,
+  "date_added": "2026-12-03",
+  "images": [
+   {
+    "src": "assets/img/products/embroidered-glasses-sleeve/embroidered-glasses-sleeve-illustration.webp",
+    "card_src": "assets/img/products/embroidered-glasses-sleeve/embroidered-glasses-sleeve-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Embroidered Glasses Sleeve in Ink Blue",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Ink Blue"
+   }
+  ]
+ },
+ {
+  "id": 44,
+  "slug": "woven-wool-laptop-sleeve",
+  "name": "Woven Wool Laptop Sleeve",
+  "sku": "RG-CONCEPT-044",
+  "categories": [
+   "Textile Accessories"
+  ],
+  "region": "Shigar",
+  "district": "Shigar",
+  "price": 3650,
+  "regular_price": 3650,
+  "sale_price": null,
+  "craft_type": "concept",
+  "availability": "concept",
+  "size_guide_type": "none",
+  "attributes": {
+   "size": [
+    "One size"
+   ],
+   "colour": [
+    "Sand and Charcoal"
+   ]
+  },
+  "specs": {
+   "material": "Wool"
+  },
+  "short_description": "A sand and charcoal wool sleeve with a bound edge, a subtle stripe and a concealed zip.",
+  "description_html": "<p>A sand and charcoal wool sleeve with a bound edge, a subtle stripe and a concealed zip.</p>",
+  "care": [
+   "Air in shade and keep dry.",
+   "Follow the final care label before washing."
+  ],
+  "occasions": [
+   "Everyday"
+  ],
+  "tags": [
+   "woven",
+   "wool",
+   "laptop",
+   "sleeve",
+   "wool",
+   "shigar"
+  ],
+  "featured": false,
+  "date_added": "2026-12-03",
+  "images": [
+   {
+    "src": "assets/img/products/woven-wool-laptop-sleeve/woven-wool-laptop-sleeve-illustration.webp",
+    "card_src": "assets/img/products/woven-wool-laptop-sleeve/woven-wool-laptop-sleeve-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Woven Wool Laptop Sleeve in Sand and Charcoal",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Sand and Charcoal"
+   }
+  ]
+ },
+ {
+  "id": 45,
+  "slug": "geometric-wool-floor-cushion",
+  "name": "Geometric Wool Floor Cushion",
+  "sku": "RG-CONCEPT-045",
+  "categories": [
+   "Home Textiles"
+  ],
+  "region": "Skardu",
+  "district": "Skardu",
+  "price": 5400,
+  "regular_price": 5400,
+  "sale_price": null,
+  "craft_type": "concept",
+  "availability": "concept",
+  "size_guide_type": "none",
+  "attributes": {
+   "size": [
+    "One size"
+   ],
+   "colour": [
+    "Rust and Charcoal"
+   ]
+  },
+  "specs": {
+   "material": "Wool"
+  },
+  "short_description": "A square floor cushion with a rust and charcoal stepped pattern on a natural cream ground.",
+  "description_html": "<p>A square floor cushion with a rust and charcoal stepped pattern on a natural cream ground.</p>",
+  "care": [
+   "Air in shade and keep dry.",
+   "Follow the final care label before washing."
+  ],
+  "occasions": [
+   "Everyday"
+  ],
+  "tags": [
+   "geometric",
+   "wool",
+   "floor",
+   "cushion",
+   "wool",
+   "skardu"
+  ],
+  "featured": true,
+  "date_added": "2026-12-03",
+  "images": [
+   {
+    "src": "assets/img/products/geometric-wool-floor-cushion/geometric-wool-floor-cushion-illustration.webp",
+    "card_src": "assets/img/products/geometric-wool-floor-cushion/geometric-wool-floor-cushion-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Geometric Wool Floor Cushion in Rust and Charcoal",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Rust and Charcoal"
+   }
+  ]
+ },
+ {
+  "id": 46,
+  "slug": "striped-cotton-placemat-set",
+  "name": "Striped Cotton Placemat Set",
+  "sku": "RG-CONCEPT-046",
+  "categories": [
+   "Home Textiles"
+  ],
+  "region": "Kharmang",
+  "district": "Kharmang",
+  "price": 2600,
+  "regular_price": 2600,
+  "sale_price": null,
+  "craft_type": "concept",
+  "availability": "concept",
+  "size_guide_type": "none",
+  "attributes": {
+   "size": [
+    "One size"
+   ],
+   "colour": [
+    "Ink and Cream"
+   ]
+  },
+  "specs": {
+   "material": "Cotton"
+  },
+  "short_description": "Four cream cotton placemats with narrow ink-blue stripes around the edges.",
+  "description_html": "<p>Four cream cotton placemats with narrow ink-blue stripes around the edges.</p>",
+  "care": [
+   "Store clean and dry.",
+   "Follow the final care label before washing."
+  ],
+  "occasions": [
+   "Everyday"
+  ],
+  "tags": [
+   "striped",
+   "cotton",
+   "placemat",
+   "set",
+   "cotton",
+   "kharmang"
+  ],
+  "featured": false,
+  "date_added": "2026-12-03",
+  "images": [
+   {
+    "src": "assets/img/products/striped-cotton-placemat-set/striped-cotton-placemat-set-illustration.webp",
+    "card_src": "assets/img/products/striped-cotton-placemat-set/striped-cotton-placemat-set-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Striped Cotton Placemat Set in Ink and Cream",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Ink and Cream"
+   }
+  ]
+ },
+ {
+  "id": 47,
+  "slug": "oatmeal-wool-throw",
+  "name": "Oatmeal Wool Throw",
+  "sku": "RG-CONCEPT-047",
+  "categories": [
+   "Home Textiles"
+  ],
+  "region": "Nagar",
+  "district": "Nagar",
+  "price": 6600,
+  "regular_price": 6600,
+  "sale_price": null,
+  "craft_type": "concept",
+  "availability": "concept",
+  "size_guide_type": "none",
+  "attributes": {
+   "size": [
+    "One size"
+   ],
+   "colour": [
+    "Oatmeal"
+   ]
+  },
+  "specs": {
+   "material": "Wool"
+  },
+  "short_description": "A generously sized oatmeal wool throw with a soft ribbed weave and short cream fringe.",
+  "description_html": "<p>A generously sized oatmeal wool throw with a soft ribbed weave and short cream fringe.</p>",
+  "care": [
+   "Air in shade and keep dry.",
+   "Follow the final care label before washing."
+  ],
+  "occasions": [
+   "Winter",
+   "Everyday"
+  ],
+  "tags": [
+   "oatmeal",
+   "wool",
+   "throw",
+   "wool",
+   "nagar"
+  ],
+  "featured": false,
+  "date_added": "2026-12-03",
+  "images": [
+   {
+    "src": "assets/img/products/oatmeal-wool-throw/oatmeal-wool-throw-illustration.webp",
+    "card_src": "assets/img/products/oatmeal-wool-throw/oatmeal-wool-throw-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Oatmeal Wool Throw in Oatmeal",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Oatmeal"
+   }
+  ]
+ },
+ {
+  "id": 48,
+  "slug": "embroidered-table-napkin-set",
+  "name": "Embroidered Table Napkin Set",
+  "sku": "RG-CONCEPT-048",
+  "categories": [
+   "Home Textiles"
+  ],
+  "region": "Diamer",
+  "district": "Diamer",
+  "price": 2350,
+  "regular_price": 2350,
+  "sale_price": null,
+  "craft_type": "concept",
+  "availability": "concept",
+  "size_guide_type": "none",
+  "attributes": {
+   "size": [
+    "One size"
+   ],
+   "colour": [
+    "Ivory"
+   ]
+  },
+  "specs": {
+   "material": "Cotton"
+  },
+  "short_description": "Four ivory cotton napkins, each finished with a small plum and ochre stitched motif.",
+  "description_html": "<p>Four ivory cotton napkins, each finished with a small plum and ochre stitched motif.</p>",
+  "care": [
+   "Store clean and dry.",
+   "Follow the final care label before washing."
+  ],
+  "occasions": [
+   "Everyday"
+  ],
+  "tags": [
+   "embroidered",
+   "table",
+   "napkin",
+   "set",
+   "cotton",
+   "diamer"
+  ],
+  "featured": false,
+  "date_added": "2026-12-03",
+  "images": [
+   {
+    "src": "assets/img/products/embroidered-table-napkin-set/embroidered-table-napkin-set-illustration.webp",
+    "card_src": "assets/img/products/embroidered-table-napkin-set/embroidered-table-napkin-set-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Embroidered Table Napkin Set in Ivory",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Ivory"
+   }
+  ]
+ },
+ {
+  "id": 49,
+  "slug": "tea-table-textile-gift-set",
+  "name": "Tea Table Textile Gift Set",
+  "sku": "RG-CONCEPT-049",
+  "categories": [
+   "Heritage Gifts"
+  ],
+  "region": "Mixed",
+  "district": "",
+  "price": 3900,
+  "regular_price": 3900,
+  "sale_price": null,
+  "craft_type": "concept",
+  "availability": "concept",
+  "size_guide_type": "none",
+  "attributes": {
+   "size": [
+    "One size"
+   ],
+   "colour": [
+    "Cream and Ochre"
+   ]
+  },
+  "specs": {
+   "material": "Cotton"
+  },
+  "short_description": "A textile gift box pairing two striped cotton placemats with two matching cloth napkins.",
+  "description_html": "<p>A textile gift box pairing two striped cotton placemats with two matching cloth napkins.</p>",
+  "care": [
+   "Store clean and dry.",
+   "Follow the final care label before washing."
+  ],
+  "occasions": [
+   "Gift"
+  ],
+  "tags": [
+   "tea",
+   "table",
+   "textile",
+   "gift",
+   "set",
+   "cotton",
+   "mixed"
+  ],
+  "featured": false,
+  "date_added": "2026-12-03",
+  "images": [
+   {
+    "src": "assets/img/products/tea-table-textile-gift-set/tea-table-textile-gift-set-illustration.webp",
+    "card_src": "assets/img/products/tea-table-textile-gift-set/tea-table-textile-gift-set-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Tea Table Textile Gift Set in Cream and Ochre",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Cream and Ochre"
+   }
+  ]
+ },
+ {
+  "id": 50,
+  "slug": "winter-warmth-gift-set",
+  "name": "Winter Warmth Gift Set",
+  "sku": "RG-CONCEPT-050",
+  "categories": [
+   "Heritage Gifts"
+  ],
+  "region": "Mixed",
+  "district": "",
+  "price": 4100,
+  "regular_price": 4100,
+  "sale_price": null,
+  "craft_type": "concept",
+  "availability": "concept",
+  "size_guide_type": "none",
+  "attributes": {
+   "size": [
+    "One size"
+   ],
+   "colour": [
+    "Walnut and Cream"
+   ]
+  },
+  "specs": {
+   "material": "Wool"
+  },
+  "short_description": "A plain kraft gift box holding a walnut wool scarf and a pair of cream wool mittens.",
+  "description_html": "<p>A plain kraft gift box holding a walnut wool scarf and a pair of cream wool mittens.</p>",
+  "care": [
+   "Air in shade and keep dry.",
+   "Follow the final care label before washing."
+  ],
+  "occasions": [
+   "Gift"
+  ],
+  "tags": [
+   "winter",
+   "warmth",
+   "gift",
+   "set",
+   "wool",
+   "mixed"
+  ],
+  "featured": true,
+  "date_added": "2026-12-03",
+  "images": [
+   {
+    "src": "assets/img/products/winter-warmth-gift-set/winter-warmth-gift-set-illustration.webp",
+    "card_src": "assets/img/products/winter-warmth-gift-set/winter-warmth-gift-set-illustration-card.webp",
+    "image_width": 896,
+    "alt": "Winter Warmth Gift Set in Walnut and Cream",
+    "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Walnut and Cream"
+   }
+  ]
  }
 ];

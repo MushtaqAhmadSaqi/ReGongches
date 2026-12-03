@@ -63,7 +63,8 @@
 
     renderProduct(container, product) {
       const fmt = window.RG.data.formatPKR;
-      const artisan = window.RG.data.getArtisanById(product.artisan_id);
+      const isConcept = product.availability === 'concept';
+      const artisan = isConcept ? null : window.RG.data.getArtisanById(product.artisan_id);
       const cfg = window.RG.data.getConfig();
 
       const breadcrumbEl = document.getElementById('rg-product-breadcrumb-current');
@@ -115,7 +116,7 @@
 
       const mainGalleryHtml = hasImages
         ? `
-            <div class="woocommerce-product-gallery__main" id="rg-gallery-main" data-rg-video-host title="Hover to magnify · Click to open full lightbox">
+            <div class="woocommerce-product-gallery__main${heroImg.generated ? ' is-illustration' : ''}" id="rg-gallery-main" data-rg-video-host title="Hover to magnify · Click to open full lightbox">
               <img src="${escHtml(heroImg.src)}" alt="${escHtml(heroImg.alt || product.name)}" fetchpriority="high" id="rg-gallery-main-img" width="640" height="800">
               ${pdpVideoHtml}
               <div class="rg-magnifier-lens" id="rg-magnifier-lens"></div>
@@ -156,6 +157,7 @@
       window.RG.render(container, `
         <div class="rg-single-product-grid">
           <header class="rg-product-heading">
+            ${isConcept ? '<p class="rg-concept-label">Catalog concept</p>' : ''}
             <h1 class="product_title entry-title">${escHtml(product.name)}</h1>
             <p class="price detail-font-size-12">
               ${product.sale_price && product.sale_price < product.regular_price ? `<span class="detail-font-size-13">${fmt(product.sale_price)}</span> <del class="detail-font-size-14">${fmt(product.regular_price)}</del>` : `<span class="woocommerce-Price-amount amount detail-font-size-13">${fmt(unitPrice)}</span>`}
@@ -166,6 +168,7 @@
             ${mainGalleryHtml}
             ${thumbStripHtml}
             ${hasImages ? `<p class="gallery-caption" aria-live="polite" id="gallery-position"><span id="gallery-caption-text">Photo 1 of ${images.length}.</span> <button type="button" id="zoom-photo">Enlarge photo</button></p>` : ''}
+            ${heroImg?.generated ? '<p class="rg-concept-note">AI-generated product illustration</p>' : ''}
           </div>
 
           <!-- Summary Column (.summary.entry-summary) -->
@@ -173,6 +176,7 @@
             <!-- Crisp Short Description -->
             <div class="woocommerce-product-details__short-description detail-margin-block-end-6">
               <p class="detail-font-size-15">${escHtml(product.short_description)}</p>
+              ${isConcept ? '<p class="rg-concept-note">The price and order flow are for demonstration.</p>' : ''}
             </div>
 
             <form class="cart" id="rg-single-product-form">
@@ -181,10 +185,10 @@
                 <div class="rg-size-selector detail-margin-block-5">
                   <div class="rg-size-selector__header">
                     <span class="detail-font-weight-2">Size: <span id="rg-selected-size-label">${escHtml(sizes[0])}</span></span>
-                    <button type="button" class="rg-btn rg-btn--outline rg-btn--sm detail-min-height-1" data-rg-open-size-guide="${escHtml(product.size_guide_type)}">
+                    ${product.size_guide_type && product.size_guide_type !== 'none' ? `<button type="button" class="rg-btn rg-btn--outline rg-btn--sm detail-min-height-1" data-rg-open-size-guide="${escHtml(product.size_guide_type)}">
                       <svg width="14" height="14" aria-hidden="true"><use href="#icon-ruler"></use></svg>
                       Size Guide
-                    </button>
+                    </button>` : ''}
                   </div>
                   <div class="rg-size-buttons" role="group" aria-label="Select size">
                     ${sizes.map((s, idx) => `
@@ -239,12 +243,12 @@
                 </button>
               </div>
 
-              <div class="pdp-purchase-note">
+              ${!isConcept ? `<div class="pdp-purchase-note">
                 <p>${isMto
           ? `Made to order · ${minD}–${maxD} working days · advance payment`
           : `Dispatches in ${minD}–${maxD} working days · Cash on Delivery available`}</p>
               </div>
-              <nav class="product-policy-links" aria-label="Purchase policies"><a href="shipping-policy.html">Delivery details</a><a href="returns-exchange.html">Exchange policy</a></nav>
+              <nav class="product-policy-links" aria-label="Purchase policies"><a href="shipping-policy.html">Delivery details</a><a href="returns-exchange.html">Exchange policy</a></nav>` : ''}
               <!-- Gift wrap & WhatsApp -->
               <div class="detail-display-12">
                 <label class="detail-font-size-16">
@@ -259,7 +263,7 @@
         </div>
 
         <!-- The Origin Card (.rg-origin-card) -->
-        <details class="pdp-disclosure pdp-origin"><summary>Origin & provenance</summary>
+        ${!isConcept ? `<details class="pdp-disclosure pdp-origin"><summary>Origin & provenance</summary>
         <aside class="rg-origin-card" aria-label="Product Origin & Provenance Card">
           <div class="rg-origin-card__header">
             <div class="rg-origin-card__title">
@@ -313,7 +317,7 @@
           </div>
         </aside>
 
-        </details>
+        </details>` : ''}
 
         <!-- Clean 3-Tab Section (.woocommerce-tabs.wc-tabs-wrapper) -->
         <div class="woocommerce-tabs wc-tabs-wrapper">
@@ -351,11 +355,11 @@
                 <table class="shop_table cart">
                   <tbody>
                     <tr><th>Product code</th><td>${escHtml(product.sku)}</td></tr>
-                    <tr><th>Material</th><td>${escHtml(materialText)}</td></tr>
-                    <tr><th>Technique</th><td>${escHtml((product.specs && product.specs.technique) || product.craft_type)}</td></tr>
-                    <tr><th>Dimensions</th><td>${escHtml((product.specs && product.specs.dimensions) || sizes.join(' · '))}</td></tr>
+                    <tr><th>${isConcept ? 'Proposed material' : 'Material'}</th><td>${escHtml(materialText)}</td></tr>
+                    ${!isConcept ? `<tr><th>Technique</th><td>${escHtml((product.specs && product.specs.technique) || product.craft_type)}</td></tr>
+                    <tr><th>Dimensions</th><td>${escHtml((product.specs && product.specs.dimensions) || sizes.join(' · '))}</td></tr>` : ''}
                     ${product.specs && product.specs.weight ? `<tr><th>Weight</th><td>${escHtml(product.specs.weight)}</td></tr>` : ''}
-                    <tr><th>Origin</th><td>${escHtml(product.district || product.region)}, Gilgit-Baltistan</td></tr>
+                    <tr><th>${isConcept ? 'Design inspiration' : 'Origin'}</th><td>${escHtml(isConcept && product.region === 'Mixed' ? 'Multiple valleys' : (product.district || product.region))}, Gilgit-Baltistan</td></tr>
                     ${product.specs && product.specs.lining ? `<tr><th>Lining</th><td>${escHtml(product.specs.lining)}</td></tr>` : ''}
                     ${product.specs && product.specs.closure ? `<tr><th>Closure</th><td>${escHtml(product.specs.closure)}</td></tr>` : ''}
                   </tbody>
@@ -366,7 +370,7 @@
           </details>
 
           <!-- Tab 2: Shipping & Returns -->
-          <details class="pdp-disclosure"><summary><h2>Delivery and returns</h2></summary>
+          ${!isConcept ? `<details class="pdp-disclosure"><summary><h2>Delivery and returns</h2></summary>
           <div class="rg-product-section" id="rg-tab-panel-shipping">
             <div class="detail-display-16">
               <div class="detail-background-4">
@@ -459,7 +463,7 @@
               </div>
             ` : ''}
           </div>
-          </details>
+          </details>` : ''}
         </div>
 
         ${pairProducts.length ? `

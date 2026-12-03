@@ -262,6 +262,7 @@
             if (s.availability && p.availability !== s.availability) return false;
             if (s.occasion && !(p.occasions || []).some((o) => o.toLowerCase() === s.occasion.toLowerCase())) return false;
             if (s.dispatch) {
+              if (p.availability === 'concept') return false;
               const maxD = p.dispatch_days ? Number(p.dispatch_days[1]) : 2;
               if (s.dispatch === '1-2' && maxD > 2) return false;
               if (s.dispatch === '3-7' && (maxD < 3 || maxD > 7)) return false;

@@ -15,7 +15,7 @@ window.RG_DATA.regions = [
  "Hand-spun sheep wool caps (Farxin)",
  "Festive bridal caps & stoles"
  ],
- "productCount": 6,
+ "productCount": 11,
  "shortDescription": "Known for intricate geometric cross-stitch embroidery counted thread by thread on hand-loomed fabrics.",
  "culturalNote": "In Hunza households, embroidery motifs often echo orchard blossoms, mountain ridges, and traditional architectural carvings.",
  "banner": "assets/img/regions/hunza.webp"
@@ -30,7 +30,7 @@ window.RG_DATA.regions = [
  "Tailored woollen waistcoats",
  "Silver & feather cap ornaments"
  ],
- "productCount": 4,
+ "productCount": 9,
  "shortDescription": "The historic trade crossroads where rolled wool patti caps and structured waistcoats are tailored to exacting measurements.",
  "culturalNote": "Traditional Gilgiti caps are crafted from tightly felted hand-woven wool strips (patti) shaped over wooden forms.",
  "banner": "assets/img/regions/gilgit.webp"
@@ -45,7 +45,7 @@ window.RG_DATA.regions = [
  "Ceremonial borders",
  "Hand-knitted woollen socks & accessories"
  ],
- "productCount": 3,
+ "productCount": 5,
  "shortDescription": "High-altitude valleys shadowed by Rakaposhi, celebrated for dense winter wool weaving and rich maroon textile borders.",
  "culturalNote": "Nagar weavers spin high-altitude fleece into warm, weather-resistant shawls suited for harsh mountain winters.",
  "banner": "assets/img/regions/nagar.webp"
@@ -60,7 +60,7 @@ window.RG_DATA.regions = [
  "Floral & lozenge pouch embroidery",
  "Hand-woven floor rugs & runners"
  ],
- "productCount": 2,
+ "productCount": 4,
  "shortDescription": "Stretching from Punial to Yasin and Ishkoman, blending orchard-inspired motifs with durable pastoral wool craft.",
  "culturalNote": "Artisans across Ghizer valleys combine vivid silk threads with undyed grey and walnut-brown sheep wool.",
  "banner": "assets/img/regions/ghizer.webp"
@@ -75,7 +75,7 @@ window.RG_DATA.regions = [
  "Fine woollen & pashmina-blend shawls",
  "Hand-loomed pattu outerwear"
  ],
- "productCount": 3,
+ "productCount": 4,
  "shortDescription": "Heart of Baltistan's textile tradition, known for fine woollen weaves, structured outerwear, and heritage gift ensembles.",
  "culturalNote": "Skardu's textile heritage reflects centuries of high-mountain pastoral life and trans-Karakoram trade routes.",
  "banner": "assets/img/regions/skardu.webp"
@@ -90,7 +90,7 @@ window.RG_DATA.regions = [
  "Lattice-inspired table runners",
  "Heritage wooden-box gift sets"
  ],
- "productCount": 2,
+ "productCount": 4,
  "shortDescription": "Where textile geometry meets historic cribbage woodwork and natural walnut-husk and apricot-bark dyes.",
  "culturalNote": "Pattern vocabulary in Shigar textiles frequently mirrors the geometric lattice screens (pinjra) of historic valley architecture.",
  "banner": "assets/img/regions/shigar.webp"
@@ -105,7 +105,7 @@ window.RG_DATA.regions = [
  "Hand-spun natural wool throws",
  "Ceremonial winter cloaks"
  ],
- "productCount": 1,
+ "productCount": 2,
  "shortDescription": "Easternmost high valleys around Khaplu, producing some of the softest hand-spun winter wool in the northern mountains.",
  "culturalNote": "Cold microclimates in Ghanche yield fine winter fleece prized for lightweight yet insulating stoles.",
  "banner": "assets/img/regions/ghanche.webp"
@@ -120,7 +120,7 @@ window.RG_DATA.regions = [
  "Traditional woven belts & straps",
  "Undyed pastoral wool yardage"
  ],
- "productCount": 1,
+ "productCount": 2,
  "shortDescription": "Known for resilient two-ply wool weaving designed for longevity and everyday warmth.",
  "culturalNote": "Kharmang looms traditionally weave narrow woollen strips joined with decorative central seams.",
  "banner": "assets/img/regions/kharmang.webp"
@@ -135,7 +135,7 @@ window.RG_DATA.regions = [
  "Botanical-motif cushion covers",
  "Heavy winter waistcoats"
  ],
- "productCount": 1,
+ "productCount": 4,
  "shortDescription": "Surrounding the Nanga Parbat massif and Deosai plains, specialising in heavy highland outerwear and warm home textiles.",
  "culturalNote": "Textiles from Astore emphasize dense felted finishes that block high-pass winds.",
  "banner": "assets/img/regions/astore.webp"

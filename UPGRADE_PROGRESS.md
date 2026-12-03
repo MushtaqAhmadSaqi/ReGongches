@@ -45,3 +45,7 @@ Median of three cache-disabled Chromium loads per route and viewport, emulated 4
 ## Resume point
 
 The approved local storefront work is complete. A live launch begins with owner confirmation of the production host, verified content and transaction services.
+
+## Catalog expansion
+
+The catalog now has 50 listings across eight categories. It includes 23 new design concepts and new illustrations for the nine listings previously missing images. Each new illustration has a full product-page WebP and a responsive card size. Concept listings display a disclosure for demo pricing and omit physical stock, maker and dispatch claims. The sitemap now includes 98 URLs. [Catalog illustration prompts](docs/CATALOG-IMAGE-PROMPTS.md)

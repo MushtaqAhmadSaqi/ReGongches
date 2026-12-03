@@ -72,7 +72,7 @@ Run `node tests/security-audit.mjs` for syntax and regression checks. After chan
 │   ├── js/
 │   │   ├── data/
 │   │   │   ├── site-config.js  # Thresholds (PKR 5,000), coupons, city delivery estimates
-│   │   │   ├── products.js     # 24 products across all 8 categories (WC field structure)
+│   │   │   ├── products.js     # 50 listings across 8 categories, including catalog concepts
 │   │   │   ├── artisans.js     # 6 artisan profiles marked with [verify] placeholders
 │   │   │   ├── regions.js      # 10 districts of Gilgit-Baltistan with cultural notes
 │   │   │   ├── reviews.js      # Empty until consented, verified customer reviews are available
