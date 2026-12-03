@@ -2840,6 +2840,32 @@ body:has(.rg-compare-bar.is-open) .rg-whatsapp-float {
   background: var(--bg-secondary);
 }
 
+.rg-search-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-5);
+}
+
+.rg-search-results-heading {
+  margin-block: var(--space-3);
+  font: 600 var(--text-sm) / 1.4 var(--font-sans);
+}
+
+.rg-search-groups .rg-search-item {
+  min-block-size: var(--control-height-compact);
+}
+
+.rg-search-groups .rg-search-item small {
+  display: block;
+  color: var(--text-secondary);
+}
+
+.rg-product-suggestions {
+  margin-block-start: var(--space-10);
+  padding-block-start: var(--space-6);
+  border-block-start: 1px solid var(--rg-border);
+}
+
 .rg-checkout-quick-total {
   display: none;
 }

@@ -98,6 +98,10 @@
       return syncProductCache().list;
     },
 
+    hasCatalog() {
+      return Array.isArray(window.RG_DATA?.products);
+    },
+
       getProductById(idOrSlug, strict = false) {
         const c = syncProductCache();
         if (idOrSlug === undefined || idOrSlug === null || idOrSlug === '') return strict ? null : (c.list[0] || null);

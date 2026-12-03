@@ -131,28 +131,23 @@
   <section class="rg-section rg-archive-section">
     <div class="rg-container">
       <!-- WooCommerce Single Product Wrapper (div.product) -->
-      <div class="product type-product status-publish instock" id="rg-single-product-container"><h1>Product details</h1></div>
+      <div class="product type-product status-publish instock" id="rg-single-product-container"><h1>Product details</h1><p class="rg-load-status" role="status">Loading product details?</p></div>
 
-      <hr class="rg-stitch-line">
-
-      <section class="related products">
+      <section class="related products rg-product-suggestions" hidden>
         <div class="rg-section__header">
           <div>
-            <h2>Pairs Well With</h2>
-            <p>Complementary pieces woven in the same northern valleys.</p>
+            <h2>Related pieces</h2>
+            <p>Explore pieces with a similar craft, category or origin.</p>
           </div>
           <a href="shop.html" class="rg-btn rg-btn--outline rg-btn--sm">View full catalogue</a>
         </div>
         <ul class="products" id="rg-related-products-grid" data-columns="4"></ul>
       </section>
 
-      <hr class="rg-stitch-line">
-
-      <section class="upsells products">
+      <section class="upsells products rg-product-suggestions" hidden>
         <div class="rg-section__header">
           <div>
             <h2>Recently Viewed Pieces</h2>
-            <p>Pieces you inspected earlier in this session.</p>
           </div>
         </div>
         <ul class="products" id="rg-recently-viewed-grid" data-columns="4"></ul>

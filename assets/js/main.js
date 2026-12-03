@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
  ReGongches Main Application Bootstrapper (assets/js/main.js)
  Initialises global header/footer interactions, theme presets, search,
  mini-cart, compare tray, gift finder quiz, cap size finder, hotspots,
@@ -304,106 +304,99 @@
     const resultsBox = document.getElementById('rg-search-instant-results') || document.getElementById('rg-search-results');
     if (!overlay || !input || !resultsBox) return;
 
-    let activeIndex = -1;
+    const status = document.getElementById('rg-search-status');
+    resultsBox.removeAttribute('aria-live');
 
     const renderInstant = (term) => {
-      activeIndex = -1;
-      const res = window.RG.search.query(term);
-      const fmt = window.RG.data.formatPKR;
-      const recentList = window.RG.search.getRecentSearches();
-      const popularChips = ['Gilgiti cap', 'Hunza shawl', 'Pattu waistcoat', 'Skardu cap', 'Heritage gift set'];
-
+      const suggested = window.RG.search.getSuggestedTerms();
+      const chip = (value) => `<button type="button" class="rg-chip" data-rg-search-chip="${escHtml(value)}">${escHtml(value)}</button>`;
       if (!term.trim()) {
+        const recent = window.RG.search.getRecentSearches();
+        if (status) status.textContent = 'Search products, regions, makers or journal stories.';
         window.RG.render(resultsBox, `
- <div class="detail-padding-block-start-1">
- <div class="detail-display-1">
- <span class="detail-font-size-2">Popular searches:</span>
- ${popularChips.map((c) => `<button type="button" class="rg-chip" data-rg-search-chip="${escHtml(c)}">${escHtml(c)}</button>`).join('')}
- </div>
- ${recentList.length ? `
- <div class="detail-display-1">
- <span class="detail-font-size-2">Recent:</span>
- ${recentList.map((r) => `<button type="button" class="rg-chip" data-rg-search-chip="${escHtml(r)}">${escHtml(r)}</button>`).join('')}
- </div>
- ` : ''}
- </div>
- `);
+          <h2 class="rg-search-results-heading">Try searching for</h2>
+          <div class="rg-flex-wrap">${suggested.map(chip).join('')}</div>
+          ${recent.length ? `
+            <h2 class="rg-search-results-heading">Recent searches</h2>
+            <div class="rg-flex-wrap">${recent.map(chip).join('')}</div>
+          ` : ''}
+        `);
         return;
       }
 
-      if (!res.products.length && !res.journal.length && !res.regions.length && !(res.artisans && res.artisans.length)) {
-        window.RG.render(resultsBox, `<p class="detail-padding-block-1">We couldn't find '${escHtml(term)}'. Try 'cap', 'shawl' or 'waistcoat', or ask us on WhatsApp. We may have it in the workshop.</p>`);
+      const results = window.RG.search.query(term);
+      const count = Object.values(results).reduce((sum, group) => sum + group.length, 0);
+      if (!count) {
+        if (status) status.textContent = window.RG.data.hasCatalog()
+          ? `No matches for “${term}”. Try a shorter search.`
+          : 'Product search is unavailable. Reload to try again.';
+        window.RG.render(resultsBox, `
+          <div class="rg-flex-wrap">${suggested.slice(0, 3).map(chip).join('')}</div>
+          <p><a href="shop.html">Browse the collection</a></p>
+        `);
         return;
       }
 
-      const hi = (txt) => (window.RG.search.highlight ? window.RG.search.highlight(txt, term) : escHtml(txt));
+      if (status) status.textContent = `${count} ${count === 1 ? 'match' : 'matches'}. Use the arrow keys to move through suggestions.`;
+      const fmt = window.RG.data.formatPKR;
+      const otherLinks = [
+        ...results.categories.slice(0, 3).map((category) => [`category.html?cat=${encodeURIComponent(category)}`, category]),
+        ...results.regions.slice(0, 3).map((region) => [`region.html?region=${encodeURIComponent(region.id)}`, region.name]),
+        ...results.artisans.slice(0, 2).map((artisan) => [`artisan.html?id=${encodeURIComponent(artisan.id)}`, artisan.name]),
+        ...results.journal.slice(0, 3).map((post) => [`journal-post.html?id=${encodeURIComponent(post.id)}`, post.title])
+      ];
       window.RG.render(resultsBox, `
- <div class="detail-display-2">
- <div>
- <h4 class="detail-font-size-3">Matching Products (${res.products.length})</h4>
- <div id="rg-search-product-list" class="detail-display-3">
- ${res.products.slice(0, 5).map((p, idx) => {
-        const thumbSrc = p.images && p.images[0] && p.images[0].src;
-        return `
- <a href="product.html?id=${encodeURIComponent(p.id)}" class="rg-search-item detail-display-4" data-search-idx="${idx}">
- ${thumbSrc
-            ? `<img src="${escHtml(thumbSrc)}" alt="${escHtml(p.name)}" width="44" height="54" class="detail-width-1">`
-            : `<span class="detail-width-2">${window.RG.ui.renderMediaPlaceholder(p, 'thumb')}</span>`}
- <div>
- <strong class="detail-font-size-4">${hi(p.name)}</strong>
- <span class="detail-font-size-5">${hi(p.region)} · ${fmt(p.price)}</span>
- </div>
- </a>
- `;
-      }).join('')}
- </div>
- </div>
- <div>
- <h4 class="detail-font-size-3">Regions, Artisans &amp; Journal</h4>
- <div class="detail-display-5">
- ${res.regions.slice(0, 3).map((r) => `<a href="region.html?region=${encodeURIComponent(r.id)}" class="rg-chip">Region: ${hi(r.name)} (${Number(r.productCount) || 0})</a>`).join('')}
- ${(res.artisans || []).slice(0, 2).map((a) => `<a href="artisan.html?id=${encodeURIComponent(a.id)}" class="rg-chip">Artisan: ${hi(a.name)}</a>`).join('')}
- ${res.journal.slice(0, 3).map((j) => `<a href="journal-post.html?id=${encodeURIComponent(j.id)}" class="rg-search-item detail-font-size-6">📖 ${hi(j.title)}</a>`).join('')}
- </div>
- </div>
- </div>
- `);
+        <div class="rg-search-groups">
+          ${results.products.length ? `
+            <section>
+              <h2 class="rg-search-results-heading">Products</h2>
+              ${results.products.slice(0, 5).map((product) => {
+                const image = product.images?.[0];
+                return `
+                  <a href="product.html?id=${encodeURIComponent(product.id)}" class="rg-search-item detail-display-4">
+                    ${image ? `<img src="${escHtml(image.src)}" alt="" width="44" height="54" class="detail-width-1">` : ''}
+                    <span><strong>${escHtml(product.name)}</strong>
+                      <small>${escHtml(product.region)} · ${fmt(product.sale_price || product.price)}</small>
+                    </span>
+                  </a>`;
+              }).join('')}
+              <a class="rg-btn rg-btn--outline rg-btn--sm" href="search.html?q=${encodeURIComponent(term)}">All product results</a>
+            </section>` : ''}
+          ${otherLinks.length ? `
+            <section>
+              <h2 class="rg-search-results-heading">Categories, makers and stories</h2>
+              ${otherLinks.map(([href, label]) => `<a class="rg-search-item" href="${href}">${escHtml(label)}</a>`).join('')}
+            </section>` : ''}
+        </div>
+      `);
     };
 
+    input.maxLength = 120;
     input.addEventListener('input', () => renderInstant(input.value));
+    input.form?.addEventListener('submit', () => window.RG.search.saveSearchTerm(input.value));
 
-    // Keyboard Arrow navigation (ArrowDown / ArrowUp + Enter)
-    input.addEventListener('keydown', (e) => {
-      const items = resultsBox.querySelectorAll('.rg-search-item');
-      if (!items.length) return;
-
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        activeIndex = (activeIndex + 1) % items.length;
-        items.forEach((it, i) => it.classList.toggle('is-focused', i === activeIndex));
-        items[activeIndex].scrollIntoView({ block: 'nearest' });
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        activeIndex = (activeIndex - 1 + items.length) % items.length;
-        items.forEach((it, i) => it.classList.toggle('is-focused', i === activeIndex));
-        items[activeIndex].scrollIntoView({ block: 'nearest' });
-      } else if (e.key === 'Enter') {
-        if (activeIndex >= 0 && items[activeIndex]) {
-          e.preventDefault();
-          window.location.href = items[activeIndex].href;
-        }
+    overlay.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      const links = [...resultsBox.querySelectorAll('a[href], button')];
+      const index = links.indexOf(event.target);
+      if (!links.length || (event.target !== input && index < 0)) return;
+      event.preventDefault();
+      if (event.target === input) {
+        links[event.key === 'ArrowDown' ? 0 : links.length - 1].focus();
+      } else {
+        const next = index + (event.key === 'ArrowDown' ? 1 : -1);
+        (links[next] || input).focus();
       }
     });
 
-    overlay.addEventListener('click', (e) => {
-      const chip = e.target.closest('[data-rg-search-chip]');
-      if (chip) {
-        input.value = chip.getAttribute('data-rg-search-chip');
-        window.RG.search.saveSearchTerm(input.value);
-        renderInstant(input.value);
-        input.focus();
-      }
+    resultsBox.addEventListener('click', (event) => {
+      const chip = event.target.closest('[data-rg-search-chip]');
+      if (!chip) return;
+      input.value = chip.getAttribute('data-rg-search-chip');
+      input.focus();
+      renderInstant(input.value);
     });
+    renderInstant(input.value);
   }
 
   function initCapSizeSlider() {
@@ -698,12 +691,17 @@
         e.preventDefault();
         window.RG.ui.openModal('rg-search-overlay');
         const inp = document.getElementById('rg-search-overlay-input');
-        if (inp) setTimeout(() => inp.focus(), 100);
+        if (inp) inp.focus();
         return;
       }
 
       if (target.closest('[data-rg-close-overlays]') || target.id === 'rg-global-backdrop') {
         window.RG.ui.closeAllOverlays();
+        return;
+      }
+
+      if (target.closest('[data-rg-reload]')) {
+        window.location.reload();
         return;
       }
 

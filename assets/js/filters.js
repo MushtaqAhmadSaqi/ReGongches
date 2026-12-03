@@ -226,6 +226,7 @@
         getFilteredProducts() {
           const all = window.RG.data.getProducts();
           const s = this.state;
+          const matchesQuery = s.q ? window.RG.search.productMatcher(s.q) : null;
 
           const filtered = all.filter((p) => {
             if (s.cat && !p.categories.some((c) => c.toLowerCase().includes(s.cat.toLowerCase()))) return false;
@@ -243,11 +244,7 @@
               if (s.dispatch === '3-7' && (maxD < 3 || maxD > 7)) return false;
               if (s.dispatch === '14-28' && maxD < 14) return false;
             }
-            if (s.q) {
-              const hay = `${p.name} ${p.region} ${p.district || ''} ${p.categories.join(' ')} ${(p.tags || []).join(' ')} ${p.short_description} ${(p.specs && p.specs.material) || ''}`.toLowerCase();
-              if (!hay.includes(s.q.toLowerCase())) return false;
-            }
-            return true;
+            return !matchesQuery || matchesQuery(p);
           });
 
           filtered.sort((a, b) => {
@@ -427,6 +424,17 @@
 
               const grid = document.getElementById('rg-shop-products-grid');
               if (!grid) return;
+              if (!window.RG.data.hasCatalog()) {
+                window.RG.render(grid, `
+                  <li class="rg-empty-box">
+                    <h2>The catalog could not load</h2>
+                    <p>Reload this page and try again.</p>
+                    <button type="button" class="rg-btn rg-btn--primary" data-rg-reload>Reload catalog</button>
+                  </li>
+                `);
+                document.querySelectorAll('[data-rg-result-count]').forEach((el) => { el.textContent = 'Catalog unavailable'; });
+                return;
+              }
 
                 const form = document.getElementById('rg-filter-form');
                 if (form) {
@@ -523,11 +531,11 @@
     grid.style.opacity = '1';
     window.RG.render(grid, `
           <li class="rg-empty-box">
-            <h2>No pieces match all these filters.</h2>
-            <p class="rg-empty-box__desc">Try broadening your price range, clearing a region filter, or requesting a custom-measured piece.</p>
+            <h2>${this.state.q ? `No pieces match “${escHtml(this.state.q)}”` : 'No pieces match these filters'}</h2>
+            <p class="rg-empty-box__desc">${this.state.q ? 'Try a material or a shorter product name, such as wool, cap or shawl.' : 'Try clearing a filter or widening your price range.'}</p>
             <div class="rg-flex-wrap">
               <button type="button" class="rg-btn rg-btn--primary" id="rg-empty-reset-btn">Reset All Filters</button>
-              <a href="custom-orders.html" class="rg-btn rg-btn--outline">Request Custom Order</a>
+              <a href="shop.html" class="rg-btn rg-btn--outline">Browse the collection</a>
             </div>
           </li>
         `);

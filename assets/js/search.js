@@ -1,91 +1,82 @@
-/* ==========================================================================
-   ReGongches Instant Search & Index Module (assets/js/search.js)
-   Searches products, categories, regions, and journal posts with <mark>
-   ========================================================================== */
+﻿/* Shared search for the catalog and instant search dialog. */
 (function (window) {
   'use strict';
 
   const RECENT_KEY = 'rg_recent_searches_v1';
-  const POPULAR_CHIPS = ['Gilgiti cap', 'Pakol', 'woollen shawl', 'waistcoat', 'gift set'];
+  const SUGGESTED_TERMS = ['Gilgiti cap', 'Hunza shawl', 'Pattu waistcoat', 'Skardu cap', 'Heritage gift set'];
 
-  function escHtml(str) {
-    return String(str || '').replace(/[&<>"']/g, (ch) => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[ch]));
+  function normalize(text) {
+    return String(text || '').normalize('NFKD').toLowerCase()
+      .replace(/\p{M}+/gu, '')
+      .replace(/\bwoollen\b/g, 'woolen')
+      .replace(/[^\p{L}\p{N}]+/gu, ' ')
+      .trim();
+  }
+
+  function getTerms(query) {
+    return normalize(String(query || '').slice(0, 120)).split(' ').filter(Boolean);
+  }
+
+  function matches(text, terms) {
+    const searchable = normalize(text);
+    return terms.every((term) => searchable.includes(term));
   }
 
   function getRecent() {
     try {
-      return JSON.parse(window.localStorage.getItem(RECENT_KEY) || '[]');
+      const stored = JSON.parse(window.localStorage.getItem(RECENT_KEY) || '[]');
+      return Array.isArray(stored) ? stored.filter((term) => typeof term === 'string').slice(0, 5) : [];
     } catch (e) {
       return [];
     }
   }
 
-  function addRecent(term) {
-    const clean = String(term || '').trim();
-    if (!clean) return;
-    try {
-      const list = [clean, ...getRecent().filter((x) => x.toLowerCase() !== clean.toLowerCase())].slice(0, 5);
-      window.localStorage.setItem(RECENT_KEY, JSON.stringify(list));
-    } catch (e) {}
+  function productMatcher(query) {
+    const terms = getTerms(query);
+    return (product) => terms.length > 0 && matches([
+      product.name, product.region, product.district, product.short_description,
+      product.technique, product.specs?.material, ...product.categories, ...(product.tags || [])
+    ].join(' '), terms);
   }
 
-  const RGSearch = {
-    getPopularChips() {
-      return POPULAR_CHIPS;
+  window.RG = window.RG || {};
+  window.RG.search = {
+    getSuggestedTerms() {
+      return SUGGESTED_TERMS;
     },
 
-    getRecentSearches() {
-      return getRecent();
-    },
+    getRecentSearches: getRecent,
 
     saveSearchTerm(term) {
-      addRecent(term);
+      const clean = String(term || '').trim().slice(0, 120);
+      if (!clean) return;
+      try {
+        const list = [clean, ...getRecent().filter((item) => item.toLowerCase() !== clean.toLowerCase())].slice(0, 5);
+        window.localStorage.setItem(RECENT_KEY, JSON.stringify(list));
+      } catch (e) { }
     },
 
-    highlight(text, query) {
-      const escaped = escHtml(text);
-      const q = String(query || '').trim();
-      if (!q) return escaped;
-      const safe = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      return escaped.replace(new RegExp(`(${safe})`, 'gi'), '<mark class="rg-highlight">$1</mark>');
-    },
+    productMatcher,
 
     query(rawTerm) {
-      const q = String(rawTerm || '').trim().toLowerCase();
-      if (!q) {
+      const terms = getTerms(rawTerm);
+      if (!terms.length) {
         return { products: [], categories: [], regions: [], artisans: [], journal: [] };
       }
 
-      const products = window.RG.data.getProducts().filter((p) => {
-        const hay = `${p.name} ${p.region} ${p.district} ${p.categories.join(' ')} ${(p.tags || []).join(' ')} ${p.short_description} ${p.technique}`.toLowerCase();
-        return hay.includes(q);
-      });
-
-      const allCats = [
-        'Traditional Dresses', 'Caps & Headwear', 'Shawls & Scarves',
-        'Waistcoats & Outerwear', 'Textile Accessories', 'Home Textiles',
-        'Heritage Gifts', 'Custom & Festive Wear'
-      ];
-      const categories = allCats.filter((c) => c.toLowerCase().includes(q));
-
-      const regions = window.RG.data.getRegions().filter((r) =>
-        `${r.name} ${r.shortDescription} ${r.signatureCrafts.join(' ')}`.toLowerCase().includes(q)
+      const products = window.RG.data.getProducts().filter(productMatcher(rawTerm));
+      const categories = [...new Set(window.RG.data.getProducts().flatMap((product) => product.categories))]
+        .filter((category) => matches(category, terms));
+      const regions = window.RG.data.getRegions().filter((region) =>
+        matches([region.name, region.shortDescription, ...region.signatureCrafts].join(' '), terms)
       );
-
-      const artisans = (window.RG.data.getArtisans ? window.RG.data.getArtisans() : []).filter((a) =>
-        `${a.name} ${a.region} ${a.district || ''} ${a.craft} ${a.shortBio || ''}`.toLowerCase().includes(q)
+      const artisans = window.RG.data.getArtisans().filter((artisan) =>
+        matches([artisan.name, artisan.region, artisan.district, artisan.craft, artisan.shortBio].join(' '), terms)
       );
-
-      const journal = window.RG.data.getJournalPosts().filter((j) =>
-        `${j.title} ${j.category} ${j.excerpt}`.toLowerCase().includes(q)
+      const journal = window.RG.data.getJournalPosts().filter((post) =>
+        matches([post.title, post.category, post.excerpt].join(' '), terms)
       );
-
       return { products, categories, regions, artisans, journal };
     }
   };
-
-  window.RG = window.RG || {};
-  window.RG.search = RGSearch;
 })(window);

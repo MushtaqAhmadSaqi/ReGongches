@@ -354,6 +354,8 @@ check('SEC-03 & SEC-07: Account & checkout escape rendered fields, omit raw PII 
       'rg-checkout-form': checkoutForm,
       'rg-checkout-order-summary': makeDomNode(),
       'rg-phone-error': makeDomNode(),
+      'rg-checkout-error-summary': makeDomNode({ hidden: true }),
+      place_order: makeDomNode(),
     },
   });
   runScript(sbCheckout, 'assets/js/data/site-config.js');
@@ -365,6 +367,16 @@ check('SEC-03 & SEC-07: Account & checkout escape rendered fields, omit raw PII 
 
   sbCheckout.RG.cart.addItem(1, 1);
   sbCheckout.RG.checkout.initCheckoutPage();
+  const writeToSession = sbCheckout.sessionStorage.setItem;
+  const beforeSubmit = sbCheckout.location.href;
+  sbCheckout.sessionStorage.setItem = () => { throw new Error('Session storage unavailable'); };
+  checkoutSubmit({ preventDefault() {} });
+  assert.equal(sbCheckout.RG.cart.getSummary().count, 1, 'A failed receipt write must preserve the bag');
+  assert.equal(sbCheckout.location.href, beforeSubmit, 'A failed receipt write must stay at checkout');
+  assert.equal(sbCheckout.document.getElementById('place_order').disabled, false, 'Checkout must allow a retry');
+  assert.equal(sbCheckout.document.getElementById('rg-checkout-error-summary').hidden, false, 'The failure must be visible');
+
+  sbCheckout.sessionStorage.setItem = writeToSession;
   checkoutSubmit({ preventDefault() {} });
 
   assert.equal(sbCheckout.localStorage.getItem('rg_demo_orders_v1'), null, 'Orders must not persist in localStorage');

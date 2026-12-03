@@ -1,8 +1,7 @@
 /* ==========================================================================
    ReGongches Single Product Page Controller (assets/js/product.js)
    Handles gallery + magnifier lens, colour-linked gallery, size buttons,
-   live dispatch countdown timer, city delivery estimator, flippable ORIGIN CARD,
-   "Complete the look" bundle builder, interactive review filter, and JSON-LD.
+   city delivery estimator, flippable origin card and "Complete the look" bundle builder.
    ========================================================================== */
 (function (window, document) {
   'use strict';
@@ -19,20 +18,6 @@
     return d.toLocaleDateString('en-PK', { month: 'short', day: 'numeric' });
   }
 
-  function getDispatchCountdownText() {
-    const cfg = window.RG.data.getConfig();
-    const cutoff = cfg.dispatchCutoffHourPKT || 16;
-    const now = new Date();
-    const pktHour = (now.getUTCHours() + 5) % 24;
-    const pktMin = now.getUTCMinutes();
-    let hoursLeft = cutoff - pktHour - 1;
-    let minsLeft = 60 - pktMin;
-    if (hoursLeft < 0) {
-      hoursLeft += 24;
-    }
-    return `Order within ${hoursLeft}h ${minsLeft}m for next-batch dispatch from our northern desk.`;
-  }
-
   const RGProductPage = {
     init() {
       const container = document.getElementById('rg-single-product-container');
@@ -45,18 +30,18 @@
         : window.RG.data.getProductById('1');
 
       if (!product) {
+        const catalogUnavailable = !window.RG.data.hasCatalog();
+        const heading = catalogUnavailable ? 'Product details could not load' : 'Piece not found';
         const breadcrumbEl = document.getElementById('rg-product-breadcrumb-current');
-        if (breadcrumbEl) breadcrumbEl.textContent = 'Piece not found';
-        document.title = 'Piece Not Found — ReGongches';
-        const sticky = document.getElementById('rg-sticky-pdp-bar');
-        if (sticky) sticky.hidden = true;
+        if (breadcrumbEl) breadcrumbEl.textContent = heading;
+        document.title = `${heading} — ReGongches`;
         window.RG.render(container, `
           <div class="rg-empty-box">
-            <h1>Piece not found</h1>
-            <p class="rg-empty-box__desc">No piece in our catalog matches "${escHtml(explicitId)}".</p>
+            <h1>${heading}</h1>
+            <p class="rg-empty-box__desc">${catalogUnavailable ? 'Reload this page and try again.' : `No piece in our catalog matches “${escHtml(explicitId)}”.`}</p>
             <div class="rg-flex-wrap">
-              <a href="shop.html" class="rg-btn rg-btn--primary">Browse All Pieces</a>
-              <a href="collections.html" class="rg-btn rg-btn--outline">Explore Collections</a>
+              ${catalogUnavailable ? '<button type="button" class="rg-btn rg-btn--primary" data-rg-reload>Reload product</button>' : ''}
+              <a href="shop.html" class="rg-btn ${catalogUnavailable ? 'rg-btn--outline' : 'rg-btn--primary'}">Browse the collection</a>
             </div>
           </div>
         `);
@@ -881,59 +866,57 @@
           }
 
           const stickyAddBtn = document.getElementById('rg-sticky-add-btn');
-          if (stickyAddBtn) {
-            stickyAddBtn.addEventListener('click', triggerMainAdd);
-          }
-
-          // Sticky PDP bar visibility on scroll
           const stickyBar = document.getElementById('rg-sticky-pdp-bar');
-          if (stickyBar && addBtn) {
-            window.addEventListener('scroll', () => {
+          if (stickyBar && stickyAddBtn && addBtn) {
+            const originalLabel = stickyAddBtn.textContent;
+            const mobile = window.matchMedia('(max-width: 959px)');
+            let selecting = false;
+            const updateStickyAction = () => {
               const rect = addBtn.getBoundingClientRect();
-              stickyBar.classList.toggle('is-visible', rect.bottom < 0);
-            }, { passive: true });
-          }
-
-          // Mount Product Video Showcase inside gallery
-          if (window.RG.productVideo) {
-            window.RG.productVideo.mount(container);
-          }
-
-          // Review form toggle
-          const revToggle = document.getElementById('rg-toggle-review-form');
-          const revForm = document.getElementById('rg-demo-review-form');
-          if (revToggle && revForm) {
-            revToggle.addEventListener('click', () => {
-              revForm.hidden = !revForm.hidden;
-              revToggle.setAttribute('aria-expanded', String(!revForm.hidden));
+              selecting = mobile.matches && rect.top > window.innerHeight && window.scrollY > 100;
+              const label = selecting ? 'Choose options' : originalLabel;
+              if (stickyAddBtn.textContent !== label) stickyAddBtn.textContent = label;
+              const visible = selecting || rect.bottom < 0;
+              stickyBar.classList.toggle('is-visible', visible);
+              stickyBar.inert = !visible;
+            };
+            stickyAddBtn.addEventListener('click', () => {
+              if (!selecting) {
+                triggerMainAdd();
+                return;
+              }
+              const firstOption = container.querySelector('[data-rg-size-btn]:not(:disabled), [data-rg-colour-btn]:not(:disabled)') || addBtn;
+              firstOption.focus();
+              firstOption.scrollIntoView({ block: 'center' });
             });
-            revForm.addEventListener('submit', (e) => {
-              e.preventDefault();
-              revForm.hidden = true;
-              revToggle.setAttribute('aria-expanded', 'false');
-              window.RG.ui.toast('Thank you! Your review was submitted for moderation.');
-            });
+            window.addEventListener('scroll', updateStickyAction, { passive: true });
+            window.addEventListener('resize', updateStickyAction);
+            updateStickyAction();
           }
         },
 
         renderRelatedAndRecent(product) {
           const relatedGrid = document.getElementById('rg-related-products-grid');
           if (relatedGrid) {
-            const others = window.RG.data.getProducts()
+            const recommendations = window.RG.data.getProducts()
               .filter((p) => p.id !== product.id)
+              .map((p) => ({
+                product: p,
+                score: Number(p.region === product.region) + Number(p.craft_type === product.craft_type) +
+                  2 * Number(p.categories.some((category) => product.categories.includes(category)))
+              }))
+              .filter(({ score }) => score > 0)
+              .sort((a, b) => b.score - a.score)
               .slice(0, 4);
-            window.RG.render(relatedGrid, others.map((p) => window.RG.ui.renderProductCard(p, { headingTag: 'h3' })).join(''));
+            relatedGrid.closest('section').hidden = recommendations.length === 0;
+            window.RG.render(relatedGrid, recommendations.map(({ product: piece }) => window.RG.ui.renderProductCard(piece, { headingTag: 'h3' })).join(''));
           }
 
           const recentGrid = document.getElementById('rg-recently-viewed-grid');
           if (recentGrid) {
-            const recents = window.RG.wishlist.getRecentlyViewed(product.id);
-            const headingWrap = recentGrid.closest('.upsells.products')?.querySelector('.rg-section__header p, .rg-section__header .rg-section__eyebrow');
-            if (!recents.length && headingWrap) {
-              headingWrap.textContent = 'Popular Picks While You Browse';
-            }
-            const list = recents.length ? recents.slice(0, 4) : window.RG.data.getProducts().filter((p) => p.id !== product.id).slice(4, 8);
-            window.RG.render(recentGrid, list.map((p) => window.RG.ui.renderProductCard(p, { headingTag: 'h3' })).join(''));
+            const recents = window.RG.wishlist.getRecentlyViewed(product.id).slice(0, 4);
+            recentGrid.closest('section').hidden = recents.length === 0;
+            window.RG.render(recentGrid, recents.map((p) => window.RG.ui.renderProductCard(p, { headingTag: 'h3' })).join(''));
           }
           if (window.RG.productVideo) {
             window.RG.productVideo.mount(document);
