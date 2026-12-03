@@ -26,7 +26,9 @@
     return arr.map((entry) => {
       if (typeof entry === 'string') return sanitizeUrl(entry);
       if (entry && typeof entry === 'object' && typeof entry.src === 'string') {
-        return Object.assign({}, entry, { src: sanitizeUrl(entry.src) });
+        const image = Object.assign({}, entry, { src: sanitizeUrl(entry.src) });
+        if (entry.card_src) image.card_src = sanitizeUrl(entry.card_src);
+        return image;
       }
       return entry;
     });

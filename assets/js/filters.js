@@ -105,6 +105,7 @@
       this.readFromUrl();
       this.bindControls();
       this.render({ immediate: true });
+      this.publishArchiveMetadata();
       this.restoreScrollIfReturning();
 
       if (!this._popBound) {
@@ -221,6 +222,28 @@
           if (!catHeader) return;
           const titleEl = document.getElementById('rg-archive-title');
           if (titleEl) titleEl.textContent = this.state.cat || 'All Mountain Clothing & Craft';
+        },
+
+        publishArchiveMetadata() {
+          if (!window.RG.seo || !this._routeType) return;
+          const isRegion = this._routeType === 'region';
+          const region = isRegion && window.RG.data.getRegionById(this._routeRegion, true);
+          const category = !isRegion && window.RG.data.getProducts()
+            .flatMap((product) => product.categories)
+            .find((label) => label.toLowerCase() === this._routeCat.toLowerCase());
+          const isMixed = isRegion && this._routeRegion.toLowerCase() === 'mixed';
+          if (!region && !category && !isMixed) {
+            window.RG.seo.markUnavailable();
+            return;
+          }
+          const title = region?.name || category || 'Multi-Valley Heritage Gift Sets';
+          const query = isRegion ? { region: region?.id || 'mixed' } : { cat: category };
+          window.RG.seo.publish({
+            path: `${this._routeType}.html?${new URLSearchParams(query)}`,
+            title,
+            description: region?.shortDescription || document.getElementById('rg-archive-desc')?.textContent.trim() || `Explore ${title} at ReGongches.`,
+            parent: { title: 'Shop', path: 'shop.html' }
+          });
         },
 
         getFilteredProducts() {
@@ -451,12 +474,11 @@
                 const matched = this.getFilteredProducts();
                 const visible = matched.slice(0, this.state.limit);
 
-                document.querySelectorAll('[data-rg-result-count]').forEach((el) => {
-                  el.setAttribute('role', 'status');
-                  el.setAttribute('aria-atomic', 'true');
+                document.querySelectorAll('[data-rg-result-count]').forEach((el, index) => {
+                  if (index === 0) el.setAttribute('role', 'status');
                   el.textContent = matched.length === 0
                     ? '0 matching products found'
-                    : `Showing ${visible.length} of ${matched.length} authentic ${matched.length === 1 ? 'product' : 'products'}`;
+                    : `Showing ${visible.length} of ${matched.length} ${matched.length === 1 ? 'product' : 'products'}`;
                 });
 
                 const activeEntries = [];

@@ -259,6 +259,7 @@ check('SEC-02: Search overlay escapes recent search XSS payloads', () => {
       rg_recent_searches_v1: JSON.stringify(['"><img src=x onerror=alert(1)>', 'gilgit cap']),
     },
     elements: {
+      'rg-search-overlay': makeDomNode(),
       'rg-search-results': resultsEl,
       'rg-search-input': inputEl,
     },
@@ -272,6 +273,7 @@ check('SEC-02: Search overlay escapes recent search XSS payloads', () => {
   runScript(sb, 'assets/js/data-source.js');
   runScript(sb, 'assets/js/cart.js');
   runScript(sb, 'assets/js/wishlist.js');
+  runScript(sb, 'assets/js/search.js');
   runScript(sb, 'assets/js/ui.js');
   runScript(sb, 'assets/js/main.js');
 
@@ -279,6 +281,8 @@ check('SEC-02: Search overlay escapes recent search XSS payloads', () => {
   if (inputEl._listeners && inputEl._listeners.focus) inputEl._listeners.focus();
 
   assert.ok(!resultsEl.innerHTML.includes('<img src=x onerror=alert(1)>'), 'Search recent chip must escape XSS');
+  assert.ok(resultsEl.innerHTML.includes('&lt;img'), 'Saved term should be present as escaped text');
+  assert.ok(sb.RG.search.query('shawl woollen').products.length > 0, 'Search should match alternate spelling and word order');
 });
 
 // 5. SEC-03 & SEC-07: Account & Checkout XSS escaping + shared-device storage minimization

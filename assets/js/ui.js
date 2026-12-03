@@ -74,6 +74,9 @@
         const href = 'product.html?id=' + id;
         const name = escHtml(product.name);
         const image = product.images?.find(item => item.src);
+        const imageSet = image?.card_src && Number(image.image_width) > 384
+          ? `srcset="${escHtml(image.card_src)} 384w, ${escHtml(image.src)} ${Number(image.image_width)}w" sizes="auto, (max-width: 959px) 46vw, 360px"`
+          : '';
         const price = window.RG.data.formatPKR;
         const saved = window.RG.wishlist?.has(product.id) || false;
         const liveCompare = readCompareIds();
@@ -84,13 +87,13 @@
           const shade = label.toLowerCase().replace(/[^a-z0-9]+/g, '-');
           const isPrimary = Boolean(match && image && match.src === image.src);
           return match
-          ? `<button type="button" class="cloth-swatch${isPrimary ? ' is-selected' : ''}" data-shade="${shade}" data-rg-card-swatch="${escHtml(match.src)}" aria-pressed="${isPrimary ? 'true' : 'false'}" aria-label="Preview ${escHtml(label)}" title="${escHtml(label)}"></button>`
+          ? `<button type="button" class="cloth-swatch${isPrimary ? ' is-selected' : ''}" data-shade="${shade}" data-rg-card-swatch="${escHtml(match.src)}" data-rg-card-alt="${escHtml(match.alt || product.name)}" aria-pressed="${isPrimary ? 'true' : 'false'}" aria-label="Preview ${escHtml(label)}" title="${escHtml(label)}"></button>`
           : `<span class="cloth-swatch sample" data-shade="${shade}" title="${escHtml(label)} (colour swatch reference)"><span class="screen-reader-text">${escHtml(label)}</span></span>`;
       }).join('');
     return `<!-- WP PARTIAL: template-parts/content-product-card.php -->
         <li class="product type-product" data-product-id="${id}">
           <div class="piece-media">
-            <a href="${href}" class="woocommerce-LoopProduct-link">${image ? `<img class="rg-product-card__img-primary" width="640" height="800" loading="lazy" src="${escHtml(image.src)}" alt="${escHtml(image.alt || product.name)}">` : this.renderMediaPlaceholder(product)}</a>
+            <a href="${href}" class="woocommerce-LoopProduct-link">${image ? `<img class="rg-product-card__img-primary" width="640" height="800" loading="lazy" decoding="async" ${opts.lowPriority ? 'fetchpriority="low"' : ''} src="${escHtml(image.card_src || image.src)}" ${imageSet} alt="${escHtml(image.alt || product.name)}">` : this.renderMediaPlaceholder(product)}</a>
             <button class="save-piece" data-rg-wishlist-toggle="${id}" type="button" aria-label="Save ${name}" aria-pressed="${saved}"><svg width="19" height="19" aria-hidden="true"><use href="#icon-heart"></use></svg></button>
           </div>
           <div class="piece-copy"><a class="piece-origin" href="region.html?region=${encodeURIComponent(product.region)}">${escHtml(product.region)}</a>
@@ -125,7 +128,6 @@
             </blockquote>
             <p class="detail-font-size-41">${escHtml(artisan.shortBio)}</p>
             <div class="detail-margin-block-start-5">
-              <span class="detail-font-size-5">${escHtml(artisan.permissionStatus)}</span>
               <a href="artisan.html?id=${id}" class="rg-btn rg-btn--outline rg-btn--sm">View Profile</a>
             </div>
           </div>

@@ -10,8 +10,8 @@
 # Block public access to repository metadata, maintenance scripts, docs, and hidden files
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteRule ^(\.git|scratch|docs|tests|Cursor\.com)(/.*)?$ - [F,L]
-  RewriteRule ^(\.env.*|README\.md|CONVERSION-NOTES\.md|CREDITS\.md)$ - [F,L]
+  RewriteRule ^(\.git|scratch|docs|tests|scripts|Cursor\.com)(/.*)?$ - [F,L]
+  RewriteRule ^(\.env.*|README\.md|AUDIT\.md|UPGRADE_PROGRESS\.md|UI_UX_AUDIT\.md|CONVERSION-NOTES\.md|CREDITS\.md)$ - [F,L]
 </IfModule>
 
 # Disable directory listing

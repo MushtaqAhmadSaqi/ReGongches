@@ -354,7 +354,7 @@
                 const image = product.images?.[0];
                 return `
                   <a href="product.html?id=${encodeURIComponent(product.id)}" class="rg-search-item detail-display-4">
-                    ${image ? `<img src="${escHtml(image.src)}" alt="" width="44" height="54" class="detail-width-1">` : ''}
+                    ${image ? `<img src="${escHtml(image.card_src || image.src)}" alt="" width="44" height="54" class="detail-width-1">` : ''}
                     <span><strong>${escHtml(product.name)}</strong>
                       <small>${escHtml(product.region)} · ${fmt(product.sale_price || product.price)}</small>
                     </span>
@@ -373,6 +373,11 @@
 
     input.maxLength = 120;
     input.addEventListener('input', () => renderInstant(input.value));
+    input.addEventListener('focus', () => {
+      window.RG.search.loadEditorialResults().then(() => {
+        if (overlay.open && document.activeElement === input && input.value.trim()) renderInstant(input.value);
+      });
+    });
     input.form?.addEventListener('submit', () => window.RG.search.saveSearchTerm(input.value));
 
     overlay.addEventListener('keydown', (event) => {
@@ -594,7 +599,12 @@
           if (swatch.matches('button[data-rg-card-swatch]')) swatch.setAttribute('aria-pressed', 'true');
           const primaryImg = card.querySelector('.rg-product-card__img-primary');
           const newSrc = swatch.getAttribute('data-rg-card-swatch') || swatch.getAttribute('data-rg-swatch-img');
-          if (primaryImg && newSrc) primaryImg.src = newSrc;
+          if (primaryImg && newSrc) {
+            primaryImg.removeAttribute('srcset');
+            primaryImg.removeAttribute('sizes');
+            primaryImg.src = newSrc;
+            if (swatch.hasAttribute('data-rg-card-alt')) primaryImg.alt = swatch.getAttribute('data-rg-card-alt');
+          }
         }
         return;
       }
@@ -824,6 +834,13 @@
       const breadcrumbEl = document.getElementById('rg-product-breadcrumb-current');
       if (art) {
         document.title = `${art.name} — ReGongches Artisans`;
+        window.RG.seo?.publish({
+          path: `artisan.html?id=${encodeURIComponent(art.id)}`,
+          title: art.name,
+          description: art.shortBio || `${art.craft} from ${art.region}.`,
+          image: art.avatar,
+          parent: { title: 'Our makers', path: 'artisans.html' }
+        });
         if (breadcrumbEl) breadcrumbEl.textContent = art.name;
         const artProds = window.RG.data.getProducts().filter((p) => p.artisan_id === art.id);
         window.RG.render(singleArtBox, `
@@ -835,7 +852,6 @@
  <p class="detail-font-weight-1">${escHtml(art.craft)} · ${escHtml(art.experienceYears)} Years Experience</p>
  <blockquote class="detail-font-style-1">"${escHtml(art.quote)}"</blockquote>
  <p>${escHtml(art.story)}</p>
- <span class="rg-badge rg-badge--verified">${escHtml(art.permissionStatus)}</span>
  </div>
  </div>
  <h2 class="detail-margin-block-end-2">Pieces Crafted by ${escHtml(art.name)}</h2>
@@ -843,6 +859,7 @@
  `);
       } else {
         document.title = 'Artisan Profile Not Found — ReGongches';
+        window.RG.seo?.markUnavailable();
         if (breadcrumbEl) breadcrumbEl.textContent = 'Profile not found';
         window.RG.render(singleArtBox, `
  <div class="rg-empty-box">
@@ -897,6 +914,13 @@
       if (post) {
         if (breadcrumbEl) breadcrumbEl.textContent = post.title;
         document.title = `${post.title} — ReGongches Cultural Journal`;
+        window.RG.seo?.publish({
+          path: `journal-post.html?id=${encodeURIComponent(post.id)}`,
+          title: post.title,
+          description: post.excerpt,
+          image: post.image,
+          parent: { title: 'Journal', path: 'journal.html' }
+        });
         const relProds = (post.relatedProductIds || []).map((id) => window.RG.data.getProductById(id, true)).filter(Boolean);
         window.RG.render(singleJournalBox, `
  <article class="post detail-max-width-1">
@@ -918,6 +942,7 @@
  `);
       } else {
         document.title = 'Journal Story Not Found — ReGongches';
+        window.RG.seo?.markUnavailable();
         if (breadcrumbEl) breadcrumbEl.textContent = 'Story not found';
         window.RG.render(singleJournalBox, `
  <div class="rg-empty-box">

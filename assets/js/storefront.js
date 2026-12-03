@@ -13,11 +13,15 @@
         return;
       }
       if (!heroVideo.hasAttribute('src')) heroVideo.src = heroVideo.dataset.src;
+      heroVideo.hidden = false;
       control.disabled = true;
       control.setAttribute('aria-busy', 'true');
       try {
         await heroVideo.play();
+        heroVideo.classList.add('is-ready');
       } catch (e) {
+        heroVideo.hidden = true;
+        heroVideo.classList.remove('is-ready');
         heroVideo.removeAttribute('src');
         heroVideo.load();
         syncVideoControl();

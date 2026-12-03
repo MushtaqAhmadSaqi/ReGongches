@@ -112,6 +112,8 @@ window.RG_DATA.products = [
   "images": [
    {
     "src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-hero-natural-cream.webp",
+    "card_src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-hero-natural-cream-card.webp",
+    "image_width": 896,
     "alt": "Traditional Gilgiti Cap — Front three-quarter view (Natural Cream)",
     "caption": "Illustrative image",
     "colour": "Natural Cream"
@@ -240,6 +242,8 @@ window.RG_DATA.products = [
   "images": [
    {
     "src": "assets/img/products/hunza-embroidered-womens-cap/hunza-embroidered-womens-cap-hero-ivory.webp",
+    "card_src": "assets/img/products/hunza-embroidered-womens-cap/hunza-embroidered-womens-cap-hero-ivory-card.webp",
+    "image_width": 896,
     "alt": "Hunza Embroidered Women's Cap — Front three-quarter view (Ivory)",
     "caption": "Illustrative image",
     "colour": "Ivory"
@@ -356,6 +360,8 @@ window.RG_DATA.products = [
   "images": [
    {
     "src": "assets/img/products/grooms-gilgiti-cap-plume/grooms-gilgiti-cap-plume-hero-cream.webp",
+    "card_src": "assets/img/products/grooms-gilgiti-cap-plume/grooms-gilgiti-cap-plume-hero-cream-card.webp",
+    "image_width": 896,
     "alt": "Groom's Gilgiti Cap with Plume — Front three-quarter view (Cream)",
     "caption": "Illustrative image",
     "colour": "Cream"
@@ -467,6 +473,8 @@ window.RG_DATA.products = [
   "images": [
    {
     "src": "assets/img/products/balti-woollen-cap/balti-woollen-cap-hero-oatmeal.webp",
+    "card_src": "assets/img/products/balti-woollen-cap/balti-woollen-cap-hero-oatmeal-card.webp",
+    "image_width": 896,
     "alt": "Balti Woollen Cap — Front three-quarter view (Oatmeal)",
     "caption": "Illustrative image",
     "colour": "Oatmeal"
@@ -685,6 +693,8 @@ window.RG_DATA.products = [
   "images": [
    {
     "src": "assets/img/products/embroidered-wool-shawl/embroidered-wool-shawl-hero-charcoal-with-maroon.webp",
+    "card_src": "assets/img/products/embroidered-wool-shawl/embroidered-wool-shawl-hero-charcoal-with-maroon-card.webp",
+    "image_width": 896,
     "alt": "Embroidered Wool Shawl — Front three-quarter view (Charcoal with maroon)",
     "caption": "Illustrative image",
     "colour": "Charcoal with maroon"
@@ -799,6 +809,8 @@ window.RG_DATA.products = [
   "images": [
    {
     "src": "assets/img/products/undyed-hand-woven-sheep-wool-shawl/undyed-hand-woven-sheep-wool-shawl-hero-natural-cream.webp",
+    "card_src": "assets/img/products/undyed-hand-woven-sheep-wool-shawl/undyed-hand-woven-sheep-wool-shawl-hero-natural-cream-card.webp",
+    "image_width": 896,
     "alt": "Undyed Hand-Woven Sheep Wool Shawl — Front three-quarter view (Natural Cream)",
     "caption": "Illustrative image",
     "colour": "Natural Cream"
@@ -914,6 +926,8 @@ window.RG_DATA.products = [
   "images": [
    {
     "src": "assets/img/products/embroidered-lightweight-stole/embroidered-lightweight-stole-detail.webp",
+    "card_src": "assets/img/products/embroidered-lightweight-stole/embroidered-lightweight-stole-detail-card.webp",
+    "image_width": 896,
     "alt": "Embroidered Lightweight Stole — Ivory fine wool-blend stole with floral border embroidery",
     "caption": "Illustrative image",
     "colour": "Ivory"
@@ -1023,6 +1037,8 @@ window.RG_DATA.products = [
   "images": [
    {
     "src": "assets/img/products/hand-woven-wool-muffler/hand-woven-wool-muffler-detail.webp",
+    "card_src": "assets/img/products/hand-woven-wool-muffler/hand-woven-wool-muffler-detail-card.webp",
+    "image_width": 896,
     "alt": "Hand-Woven Wool Muffler — Charcoal and rust herringbone sheep wool muffler with knotted fringe",
     "caption": "Illustrative image",
     "colour": "Charcoal"
@@ -1136,6 +1152,8 @@ window.RG_DATA.products = [
   "images": [
    {
     "src": "assets/img/products/traditional-mens-waistcoat/traditional-mens-waistcoat-hero-charcoal.webp",
+    "card_src": "assets/img/products/traditional-mens-waistcoat/traditional-mens-waistcoat-hero-charcoal-card.webp",
+    "image_width": 896,
     "alt": "Traditional Men's Waistcoat — Front three-quarter view (Charcoal)",
     "caption": "Illustrative image",
     "colour": "Charcoal"
@@ -1255,6 +1273,8 @@ window.RG_DATA.products = [
   "images": [
    {
     "src": "assets/img/products/embroidered-womens-waistcoat/embroidered-womens-waistcoat-hero-black.webp",
+    "card_src": "assets/img/products/embroidered-womens-waistcoat/embroidered-womens-waistcoat-hero-black-card.webp",
+    "image_width": 896,
     "alt": "Embroidered Women's Waistcoat — Front three-quarter view (Black)",
     "caption": "Illustrative image",
     "colour": "Black"
@@ -1369,6 +1389,8 @@ window.RG_DATA.products = [
   "images": [
    {
     "src": "assets/img/products/woollen-chogha/woollen-chogha-hero-cream.webp",
+    "card_src": "assets/img/products/woollen-chogha/woollen-chogha-hero-cream-card.webp",
+    "image_width": 896,
     "alt": "Woollen Chogha (Long Coat) — Front three-quarter view (Cream)",
     "caption": "Illustrative image",
     "colour": "Cream"
@@ -1486,6 +1508,8 @@ window.RG_DATA.products = [
   "images": [
    {
     "src": "assets/img/products/hand-woven-wool-jacket/hand-woven-wool-jacket-detail.webp",
+    "card_src": "assets/img/products/hand-woven-wool-jacket/hand-woven-wool-jacket-detail-card.webp",
+    "image_width": 896,
     "alt": "Hand-Woven Wool Jacket — Tailored Skardu herringbone wool jacket with horn button",
     "caption": "Illustrative image",
     "colour": "Slate"
@@ -1594,6 +1618,8 @@ window.RG_DATA.products = [
   "images": [
    {
     "src": "assets/img/products/hunza-embroidered-dress/hunza-embroidered-dress-hero-black-with-multicolour.webp",
+    "card_src": "assets/img/products/hunza-embroidered-dress/hunza-embroidered-dress-hero-black-with-multicolour-card.webp",
+    "image_width": 896,
     "alt": "Hunza Embroidered Dress — Front three-quarter view (Black with multicolour)",
     "caption": "Illustrative image",
     "colour": "Black with multicolour"
@@ -1805,6 +1831,8 @@ window.RG_DATA.products = [
   "images": [
    {
     "src": "assets/img/products/bridal-ceremonial-ensemble/bridal-ceremonial-ensemble-hero-maroon-gold.webp",
+    "card_src": "assets/img/products/bridal-ceremonial-ensemble/bridal-ceremonial-ensemble-hero-maroon-gold-card.webp",
+    "image_width": 896,
     "alt": "Bridal Ceremonial Ensemble — Front three-quarter view (Maroon & gold)",
     "caption": "Illustrative image",
     "colour": "Maroon & gold"
@@ -2013,6 +2041,8 @@ window.RG_DATA.products = [
   "images": [
    {
     "src": "assets/img/products/embroidered-handbag/embroidered-handbag-hero-black.webp",
+    "card_src": "assets/img/products/embroidered-handbag/embroidered-handbag-hero-black-card.webp",
+    "image_width": 896,
     "alt": "Embroidered Handbag — Front three-quarter view (Black)",
     "caption": "Illustrative image",
     "colour": "Black"
@@ -2424,6 +2454,8 @@ window.RG_DATA.products = [
   "images": [
    {
     "src": "assets/img/products/embroidered-cushion-covers/embroidered-cushion-covers-hero-cream.webp",
+    "card_src": "assets/img/products/embroidered-cushion-covers/embroidered-cushion-covers-hero-cream-card.webp",
+    "image_width": 896,
     "alt": "Embroidered Cushion Covers (Pair) — Front three-quarter view (Cream)",
     "caption": "Illustrative image",
     "colour": "Cream"
@@ -2531,6 +2563,8 @@ window.RG_DATA.products = [
   "images": [
    {
     "src": "assets/img/products/hand-woven-wool-table-runner/hand-woven-wool-table-runner-hero-natural.webp",
+    "card_src": "assets/img/products/hand-woven-wool-table-runner/hand-woven-wool-table-runner-hero-natural-card.webp",
+    "image_width": 896,
     "alt": "Hand-Woven Wool Table Runner — Front three-quarter view (Natural)",
     "caption": "Illustrative image",
     "colour": "Natural"
@@ -2644,6 +2678,8 @@ window.RG_DATA.products = [
   "images": [
    {
     "src": "assets/img/products/heritage-gift-set/heritage-gift-set-hero-ivory-stole-set.webp",
+    "card_src": "assets/img/products/heritage-gift-set/heritage-gift-set-hero-ivory-stole-set-card.webp",
+    "image_width": 896,
     "alt": "Heritage Gift Set — Front three-quarter view (Ivory Stole Set)",
     "caption": "Illustrative image",
     "colour": "Ivory Stole Set"

@@ -35,6 +35,7 @@
         const breadcrumbEl = document.getElementById('rg-product-breadcrumb-current');
         if (breadcrumbEl) breadcrumbEl.textContent = heading;
         document.title = `${heading} — ReGongches`;
+        window.RG.seo?.markUnavailable();
         window.RG.render(container, `
           <div class="rg-empty-box">
             <h1>${heading}</h1>
@@ -50,7 +51,14 @@
 
       window.RG.wishlist.addRecentlyViewed(product.id);
       this.renderProduct(container, product);
-      container.setAttribute("itemscope", ""); container.setAttribute("itemtype", "https://schema.org/Product");
+      window.RG.seo?.publish({
+        path: `product.html?id=${encodeURIComponent(product.id)}`,
+        title: product.name,
+        description: product.short_description,
+        image: product.images?.[0]?.src,
+        parent: { title: 'Shop', path: 'shop.html' },
+        product
+      });
     },
 
     renderProduct(container, product) {
@@ -126,7 +134,7 @@
             <div class="${thumbsClass}" role="region" aria-label="Product gallery thumbnails">
               ${images.map((img, idx) => `
                 <button type="button" class="woocommerce-product-gallery__thumb ${idx === 0 ? 'is-active' : ''}" aria-current="${idx === 0 ? 'true' : 'false'}" data-rg-thumb="${escHtml(img.src)}" data-rg-thumb-alt="${escHtml(img.alt || product.name)}" data-rg-thumb-colour="${escHtml(img.colour || '')}">
-                  <img src="${escHtml(img.src)}" alt="${escHtml(img.alt || product.name)}" width="120" height="120">
+                  <img src="${escHtml(img.card_src || img.src)}" alt="${escHtml(img.alt || product.name)}" width="120" height="120" loading="lazy" decoding="async" fetchpriority="low">
                 </button>
               `).join('')}
               ${videoSpec ? `
@@ -148,7 +156,7 @@
       window.RG.render(container, `
         <div class="rg-single-product-grid">
           <header class="rg-product-heading">
-            <h1 itemprop="name" class="product_title entry-title">${escHtml(product.name)}</h1>
+            <h1 class="product_title entry-title">${escHtml(product.name)}</h1>
             <p class="price detail-font-size-12">
               ${product.sale_price && product.sale_price < product.regular_price ? `<span class="detail-font-size-13">${fmt(product.sale_price)}</span> <del class="detail-font-size-14">${fmt(product.regular_price)}</del>` : `<span class="woocommerce-Price-amount amount detail-font-size-13">${fmt(unitPrice)}</span>`}
             </p>
@@ -420,7 +428,6 @@
                     <span class="detail-font-size-23">Crafted By</span>
                     <h3 class="detail-margin-4"><a href="artisan.html?id=${encodeURIComponent(artisan.id)}">${escHtml(artisan.name)}</a></h3>
                     <p class="detail-font-size-24">${escHtml(artisan.craft)} · ${escHtml(artisan.experienceYears || '15+')} Years Experience</p>
-                    <span class="rg-badge rg-badge--verified detail-font-size-25">✓ Fair-Wage Verified Workshop</span>
                   </div>
                 </div>
               ` : ''}
@@ -902,14 +909,14 @@
               .sort((a, b) => b.score - a.score)
               .slice(0, 4);
             relatedGrid.closest('section').hidden = recommendations.length === 0;
-            window.RG.render(relatedGrid, recommendations.map(({ product: piece }) => window.RG.ui.renderProductCard(piece, { headingTag: 'h3' })).join(''));
+            window.RG.render(relatedGrid, recommendations.map(({ product: piece }) => window.RG.ui.renderProductCard(piece, { headingTag: 'h3', lowPriority: true })).join(''));
           }
 
           const recentGrid = document.getElementById('rg-recently-viewed-grid');
           if (recentGrid) {
             const recents = window.RG.wishlist.getRecentlyViewed(product.id).slice(0, 4);
             recentGrid.closest('section').hidden = recents.length === 0;
-            window.RG.render(recentGrid, recents.map((p) => window.RG.ui.renderProductCard(p, { headingTag: 'h3' })).join(''));
+            window.RG.render(recentGrid, recents.map((p) => window.RG.ui.renderProductCard(p, { headingTag: 'h3', lowPriority: true })).join(''));
           }
           if (window.RG.productVideo) {
             window.RG.productVideo.mount(document);

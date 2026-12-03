@@ -328,7 +328,6 @@ button {
 .home .site-header:not(.is-scrolled) :focus-visible,
 .rg-account-welcome :focus-visible,
 .rg-announcement :focus-visible,
-.rg-newsletter-section :focus-visible,
 [data-theme="mountain-night"] :focus-visible {
   outline: 2px solid var(--rg-antique-gold);
   outline: 3px solid #F4D9A0;

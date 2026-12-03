@@ -7,6 +7,10 @@
 
 ## 1. Quick Start (Works via `file://` AND Static Server)
 
+The December 2026 upgrade is documented in [UPGRADE_PROGRESS.md](UPGRADE_PROGRESS.md). Checkout records demo receipts in the current browser session. Enquiry forms prepare WhatsApp drafts for the shopper to review and send. The storefront still uses local catalog data.
+
+Run `node tests/security-audit.mjs` for syntax and regression checks. After changing the configured domain, public route list or catalog IDs, run `node scripts/generate-sitemap.mjs` to refresh `sitemap.xml` and `robots.txt`. Static page metadata also needs the production domain when it changes. Serve only the storefront routes and runtime assets on a live host.
+
 - **Double-Click (`file://` protocol):** Open `index.html` directly in any modern browser (Chrome, Firefox, Safari, Edge). Because all product, artisan, region, review, and journal data are loaded via `<script>` tags assigning to `window.RG_DATA` (zero `fetch()` calls to local JSON), the entire store works offline with no CORS or `file://` errors.
 - **Local Static Server (optional):**
   ```bash
