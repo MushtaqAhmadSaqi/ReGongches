@@ -167,8 +167,8 @@
             },
 
             getSavedOrders() {
+              try { window.localStorage.removeItem('rg_demo_orders_v1'); } catch (e) { }
               try {
-                window.localStorage.removeItem('rg_demo_orders_v1');
                 const parsed = JSON.parse(window.sessionStorage.getItem('rg_demo_orders_v1') || '[]');
                 return Array.isArray(parsed) ? parsed : [];
               } catch (e) {

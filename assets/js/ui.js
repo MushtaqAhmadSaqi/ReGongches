@@ -768,6 +768,8 @@
 
           document.querySelectorAll('[data-rg-cart-count]').forEach((el) => {
             const count = String(summary.count);
+            const trigger = el.closest('button[data-rg-open-drawer]');
+            if (trigger) trigger.setAttribute('aria-label', `Shopping bag, ${count} ${summary.count === 1 ? 'item' : 'items'}`);
             if (el.textContent.trim() === count) return;
             el.textContent = count;
             el.classList.add('is-bouncing');
@@ -787,11 +789,11 @@
             const suggested = window.RG.data.getProducts().slice(0, 3);
             window.RG.render(body, `
           <div class="detail-text-align-4">
-            <p class="detail-font-family-1">Your bag is currently empty. Start with our most-loved pieces from Gilgit and Hunza, or explore by valley.</p>
+            <p class="detail-font-family-1">Your bag is empty. Browse pieces from Gilgit and Hunza or explore the full collection.</p>
             <a href="shop.html" class="rg-btn rg-btn--primary rg-btn--sm">Explore the collection</a>
           </div>
           <hr class="rg-stitch-line detail-margin-block-7">
-          <h4 class="detail-font-size-54">Most-Loved Pieces</h4>
+          <h4 class="detail-font-size-54">Pieces to explore</h4>
           <div class="detail-display-44">
             ${suggested.map((p) => {
               const sImg = p.images && p.images[0] && p.images[0].src;

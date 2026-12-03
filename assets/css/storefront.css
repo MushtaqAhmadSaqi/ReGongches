@@ -2074,6 +2074,12 @@ dialog.rg-search-overlay[open] {
   transform: none;
 }
 .mast-row { min-height: 76px; max-width: 1600px; margin-inline: auto; }
+@media (max-width: 359px) {
+  .mast-row { padding-inline: var(--space-1); }
+  .mast-wordmark { font-size: 1.25rem; }
+  .mast-logo { width: 32px; }
+  .mast-bag { min-inline-size: var(--control-height-compact); }
+}
 html { scroll-padding-top: 24px; }
 :where(main input, main select, main textarea, main button, main [tabindex], main [id]) {
   scroll-margin-block-start: 24px;
