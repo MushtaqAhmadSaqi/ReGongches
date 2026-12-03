@@ -167,8 +167,13 @@
 
   /* Storefront controls and purchase flow */
   --control-height: 48px;
+  --control-height-compact: 44px;
   --control-radius: 4px;
   --surface-padding: clamp(1rem, 2.5vw, 2rem);
   --focus-ring-color: var(--text-primary);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
+  --disabled-opacity: 0.6;
+  --panel-radius: var(--control-radius);
   --purchase-gap: clamp(1.5rem, 3vw, 3rem);
 }

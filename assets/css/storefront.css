@@ -2757,3 +2757,55 @@ body:has(.rg-compare-bar.is-open) .rg-whatsapp-float {
   gap: var(--space-3);
   margin-top: var(--space-5);
 }
+
+/* Shared storefront interaction states */
+:where(.mast-action, .rg-btn, .rg-chip, .rg-size-btn, .rg-empty-box button):focus-visible,
+:where(.rg-card-panel, .rg-filter-form, .woocommerce-checkout, .rg-search-overlay) :where(input, textarea, select):focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+:where(.rg-btn, .rg-chip, .rg-size-btn, .mast-action):disabled {
+  opacity: var(--disabled-opacity);
+  cursor: not-allowed;
+}
+
+:where(.rg-btn, .single_add_to_cart_button)[aria-busy="true"] {
+  cursor: progress;
+}
+
+:is(input, select, textarea)[aria-invalid="true"] {
+  border-color: var(--rg-error);
+}
+
+:where(.rg-card-panel, .rg-checkout-card, .rg-empty-box) {
+  border-radius: var(--panel-radius);
+}
+
+.rg-load-status {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  min-block-size: 8rem;
+  padding: var(--space-4);
+  color: var(--text-secondary);
+  list-style: none;
+}
+
+.rg-load-status::after {
+  content: "";
+  block-size: 1rem;
+  inline-size: min(14rem, 65%);
+  border-radius: var(--control-radius);
+  background: var(--bg-secondary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.rg-btn, .rg-size-btn, .single_add_to_cart_button):not(:disabled) {
+    transition: transform var(--duration-fast) var(--ease-out), background-color var(--duration-ui) var(--ease-out);
+  }
+
+  :is(.rg-btn, .rg-size-btn, .single_add_to_cart_button):not(:disabled):active {
+    transform: translateY(1px);
+  }
+}
