@@ -309,6 +309,7 @@ html[data-theme="walnut-ochre"] .site-footer__mountains path:last-child {
   fill: #261A12;
 }
 
+html[data-theme="walnut-ochre"] .site-footer__col h2,
 html[data-theme="walnut-ochre"] .site-footer__col h3 {
   color: #F4D9A0;
 }

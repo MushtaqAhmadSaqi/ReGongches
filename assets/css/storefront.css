@@ -2129,3 +2129,631 @@ html { scroll-padding-top: 24px; }
 @media (prefers-reduced-motion: reduce) {
   .rg-journal-card > a:hover img { transform: none; }
 }
+
+/* ==========================================================================
+   Incremental Visual & UX Polish (Shared Hierarchy, Forms, Modals & Flows)
+   ========================================================================== */
+
+/* Clear nonexistent mobile bottom-bar offset when bottom bar is absent */
+html:not(:has(.rg-mobile-bottom-bar)) {
+  --bottom-bar-height: var(--safe-area-bottom);
+}
+
+@media (max-width: 1079px) {
+  html:not(:has(.rg-mobile-bottom-bar)) .rg-whatsapp-float,
+  html:not(:has(.rg-mobile-bottom-bar)) .rg-back-to-top {
+    inset-block-end: max(16px, var(--safe-area-bottom));
+  }
+  html:not(:has(.rg-mobile-bottom-bar)) .rg-toast-stack {
+    inset-block-end: max(76px, calc(64px + var(--safe-area-bottom)));
+  }
+  html:not(:has(.rg-mobile-bottom-bar)) .rg-compare-bar {
+    inset-block-end: 0;
+    padding-block: 10px max(10px, var(--safe-area-bottom));
+  }
+  html:not(:has(.rg-mobile-bottom-bar)) .rg-sticky-pdp-bar {
+    inset-block-end: 0;
+    padding-block: 10px max(10px, var(--safe-area-bottom));
+  }
+}
+
+/* Keep toasts and floating actions clear of active sticky PDP or compare bars */
+body:has(.rg-sticky-pdp-bar.is-visible) .rg-toast-stack,
+body:has(.rg-compare-bar.is-open) .rg-toast-stack {
+  inset-block-end: max(92px, calc(84px + var(--safe-area-bottom)));
+}
+
+body:has(.rg-sticky-pdp-bar.is-visible) .rg-back-to-top,
+body:has(.rg-sticky-pdp-bar.is-visible) .rg-whatsapp-float,
+body:has(.rg-compare-bar.is-open) .rg-back-to-top,
+body:has(.rg-compare-bar.is-open) .rg-whatsapp-float {
+  inset-block-end: max(84px, calc(76px + var(--safe-area-bottom)));
+}
+
+/* Keep editorial display scale for section headers, and proportion card/modal h2s */
+:where(
+  .rg-card-panel,
+  .rg-card-panel--muted,
+  .rg-collection-card__body,
+  .rg-standards-card,
+  .rg-story-card,
+  .rg-modal__dialog,
+  .rg-empty-box,
+  .rg-cart-empty,
+  .rg-checkout-card,
+  .cart_totals,
+  .rg-gift-summary-card,
+  .rg-account-auth__intro,
+  [data-rg-acc-panel]
+) h2,
+.rg-faq-category__title {
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  line-height: 1.2;
+}
+
+/* Footer headings (pages use h2 for semantic hierarchy after main) */
+.site-footer__col h2,
+.site-footer__col h3 {
+  color: var(--rg-antique-gold);
+  font-size: var(--text-sm);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  margin-block-end: var(--space-4);
+}
+
+.rg-footer-urdu {
+  margin-block: var(--space-4) 0;
+  font-size: var(--text-sm);
+  line-height: 1.8;
+  color: rgba(247, 244, 238, 0.85);
+}
+
+/* Newsletter Form */
+.rg-newsletter-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  max-width: 520px;
+  margin: var(--space-5) auto 0;
+}
+
+.rg-newsletter-form input[type="email"] {
+  flex: 1 1 240px;
+  min-width: 0;
+  min-height: var(--control-height);
+  padding: 0.65rem 1rem;
+  border-radius: var(--control-radius);
+}
+
+.rg-newsletter-form .rg-btn {
+  min-height: var(--control-height);
+}
+
+@media (max-width: 520px) {
+  .rg-newsletter-form .rg-btn {
+    width: 100%;
+  }
+}
+
+/* Archive Bottom Pagination, Filter Range & Empty/Region States */
+.rg-archive-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-block-start: var(--space-8);
+  padding-block-start: var(--space-5);
+  border-block-start: 1px solid var(--rg-border);
+}
+
+.rg-filter-range {
+  width: 100%;
+  accent-color: var(--brand-primary);
+  cursor: pointer;
+}
+
+.rg-empty-box__desc {
+  color: var(--text-secondary);
+  max-width: 54ch;
+  margin-block: var(--space-2) var(--space-5);
+}
+
+.rg-region-hero {
+  margin-block-end: var(--space-8);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--bg-elevated);
+  border: 1px solid var(--rg-border);
+  border-inline-start: 4px solid var(--brand-accent);
+  border-radius: var(--control-radius);
+}
+
+.rg-region-note {
+  margin-block-start: var(--space-3);
+  padding-block-start: var(--space-3);
+  border-block-start: 1px dashed var(--rg-border-strong);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  max-width: var(--measure-prose);
+}
+
+/* Cart Extras, Coupon Feedback, Stacks & Checkout Empty Banner */
+.rg-stack-sm {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.rg-stack-md {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.rg-optional-text {
+  font-weight: 400;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+}
+
+.rg-cart-extras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: var(--space-4);
+  margin-block-start: var(--space-6);
+}
+
+.rg-cart-extra-box {
+  padding: var(--space-4);
+  background: var(--bg-elevated);
+  border: 1px solid var(--rg-border);
+  border-radius: var(--control-radius);
+}
+
+.rg-coupon-feedback {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  min-height: 1.25em;
+}
+
+.rg-coupon-feedback.is-valid {
+  color: var(--rg-success);
+}
+
+.rg-coupon-feedback.is-error {
+  color: var(--rg-error);
+}
+
+.rg-checkout-empty-banner {
+  margin-bottom: var(--space-6);
+}
+
+/* Modals, Size Guide & Mobile Drawer Brand */
+.rg-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block-end: var(--space-4);
+  margin-block-end: var(--space-4);
+  border-block-end: 1px solid var(--rg-border);
+}
+
+.rg-modal__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.rg-modal__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-end: var(--space-5);
+}
+
+.rg-modal__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-block-start: var(--space-5);
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--rg-border);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.rg-modal__footer-link {
+  font-weight: 600;
+  color: var(--brand-primary);
+  text-underline-offset: 4px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.rg-flex-end {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-end: var(--space-2);
+}
+
+.rg-drawer-brand img {
+  display: block;
+  height: 32px;
+  width: auto;
+}
+
+.rg-cap-finder-box {
+  padding: var(--space-4);
+  margin-block-end: var(--space-5);
+  background: var(--bg-secondary);
+  border: 1px solid var(--rg-border);
+  border-radius: var(--control-radius);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.rg-cap-finder-label {
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.rg-cap-finder-box input[type="range"] {
+  width: 100%;
+  accent-color: var(--brand-primary);
+}
+
+.rg-cap-finder-out {
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+}
+
+.rg-cap-rec {
+  font-weight: 700;
+  color: var(--brand-primary);
+}
+
+.rg-search-meta-row {
+  margin-block: var(--space-2) var(--space-3);
+}
+
+/* Account Welcome Stats & 5-Step Tracking Timeline */
+.rg-account-welcome {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.rg-account-welcome__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.rg-account-stat {
+  padding: var(--space-3) var(--space-4);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(247, 244, 238, 0.24);
+  border-radius: var(--control-radius);
+  display: grid;
+  gap: 2px;
+  min-width: 130px;
+}
+
+.rg-account-stat span {
+  font-size: var(--text-xs);
+  color: rgba(247, 244, 238, 0.85);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.rg-account-stat strong {
+  font-size: var(--text-md);
+  color: #FFFFFF;
+}
+
+.rg-track-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+  gap: var(--space-3);
+  margin-block-start: var(--space-4);
+}
+
+.rg-track-step {
+  padding: var(--space-4);
+  background: var(--bg-elevated);
+  border: 1px solid var(--rg-border);
+  border-block-start: 4px solid var(--rg-border-strong);
+  border-radius: var(--control-radius);
+  display: grid;
+  gap: 4px;
+}
+
+.rg-track-step strong {
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+}
+
+.rg-track-step span {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.rg-track-step--done {
+  border-block-start-color: var(--rg-success);
+  background: var(--rg-success-bg);
+}
+
+.rg-track-step--active {
+  border-block-start-color: var(--brand-accent);
+  border-color: var(--brand-accent);
+  box-shadow: var(--shadow-xs);
+}
+
+.rg-track-step--pending {
+  opacity: 0.72;
+}
+
+/* Shared Panels, Collections, Gift Sets, Custom Orders, Authenticity, FAQ & 404 */
+.rg-card-panel,
+.rg-card-panel--muted {
+  padding: var(--surface-padding);
+  background: var(--bg-elevated);
+  border: 1px solid var(--rg-border);
+  border-radius: var(--control-radius);
+}
+
+.rg-card-panel--accent {
+  border-inline-start: 4px solid var(--brand-accent);
+}
+
+.rg-card-panel--muted {
+  background: var(--bg-secondary);
+}
+
+.rg-collection-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-elevated);
+  border: 1px solid var(--rg-border);
+  border-radius: var(--control-radius);
+}
+
+.rg-collection-card__img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+.rg-collection-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--space-2);
+  padding: var(--space-5);
+}
+
+.rg-collection-card__body .rg-btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.rg-collection-card__meta {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--brand-accent-text);
+  margin: 0;
+}
+
+.rg-gift-summary-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: var(--surface-padding);
+  background: var(--bg-elevated);
+  border: 1px solid var(--rg-border-strong);
+  border-radius: var(--control-radius);
+  align-self: start;
+}
+
+.rg-gift-total {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 600;
+  color: var(--brand-primary);
+  margin-block: var(--space-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.rg-inst-grid,
+.rg-custom-form-grid-3,
+.rg-custom-form-grid-4 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .rg-inst-grid,
+  .rg-custom-form-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rg-custom-form-grid-3 {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .rg-inst-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .rg-custom-form-grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.rg-inst-submit {
+  display: flex;
+  align-items: flex-end;
+}
+
+.rg-quiz-submit {
+  justify-self: start;
+}
+
+.rg-faq-search-row {
+  display: grid;
+  gap: var(--space-2);
+  margin-block-end: var(--space-6);
+  padding: var(--space-4);
+  background: var(--bg-elevated);
+  border: 1px solid var(--rg-border);
+  border-radius: var(--control-radius);
+}
+
+.rg-faq-search-row label {
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.rg-faq-search-input {
+  width: 100%;
+  min-height: var(--control-height);
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--control-radius);
+}
+
+.rg-faq-category {
+  display: grid;
+  gap: var(--space-3);
+  margin-block-end: var(--space-8);
+}
+
+.rg-faq-category details[data-rg-faq-item] {
+  padding: var(--space-4);
+  background: var(--bg-elevated);
+  border: 1px solid var(--rg-border);
+  border-radius: var(--control-radius);
+}
+
+.rg-faq-category details[data-rg-faq-item] summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rg-faq-answer {
+  margin: var(--space-3) 0 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.65;
+}
+
+.rg-standards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: var(--space-4);
+}
+
+.rg-standards-card,
+.rg-standards-step {
+  padding: var(--space-5);
+  background: var(--bg-elevated);
+  border: 1px solid var(--rg-border);
+  border-radius: var(--control-radius);
+}
+
+.rg-standards-step--full {
+  grid-column: 1 / -1;
+}
+
+.rg-editorial-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .rg-editorial-split {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+}
+
+.rg-editorial-split__img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--control-radius);
+  object-fit: cover;
+}
+
+.rg-story-list {
+  display: grid;
+  gap: var(--space-2);
+  padding-inline-start: 1.25rem;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.rg-story-cta {
+  padding: var(--surface-padding);
+  background: var(--bg-secondary);
+  border: 1px solid var(--rg-border);
+  border-radius: var(--control-radius);
+  text-align: center;
+}
+
+.rg-story-cta p {
+  margin-inline: auto;
+}
+
+.rg-policy-prose {
+  max-width: var(--measure-prose);
+}
+
+.rg-policy-section {
+  padding-block: var(--space-5);
+  border-block-start: 1px solid var(--rg-border);
+}
+
+.rg-policy-section h2 {
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  margin-bottom: var(--space-3);
+}
+
+.rg-404-wrap {
+  text-align: center;
+  max-width: 580px;
+  padding-block: var(--space-8);
+}
+
+.rg-404-wrap p {
+  margin-inline: auto;
+}
+
+.rg-404-svg {
+  display: block;
+  margin: 0 auto var(--space-6);
+  max-width: 100%;
+  height: auto;
+}
+
+.rg-404-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
