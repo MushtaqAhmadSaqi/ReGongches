@@ -203,30 +203,6 @@
           }
         },
 
-        animateFlyToCart(sourceEl) {
-          if (!sourceEl || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-          const cartBtn = document.querySelector('[data-rg-open-drawer="rg-minicart-drawer"]');
-          if (!cartBtn) return;
-          const sRect = sourceEl.getBoundingClientRect();
-          const cRect = cartBtn.getBoundingClientRect();
-          document.querySelectorAll('[data-rg-cart-count]').forEach((b) => {
-            b.classList.add('is-bouncing');
-            setTimeout(() => b.classList.remove('is-bouncing'), 400);
-          });
-          const dot = document.createElement('div');
-          dot.className = 'rg-fly-dot';
-          dot.style.left = `${sRect.left + sRect.width / 2}px`;
-          dot.style.top = `${sRect.top + sRect.height / 2}px`;
-          document.body.appendChild(dot);
-          requestAnimationFrame(() => {
-            const dx = cRect.left - sRect.left;
-            const dy = cRect.top - sRect.top;
-            dot.style.transform = `translate(${dx}px, ${dy}px) scale(0.3)`;
-            dot.style.opacity = '0.2';
-          });
-          setTimeout(() => dot.remove(), 550);
-        },
-
         _syncCompareCheckboxes() {
           document.querySelectorAll('[data-rg-compare-toggle]').forEach((chk) => {
             chk.checked = compareIds.includes(Number(chk.getAttribute('data-rg-compare-toggle')));
@@ -637,11 +613,6 @@
               this._lastActivatedAt = Date.now();
             }
           }, true);
-          window.addEventListener('rg:cart:updated', () => {
-            if (document.getElementById('rg-minicart-body')) {
-              this.renderMiniCart();
-            }
-          });
         },
 
         _restoreFocus() {
@@ -794,7 +765,9 @@
           const activeKey = document.activeElement && document.activeElement.getAttribute ? document.activeElement.getAttribute('data-rg-minicart-qty') : null;
 
           document.querySelectorAll('[data-rg-cart-count]').forEach((el) => {
-            el.textContent = summary.count;
+            const count = String(summary.count);
+            if (el.textContent.trim() === count) return;
+            el.textContent = count;
             el.classList.add('is-bouncing');
             setTimeout(() => el.classList.remove('is-bouncing'), 250);
           });

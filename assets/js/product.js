@@ -851,18 +851,11 @@
             }
             window.RG.ui.openDrawer('rg-minicart-drawer');
             window.RG.ui.toast(`Added to your bag: ${product.name} (${size}).`, { viewCart: true });
-            document.querySelectorAll('[data-rg-cart-count]').forEach((b) => {
-              b.classList.add('is-bouncing');
-              setTimeout(() => b.classList.remove('is-bouncing'), 400);
-            });
           };
 
           const addBtn = document.getElementById('rg-main-add-to-cart');
           if (addBtn) {
-            addBtn.addEventListener('click', () => {
-              window.RG.ui.animateFlyToCart(addBtn);
-              triggerMainAdd();
-            });
+            addBtn.addEventListener('click', triggerMainAdd);
           }
 
           const stickyAddBtn = document.getElementById('rg-sticky-add-btn');

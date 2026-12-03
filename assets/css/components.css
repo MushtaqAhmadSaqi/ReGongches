@@ -1055,8 +1055,7 @@ table.shop_table:not(.woocommerce-cart-form table) tbody tr:hover {
   }
 
   50% {
-    transform: scale(1.35) rotate(-8deg);
-    filter: drop-shadow(0 0 6px var(--rg-antique-gold));
+    transform: scale(1.12);
   }
 
   100% {
@@ -1065,7 +1064,7 @@ table.shop_table:not(.woocommerce-cart-form table) tbody tr:hover {
 }
 
 .is-bursting {
-  animation: rgStitchBurst 420ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  animation: rgStitchBurst var(--duration-base) var(--ease-out);
 }
 
 /* Cart Badge Bounce Animation */
@@ -1077,18 +1076,18 @@ table.shop_table:not(.woocommerce-cart-form table) tbody tr:hover {
   }
 
   40% {
-    transform: scale(1.45) translateY(-3px);
+    transform: scale(1.12) translateY(-1px);
   }
 }
 
 .is-bouncing {
-  animation: rgCartBadgeBounce 380ms ease;
+  animation: rgCartBadgeBounce var(--duration-base) var(--ease-out);
 }
 
 /* Search item keyboard active focus */
-.rg-search-item.is-focused {
-  background: var(--rg-antique-gold-soft) !important;
-  outline: 2px solid var(--rg-antique-gold);
+.rg-search-item:focus-visible {
+  background: var(--rg-surface-hover);
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
 }
 
 /* Cap Size Visual Band */

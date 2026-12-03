@@ -1,7 +1,5 @@
 (() => {
-  // A visible pause control lets shoppers stop decorative video independently
-  // of the system motion preference. Never restart a manually paused video.
-  const heroVideo = document.querySelector('.opening video');
+  const heroVideo = document.querySelector('.opening video[data-src]');
   if (heroVideo) {
     const control = document.createElement('button');
     control.type = 'button';
@@ -9,16 +7,30 @@
     const syncVideoControl = () => {
       control.textContent = heroVideo.paused ? 'Play background video' : 'Pause background video';
     };
-    control.addEventListener('click', () => {
-      if (heroVideo.paused) heroVideo.play().catch(syncVideoControl);
-      else heroVideo.pause();
+    control.addEventListener('click', async () => {
+      if (!heroVideo.paused) {
+        heroVideo.pause();
+        return;
+      }
+      if (!heroVideo.hasAttribute('src')) heroVideo.src = heroVideo.dataset.src;
+      control.disabled = true;
+      control.setAttribute('aria-busy', 'true');
+      try {
+        await heroVideo.play();
+      } catch (e) {
+        heroVideo.removeAttribute('src');
+        heroVideo.load();
+        syncVideoControl();
+      } finally {
+        control.disabled = false;
+        control.removeAttribute('aria-busy');
+      }
     });
     heroVideo.addEventListener('play', syncVideoControl);
     heroVideo.addEventListener('pause', syncVideoControl);
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const respectMotion = () => {
       if (motion.matches) {
-        heroVideo.removeAttribute('autoplay');
         heroVideo.pause();
       }
       syncVideoControl();

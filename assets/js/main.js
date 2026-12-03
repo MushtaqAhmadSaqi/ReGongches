@@ -180,7 +180,7 @@
 
     if (backToTop) {
       backToTop.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
       });
     }
 
@@ -607,7 +607,6 @@
         const prod = window.RG.data.getProductById(pid);
         if (prod) {
           window.RG.cart.addItem(pid, 1);
-          window.RG.ui.animateFlyToCart(hsAdd);
           window.RG.ui.openDrawer('rg-minicart-drawer');
           const defaultSize = (prod.attributes && prod.attributes.size && prod.attributes.size[0]) || 'Standard';
           window.RG.ui.toast(`Added to your bag: ${prod.name} (${defaultSize}).`, { viewCart: true });
