@@ -190,7 +190,7 @@
                 <!-- Size Selector -->
                 <div class="rg-size-selector detail-margin-block-5">
                   <div class="rg-size-selector__header">
-                    <label class="detail-font-weight-2">Size: <span id="rg-selected-size-label">${escHtml(sizes[0])}</span></label>
+                    <span class="detail-font-weight-2">Size: <span id="rg-selected-size-label">${escHtml(sizes[0])}</span></span>
                     <button type="button" class="rg-btn rg-btn--outline rg-btn--sm detail-min-height-1" data-rg-open-size-guide="${escHtml(product.size_guide_type)}">
                       <svg width="14" height="14" aria-hidden="true"><use href="#icon-ruler"></use></svg>
                       Size Guide
@@ -208,9 +208,9 @@
 
                 <!-- Colour Swatches -->
                 <div class="detail-margin-block-end-2">
-                  <label class="detail-font-weight-3">
+                  <span class="detail-font-weight-3">
                     Colour: <span id="rg-selected-colour-label">${escHtml(colours[0])}</span>
-                  </label>
+                  </span>
                   <div class="detail-display-10" role="group" aria-label="Select colour">
                     ${colours.map((c, idx) => `
                       <button type="button" class="rg-btn rg-btn--sm ${idx === 0 ? 'rg-btn--secondary' : 'rg-btn--outline'}" aria-pressed="${idx === 0 ? 'true' : 'false'}" data-rg-colour-btn="${escHtml(c)}" data-rg-colour-idx="${idx}">
@@ -352,7 +352,7 @@
 
                 <h4 class="detail-font-size-21">Care Instructions</h4>
                 <ul class="detail-list-style-2">
-                  ${(product.care || ['Air outdoors in shade to refresh the natural fibers', 'Spot-clean marks with mild wool shampoo or dry clean']).map((c) => `<li>${c}</li>`).join('')}
+                  ${(product.care || ['Air outdoors in shade to refresh the natural fibers', 'Spot-clean marks with mild wool shampoo or dry clean']).map((c) => `<li>${escHtml(c)}</li>`).join('')}
                 </ul>
               </div>
 
@@ -361,13 +361,13 @@
                 <table class="shop_table cart">
                   <tbody>
                     <tr><th>Product code</th><td>${escHtml(product.sku)}</td></tr>
-                    <tr><th>Material</th><td>${materialText}</td></tr>
-                    <tr><th>Technique</th><td>${(product.specs && product.specs.technique) || product.craft_type}</td></tr>
-                    <tr><th>Dimensions</th><td>${(product.specs && product.specs.dimensions) || sizes.join(' · ')}</td></tr>
-                    ${product.specs && product.specs.weight ? `<tr><th>Weight</th><td>${product.specs.weight}</td></tr>` : ''}
-                    <tr><th>Origin</th><td>${product.district || product.region}, Gilgit-Baltistan</td></tr>
-                    ${product.specs && product.specs.lining ? `<tr><th>Lining</th><td>${product.specs.lining}</td></tr>` : ''}
-                    ${product.specs && product.specs.closure ? `<tr><th>Closure</th><td>${product.specs.closure}</td></tr>` : ''}
+                    <tr><th>Material</th><td>${escHtml(materialText)}</td></tr>
+                    <tr><th>Technique</th><td>${escHtml((product.specs && product.specs.technique) || product.craft_type)}</td></tr>
+                    <tr><th>Dimensions</th><td>${escHtml((product.specs && product.specs.dimensions) || sizes.join(' · '))}</td></tr>
+                    ${product.specs && product.specs.weight ? `<tr><th>Weight</th><td>${escHtml(product.specs.weight)}</td></tr>` : ''}
+                    <tr><th>Origin</th><td>${escHtml(product.district || product.region)}, Gilgit-Baltistan</td></tr>
+                    ${product.specs && product.specs.lining ? `<tr><th>Lining</th><td>${escHtml(product.specs.lining)}</td></tr>` : ''}
+                    ${product.specs && product.specs.closure ? `<tr><th>Closure</th><td>${escHtml(product.specs.closure)}</td></tr>` : ''}
                   </tbody>
                 </table>
               </div>
@@ -533,8 +533,8 @@
           ? `<img src="${escHtml(heroImg.src)}" alt="" width="40" height="48" class="detail-width-11">`
           : `<span class="detail-width-12">${window.RG.ui.renderMediaPlaceholder(product, 'thumb')}</span>`}
               <div>
-                <strong class="detail-font-size-38">${product.name}</strong>
-                <span class="detail-font-size-39">${product.region} · ${fmt(product.sale_price || product.price)}</span>
+                <strong class="detail-font-size-38">${escHtml(product.name)}</strong>
+                <span class="detail-font-size-39">${escHtml(product.region)} · ${fmt(product.sale_price || product.price)}</span>
               </div>
             </div>
             <button type="button" class="rg-btn rg-btn--primary rg-btn--sm" id="rg-sticky-add-btn">Add to bag · ${fmt(product.sale_price || product.price)}</button>
@@ -551,8 +551,9 @@
       const mainBox = document.getElementById('rg-gallery-main');
       const lens = document.getElementById('rg-magnifier-lens');
 
-      // Hover Magnifier Lens
-      if (mainBox && mainImg && lens) {
+      // Hover Magnifier Lens (desktop fine-pointer devices only)
+      const supportsHoverZoom = !window.matchMedia || window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (mainBox && mainImg && lens && supportsHoverZoom) {
         mainBox.addEventListener('mousemove', (e) => {
           const rect = mainBox.getBoundingClientRect();
           const x = e.clientX - rect.left;
@@ -867,7 +868,7 @@
               window.RG.cart.setGiftWrap(true);
             }
             window.RG.ui.openDrawer('rg-minicart-drawer');
-            window.RG.ui.toast(`Added to your cart: ${product.name}, ${size}. View cart`, { viewCart: true });
+            window.RG.ui.toast(`Added to your bag: ${product.name} (${size}).`, { viewCart: true });
             document.querySelectorAll('[data-rg-cart-count]').forEach((b) => {
               b.classList.add('is-bouncing');
               setTimeout(() => b.classList.remove('is-bouncing'), 400);
@@ -924,7 +925,7 @@
             const others = window.RG.data.getProducts()
               .filter((p) => p.id !== product.id)
               .slice(0, 4);
-            window.RG.render(relatedGrid, others.map((p) => window.RG.ui.renderProductCard(p)).join(''));
+            window.RG.render(relatedGrid, others.map((p) => window.RG.ui.renderProductCard(p, { headingTag: 'h3' })).join(''));
           }
 
           const recentGrid = document.getElementById('rg-recently-viewed-grid');
@@ -935,7 +936,7 @@
               headingWrap.textContent = 'Popular Picks While You Browse';
             }
             const list = recents.length ? recents.slice(0, 4) : window.RG.data.getProducts().filter((p) => p.id !== product.id).slice(4, 8);
-            window.RG.render(recentGrid, list.map((p) => window.RG.ui.renderProductCard(p)).join(''));
+            window.RG.render(recentGrid, list.map((p) => window.RG.ui.renderProductCard(p, { headingTag: 'h3' })).join(''));
           }
           if (window.RG.productVideo) {
             window.RG.productVideo.mount(document);

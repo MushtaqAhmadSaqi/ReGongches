@@ -262,6 +262,10 @@
       const carrierName = { leopards: 'Leopards Courier', tcs: 'TCS Express', pakistan_post: 'Pakistan Post' }[carrier] || 'Leopards Courier';
       document.querySelectorAll('[data-estimate]').forEach(el => { el.textContent = 'Est. delivery ' + window.RG.cart.getEstimatedDeliveryWindow(el.dataset.estimate, city); });
       const submit = document.querySelector('#rg-checkout-form [type=submit]'); if (submit) submit.disabled = !summary.count;
+      const checkoutFormEl = document.getElementById('rg-checkout-form');
+      const emptyBanner = document.getElementById('rg-checkout-empty-banner');
+      if (emptyBanner) emptyBanner.hidden = summary.count > 0;
+      if (checkoutFormEl) checkoutFormEl.hidden = summary.count === 0;
 
       const windowBanner = document.getElementById('rg-checkout-delivery-window');
       if (windowBanner) {

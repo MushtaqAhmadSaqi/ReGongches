@@ -218,6 +218,14 @@
 
 
         <p class="store-demo-note"><strong>Prototype checkout.</strong> This preview records a demo order in this browser; it does not place a real order or collect payment. Use test contact details.</p>
+        <div id="rg-checkout-empty-banner" class="rg-cart-empty rg-checkout-empty-banner" hidden="">
+          <h2>Your bag is currently empty</h2>
+          <p class="rg-text-muted">Add a piece to your bag before filling out delivery details.</p>
+          <div class="rg-flex-wrap">
+            <a href="shop.html" class="rg-btn rg-btn--primary">Explore the collection</a>
+            <a href="cart.html" class="rg-btn rg-btn--outline">Return to bag</a>
+          </div>
+        </div>
         <!-- WooCommerce Checkout Form (form.checkout.woocommerce-checkout) -->
         <form name="checkout" method="post" class="checkout woocommerce-checkout" id="rg-checkout-form" novalidate="">
           <div id="customer_details">

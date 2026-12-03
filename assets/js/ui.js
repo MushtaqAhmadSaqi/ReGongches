@@ -176,7 +176,7 @@
           el.setAttribute('role', 'status');
           window.RG.render(el, `
         <span>${escHtml(message)}</span>
-        ${options.viewCart ? '<a href="cart.html" class="rg-btn rg-btn--sm detail-background-12">View cart</a>' : ''}
+        ${options.viewCart ? '<a href="cart.html" class="rg-btn rg-btn--sm detail-background-12">View bag</a>' : ''}
         ${options.undo ? '<button type="button" class="rg-btn rg-btn--sm detail-background-12" data-rg-toast-undo>Undo</button>' : ''}
         <button type="button" class="rg-toast__close" aria-label="Dismiss notification">✕</button>
       `);
@@ -528,7 +528,7 @@
               </div>
             </div>
             <div class="detail-display-43">
-              <button type="button" class="rg-btn rg-btn--primary detail-flex-3" data-qv-add="${Number(product.id)}">Add to Cart — ${fmt(product.sale_price || product.price)}</button>
+              <button type="button" class="rg-btn rg-btn--primary detail-flex-3" data-qv-add="${Number(product.id)}">Add to bag · ${fmt(product.sale_price || product.price)}</button>
               <a href="product.html?id=${encodeURIComponent(product.id)}" class="rg-btn rg-btn--outline">Full Details &amp; Origin Card</a>
             </div>
           </div>
@@ -612,7 +612,7 @@
               window.RG.cart.addItem(product.id, 1, { size, colour });
               this.closeModal('rg-quickview-modal');
               this.openDrawer('rg-minicart-drawer');
-              this.toast(`Added to your cart: ${product.name}, ${size}. View cart`, { viewCart: true });
+              this.toast(`Added to your bag: ${product.name} (${size}).`, { viewCart: true });
             });
           }
 
@@ -812,8 +812,8 @@
             const suggested = window.RG.data.getProducts().slice(0, 3);
             window.RG.render(body, `
           <div class="detail-text-align-4">
-            <p class="detail-font-family-1">Your cart is empty, for now. Start with our most-loved pieces from Gilgit and Hunza, or explore by valley.</p>
-            <a href="shop.html" class="rg-btn rg-btn--primary rg-btn--sm">Explore the Collection</a>
+            <p class="detail-font-family-1">Your bag is currently empty. Start with our most-loved pieces from Gilgit and Hunza, or explore by valley.</p>
+            <a href="shop.html" class="rg-btn rg-btn--primary rg-btn--sm">Explore the collection</a>
           </div>
           <hr class="rg-stitch-line detail-margin-block-7">
           <h4 class="detail-font-size-54">Most-Loved Pieces</h4>
@@ -899,7 +899,7 @@
           <span>${fmt(summary.total)}</span>
         </div>
         <div class="detail-display-53">
-          <a href="cart.html" class="rg-btn rg-btn--outline">View Cart</a>
+          <a href="cart.html" class="rg-btn rg-btn--outline">View Bag</a>
           <a href="checkout.html" class="rg-btn rg-btn--primary">Checkout</a>
         </div>
       `);

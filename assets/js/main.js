@@ -617,7 +617,7 @@
           window.RG.ui.animateFlyToCart(hsAdd);
           window.RG.ui.openDrawer('rg-minicart-drawer');
           const defaultSize = (prod.attributes && prod.attributes.size && prod.attributes.size[0]) || 'Standard';
-          window.RG.ui.toast(`Added to your cart: ${prod.name}, ${defaultSize}. View cart`, { viewCart: true });
+          window.RG.ui.toast(`Added to your bag: ${prod.name} (${defaultSize}).`, { viewCart: true });
           document.querySelectorAll('[data-rg-cart-count]').forEach((b) => {
             b.classList.add('is-bouncing');
             setTimeout(() => b.classList.remove('is-bouncing'), 400);
@@ -772,7 +772,7 @@
 
   function initHomeSections() {
     const featured = document.getElementById('rg-featured-collection');
-    if (featured) window.RG.render(featured, window.RG.data.getProducts().filter(p => p.images?.length).slice(0, 4).map(p => window.RG.ui.renderProductCard(p)).join(''));
+    if (featured) window.RG.render(featured, window.RG.data.getProducts().filter(p => p.images?.length).slice(0, 4).map(p => window.RG.ui.renderProductCard(p, { headingTag: 'h3' })).join(''));
     const journal = document.getElementById('rg-home-journal-grid');
     if (journal) window.RG.render(journal, window.RG.data.getJournalPosts().slice(0, 3).map(j => window.RG.ui.renderJournalCard(j)).join(''));
   }
