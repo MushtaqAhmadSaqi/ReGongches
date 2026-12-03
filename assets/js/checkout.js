@@ -40,8 +40,8 @@
   }
 
   function getOrders() {
+    try { window.localStorage.removeItem(ORDERS_KEY); } catch (e) { }
     try {
-      window.localStorage.removeItem(ORDERS_KEY);
       const parsed = JSON.parse(window.sessionStorage.getItem(ORDERS_KEY) || '[]');
       return Array.isArray(parsed) ? parsed : [];
     } catch (e) {
@@ -51,10 +51,12 @@
 
   function saveOrder(order) {
     try {
-      window.localStorage.removeItem(ORDERS_KEY);
       const list = [order, ...getOrders()].slice(0, 20);
       window.sessionStorage.setItem(ORDERS_KEY, JSON.stringify(list));
-    } catch (e) { }
+      return true;
+    } catch (e) {
+      return false;
+    }
   }
 
   const RGCheckout = {
@@ -261,11 +263,17 @@
       const deliveryWindow = window.RG.cart.getEstimatedDeliveryWindow(carrier, city);
       const carrierName = { leopards: 'Leopards Courier', tcs: 'TCS Express', pakistan_post: 'Pakistan Post' }[carrier] || 'Leopards Courier';
       document.querySelectorAll('[data-estimate]').forEach(el => { el.textContent = 'Est. delivery ' + window.RG.cart.getEstimatedDeliveryWindow(el.dataset.estimate, city); });
-      const submit = document.querySelector('#rg-checkout-form [type=submit]'); if (submit) submit.disabled = !summary.count;
+      const submit = document.querySelector('#rg-checkout-form [type=submit]');
+      if (submit) submit.disabled = this._submitting || !summary.count;
       const checkoutFormEl = document.getElementById('rg-checkout-form');
       const emptyBanner = document.getElementById('rg-checkout-empty-banner');
       if (emptyBanner) emptyBanner.hidden = summary.count > 0;
       if (checkoutFormEl) checkoutFormEl.hidden = summary.count === 0;
+      const checkoutTotal = document.getElementById('rg-checkout-quick-total');
+      if (checkoutTotal) {
+        checkoutTotal.hidden = summary.count === 0;
+        checkoutTotal.querySelector('strong').textContent = fmt(summary.total);
+      }
 
       const windowBanner = document.getElementById('rg-checkout-delivery-window');
       if (windowBanner) {
@@ -441,7 +449,7 @@
           }
           if (firstInvalid && typeof firstInvalid.focus === 'function') {
             if (typeof firstInvalid.scrollIntoView === 'function') {
-              firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              firstInvalid.scrollIntoView({ block: 'center' });
             }
             firstInvalid.focus({ preventScroll: true });
           }
@@ -456,7 +464,10 @@
 
         this._submitting = true;
         const submitBtn = document.getElementById('place_order');
-        if (submitBtn) submitBtn.disabled = true;
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.setAttribute('aria-busy', 'true');
+        }
 
         const orderNumber = 'RG-' + Math.floor(100000 + Math.random() * 900000);
         const order = {
@@ -473,7 +484,19 @@
           summary
         };
 
-        saveOrder(order);
+        if (!saveOrder(order)) {
+          this._submitting = false;
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.removeAttribute('aria-busy');
+          }
+          if (summaryBox) {
+            summaryBox.textContent = 'Your browser could not save the demo receipt. Your bag is still here. Allow session storage and try again.';
+            summaryBox.hidden = false;
+            summaryBox.focus();
+          }
+          return;
+        }
         window.RG.cart.clear();
         window.location.href = `order-confirmation.html?order=${orderNumber}`;
       });
@@ -487,7 +510,6 @@
       const params = new URLSearchParams(window.location.search);
       const ordId = params.get('order');
       const fmt = window.RG.data.formatPKR;
-      const cfg = window.RG.data.getConfig();
 
       let order = ordId ? orders.find((o) => o.orderNumber === ordId) : orders[0];
       let isSampleOrder = false;
@@ -539,35 +561,6 @@
         jazzcash: 'JazzCash Mobile Wallet'
       };
       const payLabel = payLabels[payMethod] || payMethod.toUpperCase();
-      const supportPhone = escHtml(cfg.supportPhone || '+92 340 8500976');
-      const supportEmail = escHtml(cfg.supportEmail || 'care@regongches.store');
-
-      let paymentInstructionsHtml = '';
-      if (payMethod === 'bacs') {
-        paymentInstructionsHtml = `
-            <div class="rg-checkout-card rg-mb-6" id="rg-payment-instructions">
-              <h2 class="rg-mb-4">Raast / Bank Transfer (IBFT) Next Steps</h2>
-              <p>This static storefront prototype records your summary locally without taking a live payment. To arrange an actual Raast or IBFT transfer for Order <strong>${escHtml(order.orderNumber)}</strong> (${fmt(order.summary.total)}), quote this reference when messaging <strong>${supportPhone}</strong> on WhatsApp or writing to <strong>${supportEmail}</strong> for verified account details.</p>
-            </div>
-          `;
-      } else if (payMethod === 'easypaisa' || payMethod === 'jazzcash') {
-        paymentInstructionsHtml = `
-            <div class="rg-checkout-card rg-mb-6" id="rg-payment-instructions">
-              <h2 class="rg-mb-4">${escHtml(payLabel)} Next Steps</h2>
-              <p>No automated wallet debit occurred in this prototype checkout. Quote reference <strong>${escHtml(order.orderNumber)}</strong> (${fmt(order.summary.total)}) via WhatsApp at <strong>${supportPhone}</strong> to confirm transfer details before sending funds.</p>
-            </div>
-          `;
-      } else {
-        paymentInstructionsHtml = `
-            <div class="rg-checkout-card rg-mb-6" id="rg-payment-instructions">
-              <h2 class="rg-mb-4">Cash on Delivery (COD) Summary</h2>
-              <p>No advance online charge was taken. In live dispatch, ${fmt(order.summary.total)} is payable in cash to ${escHtml(courierLabel)} upon parcel arrival in ${escHtml(order.customer.city)}.</p>
-            </div>
-          `;
-      }
-
-      const waMsg = encodeURIComponent(`Assalam-o-Alaikum ReGongches! Order ref ${order.orderNumber} (${fmt(order.summary.total)}, ${payLabel}, ${courierLabel}) for ${order.customer.name} in ${order.customer.city}.`);
-
       window.RG.render(box, `
         <div class="woocommerce-message">
           <span><strong>${isSampleOrder ? `Sample Prototype Order ${escHtml(order.orderNumber)}.` : `Thank you, ${firstName}. Prototype order ${escHtml(order.orderNumber)} is recorded locally.`}</strong> No live charge or courier dispatch was triggered.</span>
@@ -578,10 +571,8 @@
           <div><span class="rg-text-sm">Order Number</span><br><strong class="rg-tabular">${escHtml(order.orderNumber)}</strong></div>
           <div><span class="rg-text-sm">Date &amp; Status</span><br><strong class="rg-tabular">${escHtml(order.date)}</strong><br><span class="rg-text-sm">${escHtml(order.status || 'Demo Order Recorded')}</span></div>
           <div><span class="rg-text-sm">Destination &amp; Courier</span><br><strong>${escHtml(order.customer.city)}, ${escHtml(order.customer.province)}</strong><br><span class="rg-text-sm">${escHtml(courierLabel)}${order.summary && order.summary.estimatedDelivery ? ` · Est. ${escHtml(order.summary.estimatedDelivery)}` : ''}</span></div>
-          <div><span class="rg-text-sm">Payment &amp; Total</span><br><strong class="rg-tabular">${escHtml(payLabel)} · ${fmt(order.summary.total)}</strong></div>
+          <div><span class="rg-text-sm">Demo payment method &amp; total</span><br><strong class="rg-tabular">${escHtml(payLabel)} · ${fmt(order.summary.total)}</strong></div>
         </div>
-
-        ${paymentInstructionsHtml}
 
         <div class="rg-checkout-card rg-mb-6">
           <h2 class="rg-mb-4">Items &amp; Origin Summary</h2>
@@ -596,11 +587,8 @@
         </div>
 
         <div class="no-print rg-flex-wrap">
-          <a href="https://wa.me/${encodeURIComponent(cfg.whatsappNumber)}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="rg-btn rg-btn--primary">
-            Share Order via WhatsApp
-          </a>
-          <a href="account.html" class="rg-btn rg-btn--secondary">Track Order in My Account</a>
-          <a href="shop.html" class="rg-btn rg-btn--outline">Continue Shopping</a>
+          <a href="shop.html" class="rg-btn rg-btn--primary">Continue Shopping</a>
+          <a href="account.html" class="rg-btn rg-btn--outline">View Session Orders</a>
         </div>
       `);
     },

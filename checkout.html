@@ -203,7 +203,6 @@
         <div class="rg-checkout-intro">
           <div>
             <h1>Guest checkout</h1>
-            <p>Choose your courier and payment method.</p><a class="checkout-back" href="cart.html">Edit your bag</a>
           </div>
         </div>
 
@@ -227,12 +226,15 @@
           </div>
         </div>
         <!-- WooCommerce Checkout Form (form.checkout.woocommerce-checkout) -->
-        <form name="checkout" method="post" class="checkout woocommerce-checkout" id="rg-checkout-form" novalidate="">
+        <a class="rg-checkout-quick-total" id="rg-checkout-quick-total" href="#order_review" hidden>
+          <span>Review order total</span><strong class="rg-tabular"></strong>
+        </a>
+        <form name="checkout" method="post" class="checkout woocommerce-checkout" id="rg-checkout-form" novalidate="" hidden>
           <div id="customer_details">
             <div class="woocommerce-billing-fields rg-checkout-card">
               <div class="rg-section-heading">
                 <h2>Contact &amp; delivery details</h2>
-                <p>Fields marked <span class="rg-required">*</span> are required for courier dispatch.</p>
+                <p>Use test details. Fields marked <span class="rg-required">*</span> are required.</p>
               </div>
 
               <div class="rg-form-row">
@@ -256,7 +258,7 @@
                   <label for="billing_email">Email address <span class="rg-optional-text">(Optional)</span></label>
                   <input type="email" name="billing_email" id="billing_email" autocomplete="email"
                     placeholder="you@example.com">
-                  <span class="rg-field-helper">For your digital order receipt.</span>
+                  <span class="rg-field-helper">Optional test email. The receipt appears in this browser.</span>
                   <span class="rg-field-error" id="rg-email-error" aria-live="polite"></span>
                 </div>
               </div>
@@ -339,7 +341,7 @@
             </div>
           </div>
 
-          <div id="order_review" class="woocommerce-checkout-review-order rg-checkout-card rg-checkout-summary-card">
+          <div id="order_review" class="woocommerce-checkout-review-order rg-checkout-card rg-checkout-summary-card" tabindex="-1">
             <div class="rg-section-heading">
               <h2>Review &amp; payment</h2>
               <p>Check your items and choose a payment option.</p>

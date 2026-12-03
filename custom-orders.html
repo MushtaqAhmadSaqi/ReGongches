@@ -160,7 +160,8 @@
         <span><strong>Lead-Time &amp; Payment Notice:</strong> Custom embroidered dresses, groom sherwanis, and custom-measured waistcoats require <strong>2 to 4 weeks</strong> of artisan preparation and a 50% advance payment after measurement confirmation.</span>
       </div>
 
-      <form data-rg-demo-form="Custom garment request received. Our master tailor will message you on WhatsApp to confirm measurements." class="rg-card-panel rg-stack-md">
+      <form data-rg-message-form="Made-to-order enquiry" method="post" class="rg-card-panel rg-stack-md">
+          <p class="rg-inquiry-note">Prepare a WhatsApp draft with these details. You can review it in WhatsApp before sending.</p>
         <div class="rg-custom-form-grid-3">
           <div class="rg-form-row">
             <label for="co_garment_type">Garment Type <span class="required">*</span></label>
@@ -197,25 +198,15 @@
           <div class="rg-form-row"><label for="co_whatsapp">Your WhatsApp Number (03XX-XXXXXXX) <span class="required">*</span></label><input id="co_whatsapp" name="whatsapp" type="tel" required="" placeholder="0300-1234567"></div>
         </div>
 
-        <button type="submit" class="rg-btn rg-btn--primary rg-quiz-submit">Submit Custom Measurement Request</button>
+        <button type="submit" disabled class="rg-btn rg-btn--primary rg-quiz-submit">Prepare message</button>
+        <div class="rg-inquiry-note">
+          <p data-rg-message-status role="status"></p>
+          <a data-rg-message-link class="rg-btn rg-btn--outline" target="_blank" rel="noopener noreferrer" hidden>Open WhatsApp draft</a>
+        </div>
       </form>
     </div>
   </section>
 
-  <!-- NEWSLETTER: LETTERS FROM THE NORTH -->
-  <section class="rg-section rg-newsletter-section" id="rg-newsletter-block">
-    <div class="rg-container">
-      <div class="rg-newsletter-inner">
-        <h2>Letters from the North</h2>
-        <p>New seasonal loom drops, artisan dispatches, and wool care notes sent twice a month.</p>
-        <form class="rg-newsletter-form">
-          <input type="email" required="" placeholder="Enter your email address" aria-label="Email for Letters from the North" autocomplete="email">
-          <button type="submit" class="rg-btn rg-btn--primary">Subscribe</button>
-        </form>
-        
-      </div>
-    </div>
-  </section>
 </main>
 <dialog class="rg-search-overlay" id="rg-search-overlay" aria-label="Search ReGongches Store" closedby="any">
     <div class="rg-container">

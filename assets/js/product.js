@@ -162,6 +162,12 @@
 
       window.RG.render(container, `
         <div class="rg-single-product-grid">
+          <header class="rg-product-heading">
+            <h1 itemprop="name" class="product_title entry-title">${escHtml(product.name)}</h1>
+            <p class="price detail-font-size-12">
+              ${product.sale_price && product.sale_price < product.regular_price ? `<span class="detail-font-size-13">${fmt(product.sale_price)}</span> <del class="detail-font-size-14">${fmt(product.regular_price)}</del>` : `<span class="woocommerce-Price-amount amount detail-font-size-13">${fmt(unitPrice)}</span>`}
+            </p>
+          </header>
           <!-- Gallery Column (.woocommerce-product-gallery) -->
           <div class="woocommerce-product-gallery">
             ${mainGalleryHtml}
@@ -171,15 +177,6 @@
 
           <!-- Summary Column (.summary.entry-summary) -->
           <div class="summary entry-summary">
-            <h1 itemprop="name" class="product_title entry-title detail-margin-block-end-4">${escHtml(product.name)}</h1>
-
-            <!-- Price Display -->
-            <div class="detail-margin-block-end-5">
-              <p class="price detail-font-size-12">
-                ${product.sale_price && product.sale_price < product.regular_price ? `<span class="detail-font-size-13">${fmt(product.sale_price)}</span> <del class="detail-font-size-14">${fmt(product.regular_price)}</del>` : `<span class="woocommerce-Price-amount amount detail-font-size-13">${fmt(unitPrice)}</span>`}
-              </p>
-            </div>
-
             <!-- Crisp Short Description -->
             <div class="woocommerce-product-details__short-description detail-margin-block-end-6">
               <p class="detail-font-size-15">${escHtml(product.short_description)}</p>

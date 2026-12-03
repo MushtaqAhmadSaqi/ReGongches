@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Contact Customer Care &amp; WhatsApp Concierge — ReGongches</title>
-  <meta name="description" content="Reach ReGongches via WhatsApp, email, or inquiry form for sizing help and order tracking.">
+  <meta name="description" content="Reach ReGongches via WhatsApp or email for sizing and product enquiries.">
   <meta property="og:title" content="Contact Customer Care &amp; WhatsApp Concierge — ReGongches">
   <meta property="og:description" content="Reach ReGongches via WhatsApp, email, or inquiry form for sizing help and order tracking.">
   <meta property="og:type" content="website">
@@ -157,13 +157,18 @@
     <div class="rg-container">
       <h1 class="rg-mb-6">Contact ReGongches</h1>
       <div class="rg-grid rg-grid--2">
-        <form data-rg-demo-form="Thank you. Your message has been received by ReGongches support." class="rg-card-panel rg-stack-md">
+        <form data-rg-message-form="Customer enquiry" method="post" class="rg-card-panel rg-stack-md">
           <h2>Send an Inquiry</h2>
+          <p class="rg-inquiry-note">Prepare a WhatsApp draft with these details. You can review it in WhatsApp before sending.</p>
           <div class="rg-form-row"><label for="contact_name">Your Name <span class="required">*</span></label><input id="contact_name" name="contact_name" type="text" required="" placeholder="Full Name"></div>
           <div class="rg-form-row"><label for="contact_channel">Email or WhatsApp Number <span class="required">*</span></label><input id="contact_channel" name="contact_channel" type="text" required="" placeholder="0300-1234567 or email"></div>
           <div class="rg-form-row"><label for="contact_topic">Topic (Optional)</label><select id="contact_topic" name="contact_topic"><option>Size &amp; Measurement Advice</option><option>Order Tracking</option><option>Custom / Wedding Order</option><option>Artisan Onboarding</option></select></div>
           <div class="rg-form-row"><label for="contact_message">Message <span class="required">*</span></label><textarea id="contact_message" name="contact_message" rows="4" required="" placeholder="How can we help you?"></textarea></div>
-          <button type="submit" class="rg-btn rg-btn--primary">Send Message</button>
+          <button type="submit" disabled class="rg-btn rg-btn--primary">Prepare message</button>
+          <div class="rg-inquiry-note">
+            <p data-rg-message-status role="status"></p>
+            <a data-rg-message-link class="rg-btn rg-btn--outline" target="_blank" rel="noopener noreferrer" hidden>Open WhatsApp draft</a>
+          </div>
         </form>
 
         <div class="rg-stack-md">
@@ -186,10 +191,10 @@
       <div class="rg-grid rg-grid--2">
         <div class="rg-card-panel">
           <h2>Track Your Order</h2>
-          <p class="rg-text-sm rg-mb-4">Enter your order number to view the latest delivery update.</p>
+          <p class="rg-text-sm rg-mb-4">Look up a demo receipt recorded in this browser session.</p>
           <form id="rg-contact-track-form" class="rg-mb-4">
             <label for="rg-contact-track-id" class="screen-reader-text">Order ID</label>
-            <input type="text" id="rg-contact-track-id" name="track_id" value="RG-2026-0104" placeholder="RG-2026-0104" required="">
+            <input type="text" id="rg-contact-track-id" name="track_id" placeholder="Demo order number" required="">
             <button type="submit" class="rg-btn rg-btn--primary rg-btn--sm">Lookup</button>
           </form>
           <div id="rg-contact-track-output" hidden=""></div>
@@ -213,20 +218,6 @@
     </div>
   </section>
 
-  <!-- NEWSLETTER: LETTERS FROM THE NORTH -->
-  <section class="rg-section rg-newsletter-section" id="rg-newsletter-block">
-    <div class="rg-container">
-      <div class="rg-newsletter-inner">
-        <h2>Letters from the North</h2>
-        <p>New seasonal loom drops, artisan dispatches, and wool care notes sent twice a month.</p>
-        <form class="rg-newsletter-form">
-          <input type="email" required="" placeholder="Enter your email address" aria-label="Email for Letters from the North" autocomplete="email">
-          <button type="submit" class="rg-btn rg-btn--primary">Subscribe</button>
-        </form>
-        
-      </div>
-    </div>
-  </section>
 </main>
 <dialog class="rg-search-overlay" id="rg-search-overlay" aria-label="Search ReGongches Store" closedby="any">
     <div class="rg-container">

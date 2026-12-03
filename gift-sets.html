@@ -296,8 +296,9 @@
               welcome sets? Share your estimated quantity and timeline.</p>
           </div>
           <form
-            data-rg-demo-form="Institutional quote request received. Our gifting coordinator will reply within 24 hours."
+            data-rg-message-form="Institutional gifting enquiry" method="post"
             class="rg-inst-grid">
+          <p class="rg-inquiry-note">Prepare a WhatsApp draft with these details. You can review it in WhatsApp before sending.</p>
             <div class="rg-form-row"><label for="inst_org">Organisation / University <span
                   class="required">*</span></label><input id="inst_org" name="inst_org" type="text" required=""
                 placeholder="e.g. COMSATS University / Serena Hotels"></div>
@@ -311,28 +312,17 @@
                 id="inst_budget" name="inst_budget" type="text" placeholder="e.g. PKR 4,500 – 8,000"></div>
             <div class="rg-form-row"><label for="inst_date">Required Delivery Date <span
                   class="required">*</span></label><input id="inst_date" name="inst_date" type="date" required=""></div>
-            <div class="rg-form-row rg-inst-submit"><button type="submit"
-                class="rg-btn rg-btn--secondary rg-w-full">Request Institutional Quote</button></div>
+            <div class="rg-form-row rg-inst-submit"><button type="submit" disabled
+                class="rg-btn rg-btn--secondary rg-w-full">Prepare message</button></div>
+            <div class="rg-inquiry-note">
+              <p data-rg-message-status role="status"></p>
+              <a data-rg-message-link class="rg-btn rg-btn--outline" target="_blank" rel="noopener noreferrer" hidden>Open WhatsApp draft</a>
+            </div>
           </form>
         </div>
       </div>
     </section>
 
-    <!-- NEWSLETTER: LETTERS FROM THE NORTH -->
-    <section class="rg-section rg-newsletter-section" id="rg-newsletter-block">
-      <div class="rg-container">
-        <div class="rg-newsletter-inner">
-          <h2>Letters from the North</h2>
-          <p>New seasonal loom drops, artisan dispatches, and wool care notes sent twice a month.</p>
-          <form class="rg-newsletter-form">
-            <input type="email" required="" placeholder="Enter your email address"
-              aria-label="Email for Letters from the North" autocomplete="email">
-            <button type="submit" class="rg-btn rg-btn--primary">Subscribe</button>
-          </form>
-
-        </div>
-      </div>
-    </section>
   </main>
   <dialog class="rg-search-overlay" id="rg-search-overlay" aria-label="Search ReGongches Store" closedby="any">
     <div class="rg-container">

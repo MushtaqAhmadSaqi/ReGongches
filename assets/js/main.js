@@ -756,14 +756,6 @@
     document.addEventListener('submit', (e) => {
       const form = e.target;
       if (!(form instanceof HTMLFormElement)) return;
-      if (form.matches('.rg-newsletter-form')) {
-        e.preventDefault();
-        if (window.RG && window.RG.ui && typeof window.RG.ui.toast === 'function') {
-          window.RG.ui.toast("You're in. Your first letter arrives with our next collection.");
-        }
-        form.reset();
-        return;
-      }
       if (form.matches('#rg-filter-form, .woocommerce-cart-form, #rg-single-product-form, #rg-search-page-form')) {
         e.preventDefault();
       }
@@ -1115,12 +1107,29 @@
       });
     }
 
-    document.querySelectorAll('[data-rg-demo-form]').forEach((form) => {
+    document.querySelectorAll('[data-rg-message-form]').forEach((form) => {
+      const number = String(window.RG.data.getConfig().whatsappNumber || '');
+      if (!/^\d{8,15}$/.test(number)) return;
+      const link = form.querySelector('[data-rg-message-link]');
+      const status = form.querySelector('[data-rg-message-status]');
+      form.querySelector('[type="submit"]').disabled = false;
+
+      form.addEventListener('input', () => {
+        link.hidden = true;
+        link.removeAttribute('href');
+        status.textContent = '';
+      });
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        const msg = form.getAttribute('data-rg-demo-form') || 'Submitted successfully.';
-        window.RG.ui.toast(msg);
-        form.reset();
+        const details = Array.from(new FormData(form), ([name, value]) => {
+          const label = form.elements.namedItem(name)?.labels?.[0]?.textContent.replace(/\s*\*\s*$/, '').trim();
+          const text = String(value).trim().slice(0, 750);
+          return label && text ? `${label}: ${text}` : '';
+        }).filter(Boolean);
+        link.href = `https://wa.me/${number}?text=${encodeURIComponent([form.dataset.rgMessageForm, ...details].join('\n'))}`;
+        link.hidden = false;
+        status.textContent = 'Draft ready. Open WhatsApp to review and send it.';
+        link.focus();
       });
     });
   }

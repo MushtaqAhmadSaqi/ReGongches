@@ -87,7 +87,7 @@
         if (user && typeof user.name === 'string' && user.name.trim()) {
           const safeName = user.name.trim().slice(0, 80);
           const greeting = document.getElementById('rg-account-greeting');
-          if (greeting) greeting.textContent = `Welcome back, ${safeName}. Ready to track your orders and rewards.`;
+          if (greeting) greeting.textContent = `Welcome back, ${safeName}. View receipts from this browser session.`;
           const nameInput = document.getElementById('demo_name');
           if (nameInput && !nameInput.value) nameInput.value = safeName;
         }
@@ -137,7 +137,7 @@
           window.sessionStorage.setItem(USER_KEY, JSON.stringify({ name }));
         } catch (err) { }
         const greeting = document.getElementById('rg-account-greeting');
-        if (greeting) greeting.textContent = `Welcome back, ${name}. Ready to track your orders and rewards.`;
+        if (greeting) greeting.textContent = `Welcome, ${name}. This is a browser-session preview.`;
         window.RG.ui.toast(`Signed in as ${name}.`);
       });
     },
