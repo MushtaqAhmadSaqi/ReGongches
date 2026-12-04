@@ -51,6 +51,13 @@
   }
 
   const RGUI = {
+    getCardLifestyleImage(product, image) {
+      if (!image) return null;
+      const normalize = value => String(value || '').trim().toLowerCase();
+      return product.images?.find(item => item.role === 'lifestyle' && item.src &&
+        normalize(item.colour) === normalize(image.colour)) || null;
+    },
+
     renderMediaPlaceholder(product, variant = 'card') {
       const name = product && product.name ? escHtml(product.name) : 'Heritage Piece';
       const region = product && product.region ? escHtml(product.region) : 'Gilgit-Baltistan';
@@ -73,7 +80,8 @@
         const id = encodeURIComponent(product.id);
         const href = 'product.html?id=' + id;
         const name = escHtml(product.name);
-        const image = product.images?.find(item => item.src);
+        const image = product.images?.find(item => item.src && item.role !== 'lifestyle');
+        const lifestyle = this.getCardLifestyleImage(product, image);
         const isConcept = product.availability === 'concept';
         const region = isConcept && product.region === 'Mixed' ? 'Multiple valleys' : product.region;
         const imageSet = image?.card_src && Number(image.image_width) > 384
@@ -85,17 +93,17 @@
         const colours = (product.attributes?.colour || []).slice(0, 4);
         const swatches = colours.map(colour => {
           const label = String(colour).replace(/\s*\(#[a-f\d]{6}\)/i, '');
-          const match = product.images?.find(item => item.colour?.toLowerCase() === label.toLowerCase());
+          const match = product.images?.find(item => item.role !== 'lifestyle' && item.colour?.toLowerCase() === label.toLowerCase());
           const shade = label.toLowerCase().replace(/[^a-z0-9]+/g, '-');
           const isPrimary = Boolean(match && image && match.src === image.src);
           return match
-          ? `<button type="button" class="cloth-swatch${isPrimary ? ' is-selected' : ''}" data-shade="${shade}" data-rg-card-swatch="${escHtml(match.src)}" data-rg-card-alt="${escHtml(match.alt || product.name)}" aria-pressed="${isPrimary ? 'true' : 'false'}" aria-label="Preview ${escHtml(label)}" title="${escHtml(label)}"></button>`
+          ? `<button type="button" class="cloth-swatch${isPrimary ? ' is-selected' : ''}" data-shade="${shade}" data-rg-card-swatch="${escHtml(match.src)}" data-rg-card-colour="${escHtml(match.colour || '')}" data-rg-card-alt="${escHtml(match.alt || product.name)}" aria-pressed="${isPrimary ? 'true' : 'false'}" aria-label="Preview ${escHtml(label)}" title="${escHtml(label)}"></button>`
           : `<span class="cloth-swatch sample" data-shade="${shade}" title="${escHtml(label)} (colour swatch reference)"><span class="screen-reader-text">${escHtml(label)}</span></span>`;
       }).join('');
     return `<!-- WP PARTIAL: template-parts/content-product-card.php -->
         <li class="product type-product" data-product-id="${id}">
           <div class="piece-media">
-            <a href="${href}" class="woocommerce-LoopProduct-link">${image ? `<img class="rg-product-card__img-primary" width="640" height="800" loading="lazy" decoding="async" ${opts.lowPriority ? 'fetchpriority="low"' : ''} src="${escHtml(image.card_src || image.src)}" ${imageSet} alt="${escHtml(image.alt || product.name)}">` : this.renderMediaPlaceholder(product)}</a>
+            <a href="${href}" class="woocommerce-LoopProduct-link">${image ? `<img class="rg-product-card__img-primary" width="640" height="800" loading="lazy" decoding="async" ${opts.lowPriority ? 'fetchpriority="low"' : ''} src="${escHtml(image.card_src || image.src)}" ${imageSet} alt="${escHtml(image.alt || product.name)}">` : this.renderMediaPlaceholder(product)}${lifestyle ? `<img class="rg-product-card__img-secondary" width="640" height="800" loading="lazy" decoding="async" fetchpriority="low" src="${escHtml(lifestyle.card_src || lifestyle.src)}" alt="" aria-hidden="true">` : ''}</a>
             <button class="save-piece" data-rg-wishlist-toggle="${id}" type="button" aria-label="Save ${name}" aria-pressed="${saved}"><svg width="19" height="19" aria-hidden="true"><use href="#icon-heart"></use></svg></button>
           </div>
           <div class="piece-copy"><a class="piece-origin" href="region.html?region=${encodeURIComponent(product.region)}">${escHtml(region)}</a>

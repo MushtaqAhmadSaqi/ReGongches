@@ -604,6 +604,15 @@
             primaryImg.removeAttribute('sizes');
             primaryImg.src = newSrc;
             if (swatch.hasAttribute('data-rg-card-alt')) primaryImg.alt = swatch.getAttribute('data-rg-card-alt');
+            const secondaryImg = card.querySelector('.rg-product-card__img-secondary');
+            if (secondaryImg) {
+              const product = window.RG.data.getProductById(Number(card.getAttribute('data-product-id')));
+              const lifestyle = product && window.RG.ui.getCardLifestyleImage(product, {
+                colour: swatch.getAttribute('data-rg-card-colour')
+              });
+              secondaryImg.hidden = !lifestyle;
+              if (lifestyle) secondaryImg.src = lifestyle.card_src || lifestyle.src;
+            }
           }
         }
         return;
@@ -1241,6 +1250,11 @@
       }
     );
   }
+
+  // A failed lifestyle image must leave the clean product photo visible.
+  document.addEventListener('error', event => {
+    if (event.target.matches?.('.rg-product-card__img-secondary')) event.target.hidden = true;
+  }, true);
 
   document.addEventListener('DOMContentLoaded', () => {
     initThemePresets();

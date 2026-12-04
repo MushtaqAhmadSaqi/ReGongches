@@ -1,0 +1,427 @@
+[
+  {
+    "id": 1,
+    "slug": "traditional-gilgiti-cap",
+    "name": "Traditional Gilgiti Cap",
+    "specs": {
+      "material": "100% pure sheep wool patti cloth, cotton inner band",
+      "technique": "Hand-loomed narrow patti strip weaving, hand rolling and steam blocking",
+      "dimensions": "Crown height approx. 11 cm; brim roll width 3.5 cm",
+      "weight": "Approx. 140 g",
+      "lining": "Breathable cotton headband lining",
+      "closure": "Fitted crown"
+    },
+    "image": {
+      "src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-hero-natural-cream.webp",
+      "card_src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-hero-natural-cream-card.webp",
+      "image_width": 896,
+      "alt": "Traditional Gilgiti Cap — Front three-quarter view (Natural Cream)",
+      "caption": "Illustrative image",
+      "colour": "Natural Cream"
+    }
+  },
+  {
+    "id": 2,
+    "slug": "hunza-embroidered-womens-cap",
+    "name": "Hunza Embroidered Women's Cap",
+    "specs": {
+      "material": "Cotton canvas base cloth, spun silk embroidery thread",
+      "technique": "Counted-thread geometric cross-stitch embroidery and hand blocking",
+      "dimensions": "Crown height approx. 8.5 cm; diameter 18 cm",
+      "weight": "Approx. 110 g",
+      "lining": "Soft cotton inner lining",
+      "closure": "Fitted round crown"
+    },
+    "image": {
+      "src": "assets/img/products/hunza-embroidered-womens-cap/hunza-embroidered-womens-cap-hero-ivory.webp",
+      "card_src": "assets/img/products/hunza-embroidered-womens-cap/hunza-embroidered-womens-cap-hero-ivory-card.webp",
+      "image_width": 896,
+      "alt": "Hunza Embroidered Women's Cap — Front three-quarter view (Ivory)",
+      "caption": "Illustrative image",
+      "colour": "Ivory"
+    }
+  },
+  {
+    "id": 3,
+    "slug": "grooms-gilgiti-cap-plume",
+    "name": "Groom's Gilgiti Cap with Plume",
+    "specs": {
+      "material": "Hand-woven sheep wool cloth, detachable synthetic plume, metal brooch pin",
+      "technique": "Patti strip weaving, steam blocking and artisan jewel attachment",
+      "dimensions": "Crown height 11 cm; plume height approx. 14 cm",
+      "weight": "Approx. 165 g (including plume ornament)",
+      "lining": "Lined cotton headband with plume holder sleeve",
+      "closure": "Fitted crown with detachable pin"
+    },
+    "image": {
+      "src": "assets/img/products/grooms-gilgiti-cap-plume/grooms-gilgiti-cap-plume-hero-cream.webp",
+      "card_src": "assets/img/products/grooms-gilgiti-cap-plume/grooms-gilgiti-cap-plume-hero-cream-card.webp",
+      "image_width": 896,
+      "alt": "Groom's Gilgiti Cap with Plume — Front three-quarter view (Cream)",
+      "caption": "Illustrative image",
+      "colour": "Cream"
+    }
+  },
+  {
+    "id": 4,
+    "slug": "balti-woollen-cap",
+    "name": "Balti Woollen Cap",
+    "specs": {
+      "material": "100% natural highland sheep wool",
+      "technique": "Hand-spun yarn, hand-loomed woollen patti, soft rolled brim",
+      "dimensions": "Crown height approx. 13 cm; relaxed rolled brim",
+      "weight": "Approx. 150 g",
+      "lining": "Self-wool rolled interior band",
+      "closure": "Fitted soft crown"
+    },
+    "image": {
+      "src": "assets/img/products/balti-woollen-cap/balti-woollen-cap-hero-oatmeal.webp",
+      "card_src": "assets/img/products/balti-woollen-cap/balti-woollen-cap-hero-oatmeal-card.webp",
+      "image_width": 896,
+      "alt": "Balti Woollen Cap — Front three-quarter view (Oatmeal)",
+      "caption": "Illustrative image",
+      "colour": "Oatmeal"
+    }
+  },
+  {
+    "id": 5,
+    "slug": "childrens-gilgiti-cap",
+    "name": "Children's Gilgiti Cap",
+    "specs": {
+      "material": "Extra-soft selected lamb's wool, smooth cotton inner lining",
+      "technique": "Fine patti hand weaving, gentle steam shaping for young wearers",
+      "dimensions": "Proportional crown height approx. 9 cm; soft rolled band",
+      "weight": "Approx. 95 g",
+      "lining": "Soft cotton sweatband to prevent itching",
+      "closure": "Fitted child crown"
+    },
+    "image": {
+      "src": "assets/img/products/childrens-gilgiti-cap/childrens-gilgiti-cap-illustration.webp",
+      "card_src": "assets/img/products/childrens-gilgiti-cap/childrens-gilgiti-cap-illustration-card.webp",
+      "image_width": 896,
+      "alt": "Children's Gilgiti Cap in Cream",
+      "caption": "AI-generated product illustration",
+      "generated": true,
+      "colour": "Cream"
+    }
+  },
+  {
+    "id": 6,
+    "slug": "embroidered-wool-shawl",
+    "name": "Embroidered Wool Shawl",
+    "specs": {
+      "material": "100% hand-loomed sheep wool, silk-thread border embroidery",
+      "technique": "Treadle-loom twill weaving, counted-thread geometric border needlework",
+      "dimensions": "100 × 220 cm (approx. 39.5 × 86.5 in)",
+      "weight": "Approx. 480 g",
+      "lining": "Unlined double-faced woven wool",
+      "closure": "Open shawl drape with hand-twisted fringed ends"
+    },
+    "image": {
+      "src": "assets/img/products/embroidered-wool-shawl/embroidered-wool-shawl-hero-charcoal-with-maroon.webp",
+      "card_src": "assets/img/products/embroidered-wool-shawl/embroidered-wool-shawl-hero-charcoal-with-maroon-card.webp",
+      "image_width": 896,
+      "alt": "Embroidered Wool Shawl — Front three-quarter view (Charcoal with maroon)",
+      "caption": "Illustrative image",
+      "colour": "Charcoal with maroon"
+    }
+  },
+  {
+    "id": 7,
+    "slug": "undyed-hand-woven-sheep-wool-shawl",
+    "name": "Undyed Hand-Woven Sheep Wool Shawl",
+    "specs": {
+      "material": "100% undyed high-altitude sheep wool",
+      "technique": "Pit-loom diamond twill weaving, washed in glacial meltwater",
+      "dimensions": "110 × 230 cm (approx. 43.3 × 90.5 in)",
+      "weight": "Approx. 540 g",
+      "lining": "Unlined pure wool blanket weave",
+      "closure": "Open drape with natural raw selvage and fringed ends"
+    },
+    "image": {
+      "src": "assets/img/products/undyed-hand-woven-sheep-wool-shawl/undyed-hand-woven-sheep-wool-shawl-hero-natural-cream.webp",
+      "card_src": "assets/img/products/undyed-hand-woven-sheep-wool-shawl/undyed-hand-woven-sheep-wool-shawl-hero-natural-cream-card.webp",
+      "image_width": 896,
+      "alt": "Undyed Hand-Woven Sheep Wool Shawl — Front three-quarter view (Natural Cream)",
+      "caption": "Illustrative image",
+      "colour": "Natural Cream"
+    }
+  },
+  {
+    "id": 8,
+    "slug": "embroidered-lightweight-stole",
+    "name": "Embroidered Lightweight Stole",
+    "specs": {
+      "material": "Fine wool blend, hand embroidery ",
+      "technique": "Fine shuttle weaving with hand-embroidered border accents and eyelash fringe",
+      "dimensions": "70 × 200 cm (approx. 27.5 × 78.5 in)",
+      "weight": "Approx. 210 g",
+      "lining": "Unlined airy drape",
+      "closure": "Open stole drape"
+    },
+    "image": {
+      "src": "assets/img/products/embroidered-lightweight-stole/embroidered-lightweight-stole-detail.webp",
+      "card_src": "assets/img/products/embroidered-lightweight-stole/embroidered-lightweight-stole-detail-card.webp",
+      "image_width": 896,
+      "alt": "Embroidered Lightweight Stole — Ivory fine wool-blend stole with floral border embroidery",
+      "caption": "Illustrative image",
+      "colour": "Ivory"
+    }
+  },
+  {
+    "id": 9,
+    "slug": "hand-woven-wool-muffler",
+    "name": "Hand-Woven Wool Muffler",
+    "specs": {
+      "material": "100% hand-spun sheep wool",
+      "technique": "Narrow-width wooden shuttle loom weaving, hand-twisted knotted fringe",
+      "dimensions": "30 × 180 cm (approx. 11.8 × 70.8 in)",
+      "weight": "Approx. 175 g",
+      "lining": "Unlined double-face weave",
+      "closure": "Open muffler with fringe"
+    },
+    "image": {
+      "src": "assets/img/products/hand-woven-wool-muffler/hand-woven-wool-muffler-detail.webp",
+      "card_src": "assets/img/products/hand-woven-wool-muffler/hand-woven-wool-muffler-detail-card.webp",
+      "image_width": 896,
+      "alt": "Hand-Woven Wool Muffler — Charcoal and rust herringbone sheep wool muffler with knotted fringe",
+      "caption": "Illustrative image",
+      "colour": "Charcoal"
+    }
+  },
+  {
+    "id": 10,
+    "slug": "traditional-mens-waistcoat",
+    "name": "Traditional Men's Waistcoat",
+    "specs": {
+      "material": "Hand-woven sheep wool pattu outer, premium satin inner lining",
+      "technique": "Loomed pattu strip assembly, bespoke tailored canvassing and hand buttonholing",
+      "dimensions": "Chest 38–46 in; body length 27–30.5 in",
+      "weight": "Approx. 520 g",
+      "lining": "Full smooth satin lining with two interior welt pockets",
+      "closure": "Front button closure with handcrafted fabric/metal buttons"
+    },
+    "image": {
+      "src": "assets/img/products/traditional-mens-waistcoat/traditional-mens-waistcoat-hero-charcoal.webp",
+      "card_src": "assets/img/products/traditional-mens-waistcoat/traditional-mens-waistcoat-hero-charcoal-card.webp",
+      "image_width": 896,
+      "alt": "Traditional Men's Waistcoat — Front three-quarter view (Charcoal)",
+      "caption": "Illustrative image",
+      "colour": "Charcoal"
+    }
+  },
+  {
+    "id": 11,
+    "slug": "embroidered-womens-waistcoat",
+    "name": "Embroidered Women's Waistcoat",
+    "specs": {
+      "material": "Hand-loomed wool base cloth, silk-thread embroidery, satin lining",
+      "technique": "Counted-thread geometric front panel embroidery, bespoke tailored assembly",
+      "dimensions": "Bust 34–42 in; body length 24–26 in",
+      "weight": "Approx. 440 g",
+      "lining": "Full smooth inner lining",
+      "closure": "Front hook-and-eye closure with decorative piping"
+    },
+    "image": {
+      "src": "assets/img/products/embroidered-womens-waistcoat/embroidered-womens-waistcoat-hero-black.webp",
+      "card_src": "assets/img/products/embroidered-womens-waistcoat/embroidered-womens-waistcoat-hero-black-card.webp",
+      "image_width": 896,
+      "alt": "Embroidered Women's Waistcoat — Front three-quarter view (Black)",
+      "caption": "Illustrative image",
+      "colour": "Black"
+    }
+  },
+  {
+    "id": 12,
+    "slug": "woollen-chogha",
+    "name": "Woollen Chogha (Long Coat)",
+    "specs": {
+      "material": "100% hand-woven wool pattu ",
+      "technique": "Narrow-loom patti strip weaving, tailor-canvassed construction and hand-braided trim",
+      "dimensions": "Custom length approx. 48–52 in; chest tailored to order",
+      "weight": "Approx. 1,450 g",
+      "lining": "Half-lined upper body in premium breathable satin",
+      "closure": "Open front with traditional braided loop and horn/metal toggle"
+    },
+    "image": {
+      "src": "assets/img/products/woollen-chogha/woollen-chogha-hero-cream.webp",
+      "card_src": "assets/img/products/woollen-chogha/woollen-chogha-hero-cream-card.webp",
+      "image_width": 896,
+      "alt": "Woollen Chogha (Long Coat) — Front three-quarter view (Cream)",
+      "caption": "Illustrative image",
+      "colour": "Cream"
+    }
+  },
+  {
+    "id": 13,
+    "slug": "hand-woven-wool-jacket",
+    "name": "Hand-Woven Wool Jacket",
+    "specs": {
+      "material": "Hand-woven highland sheep wool, 100% cotton drill lining",
+      "technique": "Twill loom weaving, structured outerwear tailoring and horn buttoning",
+      "dimensions": "Chest 38–46 in; body length 28–31 in",
+      "weight": "Approx. 850 g",
+      "lining": "Full breathable cotton body lining with satin sleeve lining",
+      "closure": "Front button closure with structured notch collar"
+    },
+    "image": {
+      "src": "assets/img/products/hand-woven-wool-jacket/hand-woven-wool-jacket-detail.webp",
+      "card_src": "assets/img/products/hand-woven-wool-jacket/hand-woven-wool-jacket-detail-card.webp",
+      "image_width": 896,
+      "alt": "Hand-Woven Wool Jacket — Tailored Skardu herringbone wool jacket with horn button",
+      "caption": "Illustrative image",
+      "colour": "Slate"
+    }
+  },
+  {
+    "id": 14,
+    "slug": "hunza-embroidered-dress",
+    "name": "Hunza Embroidered Dress",
+    "specs": {
+      "material": "Cotton/wool blend base cloth, pure silk embroidery thread",
+      "technique": "Counted-thread geometric cross-stitch yoke, sleeve and hem needlework",
+      "dimensions": "Custom length approx. 42–46 in; tailored to bust and shoulder",
+      "weight": "Approx. 620 g",
+      "lining": "Lined neckline and yoke; unlined breathable lower body",
+      "closure": "Concealed side zipper and back neckline button"
+    },
+    "image": {
+      "src": "assets/img/products/hunza-embroidered-dress/hunza-embroidered-dress-hero-black-with-multicolour.webp",
+      "card_src": "assets/img/products/hunza-embroidered-dress/hunza-embroidered-dress-hero-black-with-multicolour-card.webp",
+      "image_width": 896,
+      "alt": "Hunza Embroidered Dress — Front three-quarter view (Black with multicolour)",
+      "caption": "Illustrative image",
+      "colour": "Black with multicolour"
+    }
+  },
+  {
+    "id": 15,
+    "slug": "embroidered-womens-kameez",
+    "name": "Embroidered Women's Kameez",
+    "specs": {
+      "material": "100% fine cotton lawn base, spun silk embroidery thread",
+      "technique": "Hand-embroidered neckline placket and sleeve cuffs, tailored seams",
+      "dimensions": "Bust 34–44 in; kameez length 41–44 in",
+      "weight": "Approx. 280 g",
+      "lining": "Lined neckline placket; unlined breathable body",
+      "closure": "Slip-on with front keyhole neck and button"
+    },
+    "image": {
+      "src": "assets/img/products/embroidered-womens-kameez/embroidered-womens-kameez-illustration.webp",
+      "card_src": "assets/img/products/embroidered-womens-kameez/embroidered-womens-kameez-illustration-card.webp",
+      "image_width": 896,
+      "alt": "Embroidered Women's Kameez in Ivory",
+      "caption": "AI-generated product illustration",
+      "generated": true,
+      "colour": "Ivory"
+    }
+  },
+  {
+    "id": 16,
+    "slug": "bridal-ceremonial-ensemble",
+    "name": "Bridal Ceremonial Ensemble",
+    "specs": {
+      "material": "Hand-loomed silk/wool dress, embroidered pillbox cap and matching bordered shawl",
+      "technique": "Master-level geometric silk cross-stitch, hand blocking and bespoke tailoring",
+      "dimensions": "Custom dress length, 100×220 cm matching shawl, custom cap size",
+      "weight": "Approx. 1,600 g (complete 3-piece ensemble)",
+      "lining": "Full satin-lined dress and cap; finished shawl selvages",
+      "closure": "Custom bridal fastenings"
+    },
+    "image": {
+      "src": "assets/img/products/bridal-ceremonial-ensemble/bridal-ceremonial-ensemble-hero-maroon-gold.webp",
+      "card_src": "assets/img/products/bridal-ceremonial-ensemble/bridal-ceremonial-ensemble-hero-maroon-gold-card.webp",
+      "image_width": 896,
+      "alt": "Bridal Ceremonial Ensemble — Front three-quarter view (Maroon & gold)",
+      "caption": "Illustrative image",
+      "colour": "Maroon & gold"
+    }
+  },
+  {
+    "id": 17,
+    "slug": "grooms-festive-set",
+    "name": "Groom's Festive Set",
+    "specs": {
+      "material": "Hand-woven wool chogha robe, ceremonial Gilgiti cap with synthetic plume and pin",
+      "technique": "Narrow-loom patti weaving, master tailoring and ceremonial blocking",
+      "dimensions": "Custom chogha length and chest; cap custom-sized to head circumference",
+      "weight": "Approx. 1,600 g (complete 2-piece set)",
+      "lining": "Satin-lined chogha yoke and cotton-lined cap",
+      "closure": "Braided chogha toggle and fitted cap"
+    },
+    "image": {
+      "src": "assets/img/products/grooms-festive-set/grooms-festive-set-illustration.webp",
+      "card_src": "assets/img/products/grooms-festive-set/grooms-festive-set-illustration-card.webp",
+      "image_width": 896,
+      "alt": "Groom's Festive Set in Cream",
+      "caption": "AI-generated product illustration",
+      "generated": true,
+      "colour": "Cream"
+    }
+  },
+  {
+    "id": 18,
+    "slug": "embroidered-handbag",
+    "name": "Embroidered Handbag",
+    "specs": {
+      "material": "Sturdy cotton canvas base, hand-embroidered silk panels, brass zipper",
+      "technique": "Counted-thread geometric cross-stitch front panel, reinforced bag construction",
+      "dimensions": "28 × 22 × 8 cm (approx. 11 × 8.6 × 3.1 in); handle drop 20 cm",
+      "weight": "Approx. 260 g",
+      "lining": "Full cotton drill lining with interior zip pocket and slip pouch",
+      "closure": "Top zip closure with leatherette pull tab"
+    },
+    "image": {
+      "src": "assets/img/products/embroidered-handbag/embroidered-handbag-hero-black.webp",
+      "card_src": "assets/img/products/embroidered-handbag/embroidered-handbag-hero-black-card.webp",
+      "image_width": 896,
+      "alt": "Embroidered Handbag — Front three-quarter view (Black)",
+      "caption": "Illustrative image",
+      "colour": "Black"
+    }
+  },
+  {
+    "id": 19,
+    "slug": "embroidered-coin-purse",
+    "name": "Embroidered Coin Purse",
+    "specs": {
+      "material": "Cotton fabric base, silk embroidery thread, nylon zipper",
+      "technique": "Hand cross-stitch embroidery and zippered pouch assembly",
+      "dimensions": "12 × 9 cm (approx. 4.7 × 3.5 in)",
+      "weight": "Approx. 40 g",
+      "lining": "Soft cotton interior lining",
+      "closure": "Smooth top zip closure"
+    },
+    "image": {
+      "src": "assets/img/products/embroidered-coin-purse/embroidered-coin-purse-illustration.webp",
+      "card_src": "assets/img/products/embroidered-coin-purse/embroidered-coin-purse-illustration-card.webp",
+      "image_width": 896,
+      "alt": "Embroidered Coin Purse in Assorted",
+      "caption": "AI-generated product illustration",
+      "generated": true,
+      "colour": "Assorted"
+    }
+  },
+  {
+    "id": 20,
+    "slug": "hand-woven-wool-belt",
+    "name": "Hand-Woven Wool Belt",
+    "specs": {
+      "material": "100% hand-woven sheep wool webbing, solid brass buckle",
+      "technique": "Inkle/tablet strip weaving, hand-stitched leather reinforcement",
+      "dimensions": "Width 3.8 cm; lengths 95 cm (S), 105 cm (M), 115 cm (L)",
+      "weight": "Approx. 130 g",
+      "lining": "Self-woven dense wool webbing",
+      "closure": "Solid antiqued brass prong buckle"
+    },
+    "image": {
+      "src": "assets/img/products/hand-woven-wool-belt/hand-woven-wool-belt-illustration.webp",
+      "card_src": "assets/img/products/hand-woven-wool-belt/hand-woven-wool-belt-illustration-card.webp",
+      "image_width": 896,
+      "alt": "Hand-Woven Wool Belt in Brown",
+      "caption": "AI-generated product illustration",
+      "generated": true,
+      "colour": "Brown"
+    }
+  }
+]

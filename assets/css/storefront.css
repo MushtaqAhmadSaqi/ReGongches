@@ -565,6 +565,44 @@ ul.products>li.product:hover {
   object-fit: cover
 }
 
+.piece-media > a {
+  position: relative;
+}
+
+ul.products > li.product .piece-media .rg-product-card__img-primary,
+ul.products > li.product .piece-media .rg-product-card__img-secondary {
+  transform: none;
+}
+
+ul.products > li.product .piece-media .rg-product-card__img-secondary {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+
+.piece-media .rg-product-card__img-secondary[hidden] {
+  display: none;
+}
+
+/* Restrict pointer hover to hover-capable devices; keep keyboard preview available. */
+ul.products > li.product .piece-media > a:focus-visible .rg-product-card__img-secondary {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  ul.products > li.product .piece-media:hover .rg-product-card__img-secondary {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ul.products > li.product .piece-media .rg-product-card__img-secondary {
+    transition: none;
+  }
+}
+
 .save-piece {
   position: absolute;
   inset: 10px 10px auto auto;

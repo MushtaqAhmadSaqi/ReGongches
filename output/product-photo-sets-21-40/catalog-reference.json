@@ -1,0 +1,374 @@
+[
+  {
+    "id": 21,
+    "slug": "embroidered-fabric-necklace",
+    "name": "Embroidered Fabric Necklace",
+    "specs": {
+      "material": "Hand-embroidered fabric medallion, silk cord, glass and brass beads",
+      "technique": "Miniature counted-thread embroidery, hand-beaded fringe and cord braiding",
+      "dimensions": "Pendant medallion approx. 5.5 × 5.5 cm; adjustable cord drop 20–30 cm",
+      "weight": "Approx. 45 g",
+      "lining": "Soft cotton backing against the skin",
+      "closure": "Adjustable braided slip-knot cord"
+    },
+    "image": {
+      "src": "assets/img/products/embroidered-fabric-necklace/embroidered-fabric-necklace-illustration.webp",
+      "card_src": "assets/img/products/embroidered-fabric-necklace/embroidered-fabric-necklace-illustration-card.webp",
+      "image_width": 896,
+      "alt": "Embroidered Fabric Necklace in Red & gold",
+      "caption": "AI-generated product illustration",
+      "generated": true,
+      "colour": "Red & gold"
+    }
+  },
+  {
+    "id": 22,
+    "slug": "embroidered-cushion-covers",
+    "name": "Embroidered Cushion Covers (Pair)",
+    "specs": {
+      "material": "Heavy cotton canvas base, hand-embroidered silk threads, concealed zipper",
+      "technique": "Counted-thread geometric cross-stitch embroidery, tailored cushion casing",
+      "dimensions": "45 × 45 cm each (approx. 17.7 × 17.7 in); sold as a matching pair",
+      "weight": "Approx. 380 g (pair)",
+      "lining": "Internal fabric backing behind embroidery panel",
+      "closure": "Concealed bottom zip closure"
+    },
+    "image": {
+      "src": "assets/img/products/embroidered-cushion-covers/embroidered-cushion-covers-hero-cream.webp",
+      "card_src": "assets/img/products/embroidered-cushion-covers/embroidered-cushion-covers-hero-cream-card.webp",
+      "image_width": 896,
+      "alt": "Embroidered Cushion Covers (Pair) — Front three-quarter view (Cream)",
+      "caption": "Illustrative image",
+      "colour": "Cream"
+    }
+  },
+  {
+    "id": 23,
+    "slug": "hand-woven-wool-table-runner",
+    "name": "Hand-Woven Wool Table Runner",
+    "specs": {
+      "material": "100% hand-spun sheep wool",
+      "technique": "Treadle-loom twill strip weaving, hand-twisted knotted fringe",
+      "dimensions": "35 × 180 cm (approx. 13.7 × 70.8 in)",
+      "weight": "Approx. 420 g",
+      "lining": "Reversible double-face handloom weave",
+      "closure": "Open runner with fringed ends"
+    },
+    "image": {
+      "src": "assets/img/products/hand-woven-wool-table-runner/hand-woven-wool-table-runner-hero-natural.webp",
+      "card_src": "assets/img/products/hand-woven-wool-table-runner/hand-woven-wool-table-runner-hero-natural-card.webp",
+      "image_width": 896,
+      "alt": "Hand-Woven Wool Table Runner — Front three-quarter view (Natural)",
+      "caption": "Illustrative image",
+      "colour": "Natural"
+    }
+  },
+  {
+    "id": 24,
+    "slug": "heritage-gift-set",
+    "name": "Heritage Gift Set",
+    "specs": {
+      "material": "Sheep wool cap, fine wool-blend stole, embroidered cotton coin purse",
+      "technique": "Patti cap rolling, lightweight shuttle weaving and counted-thread needlework",
+      "dimensions": "Presentation gift box 32 × 24 × 9 cm",
+      "weight": "Approx. 680 g (complete boxed set)",
+      "lining": "Lined cap and purse; sheer stole",
+      "closure": "Rigid magnetic gift box with cotton ribbon"
+    },
+    "image": {
+      "src": "assets/img/products/heritage-gift-set/heritage-gift-set-hero-ivory-stole-set.webp",
+      "card_src": "assets/img/products/heritage-gift-set/heritage-gift-set-hero-ivory-stole-set-card.webp",
+      "image_width": 896,
+      "alt": "Heritage Gift Set — Front three-quarter view (Ivory Stole Set)",
+      "caption": "Illustrative image",
+      "colour": "Ivory Stole Set"
+    }
+  },
+  {
+    "id": 25,
+    "slug": "mountain-keepsake-box",
+    "name": "Mountain Keepsake Box",
+    "specs": {
+      "material": "Embroidered coin purse, fabric medallion necklace, kraft presentation box",
+      "technique": "Miniature needlework, bead fringe and handwritten origin documentation",
+      "dimensions": "Keepsake gift box 16 × 12 × 5 cm",
+      "weight": "Approx. 220 g",
+      "lining": "Lined purse and soft necklace backing",
+      "closure": "Rigid kraft presentation box with twine wrap"
+    },
+    "image": {
+      "src": "assets/img/products/mountain-keepsake-box/mountain-keepsake-box-illustration.webp",
+      "card_src": "assets/img/products/mountain-keepsake-box/mountain-keepsake-box-illustration-card.webp",
+      "image_width": 896,
+      "alt": "Mountain Keepsake Box in Red & Gold Edition",
+      "caption": "AI-generated product illustration",
+      "generated": true,
+      "colour": "Red & Gold Edition"
+    }
+  },
+  {
+    "id": 26,
+    "slug": "embroidered-heritage-wall-tapestry",
+    "name": "Embroidered Heritage Wall Tapestry",
+    "specs": {
+      "material": "Hand-spun cotton canvas base, dyed mulberry silk embroidery thread, raw wool tassels",
+      "technique": "Counted-thread geometric needlework, traditional lozenge border framing, hand-knotted fringe",
+      "dimensions": "60 × 90 cm (excluding 8 cm fringe)",
+      "weight": "420 g",
+      "lining": "Unlined breathable heavy cotton back",
+      "closure": "Hand-stitched upper wool loops for hanging rod"
+    },
+    "image": {
+      "src": "assets/img/products/embroidered-heritage-wall-tapestry/embroidered-heritage-wall-tapestry-illustration.webp",
+      "card_src": "assets/img/products/embroidered-heritage-wall-tapestry/embroidered-heritage-wall-tapestry-illustration-card.webp",
+      "image_width": 896,
+      "alt": "Embroidered Heritage Wall Tapestry in Natural Ivory",
+      "caption": "AI-generated product illustration",
+      "generated": true,
+      "colour": "Natural Ivory"
+    }
+  },
+  {
+    "id": 27,
+    "slug": "highland-woven-wool-mittens",
+    "name": "Highland Woven Wool Mittens",
+    "specs": {
+      "material": "100% pure mountain sheep wool",
+      "technique": "Hand-spun dense 2-ply yarn, hand-knit on double-pointed needles, brushed interior nap",
+      "dimensions": "M (length 24 cm, palm 9.5 cm), L (length 26 cm, palm 10.5 cm)",
+      "weight": "110 g (pair)",
+      "lining": "Unlined; naturally felted inner surface for thermal retention",
+      "closure": "Ribbed elasticated wool wrist cuff"
+    },
+    "image": {
+      "src": "assets/img/products/highland-woven-wool-mittens/highland-woven-wool-mittens-illustration.webp",
+      "card_src": "assets/img/products/highland-woven-wool-mittens/highland-woven-wool-mittens-illustration-card.webp",
+      "image_width": 896,
+      "alt": "Highland Woven Wool Mittens in Natural Charcoal",
+      "caption": "AI-generated product illustration",
+      "generated": true,
+      "colour": "Natural Charcoal"
+    }
+  },
+  {
+    "id": 28,
+    "slug": "charcoal-wool-pakol",
+    "name": "Charcoal Wool Pakol",
+    "specs": {
+      "material": "Wool"
+    },
+    "image": {
+      "src": "assets/img/products/charcoal-wool-pakol/charcoal-wool-pakol-illustration.webp",
+      "card_src": "assets/img/products/charcoal-wool-pakol/charcoal-wool-pakol-illustration-card.webp",
+      "image_width": 896,
+      "alt": "Charcoal Wool Pakol in Charcoal",
+      "caption": "AI-generated product illustration",
+      "generated": true,
+      "colour": "Charcoal"
+    }
+  },
+  {
+    "id": 29,
+    "slug": "ivory-quilted-cotton-cap",
+    "name": "Ivory Quilted Cotton Cap",
+    "specs": {
+      "material": "Cotton"
+    },
+    "image": {
+      "src": "assets/img/products/ivory-quilted-cotton-cap/ivory-quilted-cotton-cap-illustration.webp",
+      "card_src": "assets/img/products/ivory-quilted-cotton-cap/ivory-quilted-cotton-cap-illustration-card.webp",
+      "image_width": 896,
+      "alt": "Ivory Quilted Cotton Cap in Ivory",
+      "caption": "AI-generated product illustration",
+      "generated": true,
+      "colour": "Ivory"
+    }
+  },
+  {
+    "id": 30,
+    "slug": "rust-wool-ear-warmer",
+    "name": "Rust Wool Ear Warmer",
+    "specs": {
+      "material": "Wool"
+    },
+    "image": {
+      "src": "assets/img/products/rust-wool-ear-warmer/rust-wool-ear-warmer-illustration.webp",
+      "card_src": "assets/img/products/rust-wool-ear-warmer/rust-wool-ear-warmer-illustration-card.webp",
+      "image_width": 896,
+      "alt": "Rust Wool Ear Warmer in Rust",
+      "caption": "AI-generated product illustration",
+      "generated": true,
+      "colour": "Rust"
+    }
+  },
+  {
+    "id": 31,
+    "slug": "indigo-windowpane-wool-shawl",
+    "name": "Indigo Windowpane Wool Shawl",
+    "specs": {
+      "material": "Wool"
+    },
+    "image": {
+      "src": "assets/img/products/indigo-windowpane-wool-shawl/indigo-windowpane-wool-shawl-illustration.webp",
+      "card_src": "assets/img/products/indigo-windowpane-wool-shawl/indigo-windowpane-wool-shawl-illustration-card.webp",
+      "image_width": 896,
+      "alt": "Indigo Windowpane Wool Shawl in Indigo",
+      "caption": "AI-generated product illustration",
+      "generated": true,
+      "colour": "Indigo"
+    }
+  },
+  {
+    "id": 32,
+    "slug": "oatmeal-herringbone-scarf",
+    "name": "Oatmeal Herringbone Scarf",
+    "specs": {
+      "material": "Wool"
+    },
+    "image": {
+      "src": "assets/img/products/oatmeal-herringbone-scarf/oatmeal-herringbone-scarf-illustration.webp",
+      "card_src": "assets/img/products/oatmeal-herringbone-scarf/oatmeal-herringbone-scarf-illustration-card.webp",
+      "image_width": 896,
+      "alt": "Oatmeal Herringbone Scarf in Oatmeal",
+      "caption": "AI-generated product illustration",
+      "generated": true,
+      "colour": "Oatmeal"
+    }
+  },
+  {
+    "id": 33,
+    "slug": "rust-stripe-cotton-stole",
+    "name": "Rust Stripe Cotton Stole",
+    "specs": {
+      "material": "Cotton"
+    },
+    "image": {
+      "src": "assets/img/products/rust-stripe-cotton-stole/rust-stripe-cotton-stole-illustration.webp",
+      "card_src": "assets/img/products/rust-stripe-cotton-stole/rust-stripe-cotton-stole-illustration-card.webp",
+      "image_width": 896,
+      "alt": "Rust Stripe Cotton Stole in Rust and Cream",
+      "caption": "AI-generated product illustration",
+      "generated": true,
+      "colour": "Rust and Cream"
+    }
+  },
+  {
+    "id": 34,
+    "slug": "slate-wool-cape",
+    "name": "Slate Wool Cape",
+    "specs": {
+      "material": "Wool"
+    },
+    "image": {
+      "src": "assets/img/products/slate-wool-cape/slate-wool-cape-illustration.webp",
+      "card_src": "assets/img/products/slate-wool-cape/slate-wool-cape-illustration-card.webp",
+      "image_width": 896,
+      "alt": "Slate Wool Cape in Slate",
+      "caption": "AI-generated product illustration",
+      "generated": true,
+      "colour": "Slate"
+    }
+  },
+  {
+    "id": 35,
+    "slug": "olive-quilted-cotton-jacket",
+    "name": "Olive Quilted Cotton Jacket",
+    "specs": {
+      "material": "Cotton"
+    },
+    "image": {
+      "src": "assets/img/products/olive-quilted-cotton-jacket/olive-quilted-cotton-jacket-illustration.webp",
+      "card_src": "assets/img/products/olive-quilted-cotton-jacket/olive-quilted-cotton-jacket-illustration-card.webp",
+      "image_width": 896,
+      "alt": "Olive Quilted Cotton Jacket in Olive",
+      "caption": "AI-generated product illustration",
+      "generated": true,
+      "colour": "Olive"
+    }
+  },
+  {
+    "id": 36,
+    "slug": "walnut-double-breasted-waistcoat",
+    "name": "Walnut Double-Breasted Waistcoat",
+    "specs": {
+      "material": "Wool"
+    },
+    "image": {
+      "src": "assets/img/products/walnut-double-breasted-waistcoat/walnut-double-breasted-waistcoat-illustration.webp",
+      "card_src": "assets/img/products/walnut-double-breasted-waistcoat/walnut-double-breasted-waistcoat-illustration-card.webp",
+      "image_width": 896,
+      "alt": "Walnut Double-Breasted Waistcoat in Walnut",
+      "caption": "AI-generated product illustration",
+      "generated": true,
+      "colour": "Walnut"
+    }
+  },
+  {
+    "id": 37,
+    "slug": "indigo-embroidered-kurta",
+    "name": "Indigo Embroidered Kurta",
+    "specs": {
+      "material": "Cotton"
+    },
+    "image": {
+      "src": "assets/img/products/indigo-embroidered-kurta/indigo-embroidered-kurta-illustration.webp",
+      "card_src": "assets/img/products/indigo-embroidered-kurta/indigo-embroidered-kurta-illustration-card.webp",
+      "image_width": 896,
+      "alt": "Indigo Embroidered Kurta in Indigo",
+      "caption": "AI-generated product illustration",
+      "generated": true,
+      "colour": "Indigo"
+    }
+  },
+  {
+    "id": 38,
+    "slug": "brick-red-embroidered-kameez",
+    "name": "Brick-Red Embroidered Kameez",
+    "specs": {
+      "material": "Cotton"
+    },
+    "image": {
+      "src": "assets/img/products/brick-red-embroidered-kameez/brick-red-embroidered-kameez-illustration.webp",
+      "card_src": "assets/img/products/brick-red-embroidered-kameez/brick-red-embroidered-kameez-illustration-card.webp",
+      "image_width": 896,
+      "alt": "Brick-Red Embroidered Kameez in Brick Red",
+      "caption": "AI-generated product illustration",
+      "generated": true,
+      "colour": "Brick Red"
+    }
+  },
+  {
+    "id": 39,
+    "slug": "plum-festive-tunic",
+    "name": "Plum Festive Tunic",
+    "specs": {
+      "material": "Cotton"
+    },
+    "image": {
+      "src": "assets/img/products/plum-festive-tunic/plum-festive-tunic-illustration.webp",
+      "card_src": "assets/img/products/plum-festive-tunic/plum-festive-tunic-illustration-card.webp",
+      "image_width": 896,
+      "alt": "Plum Festive Tunic in Plum",
+      "caption": "AI-generated product illustration",
+      "generated": true,
+      "colour": "Plum"
+    }
+  },
+  {
+    "id": 40,
+    "slug": "woven-wool-crossbody-bag",
+    "name": "Woven Wool Crossbody Bag",
+    "specs": {
+      "material": "Wool"
+    },
+    "image": {
+      "src": "assets/img/products/woven-wool-crossbody-bag/woven-wool-crossbody-bag-illustration.webp",
+      "card_src": "assets/img/products/woven-wool-crossbody-bag/woven-wool-crossbody-bag-illustration-card.webp",
+      "image_width": 896,
+      "alt": "Woven Wool Crossbody Bag in Charcoal and Cream",
+      "caption": "AI-generated product illustration",
+      "generated": true,
+      "colour": "Charcoal and Cream"
+    }
+  }
+]

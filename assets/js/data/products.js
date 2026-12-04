@@ -111,18 +111,48 @@ window.RG_DATA.products = [
   },
   "images": [
    {
-    "src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-hero-natural-cream.webp",
-    "card_src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-hero-natural-cream-card.webp",
-    "image_width": 896,
-    "alt": "Traditional Gilgiti Cap — Front three-quarter view (Natural Cream)",
-    "caption": "Illustrative image",
-    "colour": "Natural Cream"
+    "src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-photo-front-v1.webp",
+    "card_src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Traditional Gilgiti Cap — Full front view (Natural Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Natural Cream",
+    "role": "front"
    },
    {
-    "src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-detail.webp",
-    "alt": "Traditional Gilgiti Cap — Macro close-up of the weave, embroidery and stitching",
-    "caption": "Illustrative image",
-    "colour": "Natural Cream"
+    "src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-photo-side-v1.webp",
+    "card_src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Traditional Gilgiti Cap — Side three-quarter view (Natural Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Natural Cream",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-photo-detail-v1.webp",
+    "card_src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-photo-detail-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Traditional Gilgiti Cap — Material and craftsmanship detail (Natural Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Natural Cream",
+    "role": "detail"
+   },
+   {
+    "src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Traditional Gilgiti Cap — Worn or carried naturally (Natural Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Natural Cream",
+    "role": "lifestyle"
    },
    {
     "src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-hero-charcoal.webp",
@@ -241,18 +271,48 @@ window.RG_DATA.products = [
   },
   "images": [
    {
-    "src": "assets/img/products/hunza-embroidered-womens-cap/hunza-embroidered-womens-cap-hero-ivory.webp",
-    "card_src": "assets/img/products/hunza-embroidered-womens-cap/hunza-embroidered-womens-cap-hero-ivory-card.webp",
-    "image_width": 896,
-    "alt": "Hunza Embroidered Women's Cap — Front three-quarter view (Ivory)",
-    "caption": "Illustrative image",
-    "colour": "Ivory"
+    "src": "assets/img/products/hunza-embroidered-womens-cap/hunza-embroidered-womens-cap-photo-front-v1.webp",
+    "card_src": "assets/img/products/hunza-embroidered-womens-cap/hunza-embroidered-womens-cap-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Hunza Embroidered Women's Cap — Full front view (Ivory)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Ivory",
+    "role": "front"
    },
    {
-    "src": "assets/img/products/hunza-embroidered-womens-cap/hunza-embroidered-womens-cap-detail.webp",
-    "alt": "Hunza Embroidered Women's Cap — Macro close-up of the weave, embroidery and stitching",
-    "caption": "Illustrative image",
-    "colour": "Ivory"
+    "src": "assets/img/products/hunza-embroidered-womens-cap/hunza-embroidered-womens-cap-photo-side-v1.webp",
+    "card_src": "assets/img/products/hunza-embroidered-womens-cap/hunza-embroidered-womens-cap-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Hunza Embroidered Women's Cap — Side three-quarter view (Ivory)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Ivory",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/hunza-embroidered-womens-cap/hunza-embroidered-womens-cap-photo-detail-v2.webp",
+    "card_src": "assets/img/products/hunza-embroidered-womens-cap/hunza-embroidered-womens-cap-photo-detail-v2-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Hunza Embroidered Women's Cap — Material and craftsmanship detail (Ivory)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Ivory",
+    "role": "detail"
+   },
+   {
+    "src": "assets/img/products/hunza-embroidered-womens-cap/hunza-embroidered-womens-cap-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/hunza-embroidered-womens-cap/hunza-embroidered-womens-cap-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Hunza Embroidered Women's Cap — Worn or carried naturally (Ivory)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Ivory",
+    "role": "lifestyle"
    }
   ]
  },
@@ -359,12 +419,48 @@ window.RG_DATA.products = [
   },
   "images": [
    {
-    "src": "assets/img/products/grooms-gilgiti-cap-plume/grooms-gilgiti-cap-plume-hero-cream.webp",
-    "card_src": "assets/img/products/grooms-gilgiti-cap-plume/grooms-gilgiti-cap-plume-hero-cream-card.webp",
-    "image_width": 896,
-    "alt": "Groom's Gilgiti Cap with Plume — Front three-quarter view (Cream)",
-    "caption": "Illustrative image",
-    "colour": "Cream"
+    "src": "assets/img/products/grooms-gilgiti-cap-plume/grooms-gilgiti-cap-plume-photo-front-v1.webp",
+    "card_src": "assets/img/products/grooms-gilgiti-cap-plume/grooms-gilgiti-cap-plume-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Groom's Gilgiti Cap with Plume — Full front view (Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Cream",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/grooms-gilgiti-cap-plume/grooms-gilgiti-cap-plume-photo-side-v1.webp",
+    "card_src": "assets/img/products/grooms-gilgiti-cap-plume/grooms-gilgiti-cap-plume-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Groom's Gilgiti Cap with Plume — Side three-quarter view (Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Cream",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/grooms-gilgiti-cap-plume/grooms-gilgiti-cap-plume-photo-detail-v1.webp",
+    "card_src": "assets/img/products/grooms-gilgiti-cap-plume/grooms-gilgiti-cap-plume-photo-detail-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Groom's Gilgiti Cap with Plume — Material and craftsmanship detail (Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Cream",
+    "role": "detail"
+   },
+   {
+    "src": "assets/img/products/grooms-gilgiti-cap-plume/grooms-gilgiti-cap-plume-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/grooms-gilgiti-cap-plume/grooms-gilgiti-cap-plume-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Groom's Gilgiti Cap with Plume — Worn or carried naturally (Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Cream",
+    "role": "lifestyle"
    }
   ]
  },
@@ -472,18 +568,48 @@ window.RG_DATA.products = [
   },
   "images": [
    {
-    "src": "assets/img/products/balti-woollen-cap/balti-woollen-cap-hero-oatmeal.webp",
-    "card_src": "assets/img/products/balti-woollen-cap/balti-woollen-cap-hero-oatmeal-card.webp",
-    "image_width": 896,
-    "alt": "Balti Woollen Cap — Front three-quarter view (Oatmeal)",
-    "caption": "Illustrative image",
-    "colour": "Oatmeal"
+    "src": "assets/img/products/balti-woollen-cap/balti-woollen-cap-photo-front-v1.webp",
+    "card_src": "assets/img/products/balti-woollen-cap/balti-woollen-cap-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Balti Woollen Cap — Full front view (Oatmeal)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Oatmeal",
+    "role": "front"
    },
    {
-    "src": "assets/img/products/balti-woollen-cap/balti-woollen-cap-detail.webp",
-    "alt": "Balti Woollen Cap — Macro close-up of the weave, embroidery and stitching",
-    "caption": "Illustrative image",
-    "colour": "Oatmeal"
+    "src": "assets/img/products/balti-woollen-cap/balti-woollen-cap-photo-side-v1.webp",
+    "card_src": "assets/img/products/balti-woollen-cap/balti-woollen-cap-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Balti Woollen Cap — Side three-quarter view (Oatmeal)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Oatmeal",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/balti-woollen-cap/balti-woollen-cap-photo-detail-v1.webp",
+    "card_src": "assets/img/products/balti-woollen-cap/balti-woollen-cap-photo-detail-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Balti Woollen Cap — Material and craftsmanship detail (Oatmeal)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Oatmeal",
+    "role": "detail"
+   },
+   {
+    "src": "assets/img/products/balti-woollen-cap/balti-woollen-cap-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/balti-woollen-cap/balti-woollen-cap-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Balti Woollen Cap — Worn or carried naturally (Oatmeal)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Oatmeal",
+    "role": "lifestyle"
    }
   ]
  },
@@ -591,13 +717,48 @@ window.RG_DATA.products = [
   },
   "images": [
    {
-    "src": "assets/img/products/childrens-gilgiti-cap/childrens-gilgiti-cap-illustration.webp",
-    "card_src": "assets/img/products/childrens-gilgiti-cap/childrens-gilgiti-cap-illustration-card.webp",
-    "image_width": 896,
-    "alt": "Children's Gilgiti Cap in Cream",
-    "caption": "AI-generated product illustration",
+    "src": "assets/img/products/childrens-gilgiti-cap/childrens-gilgiti-cap-photo-front-v1.webp",
+    "card_src": "assets/img/products/childrens-gilgiti-cap/childrens-gilgiti-cap-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Children's Gilgiti Cap — Full front view (Cream)",
+    "caption": "AI-generated product photograph",
     "generated": true,
-    "colour": "Cream"
+    "colour": "Cream",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/childrens-gilgiti-cap/childrens-gilgiti-cap-photo-side-v1.webp",
+    "card_src": "assets/img/products/childrens-gilgiti-cap/childrens-gilgiti-cap-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Children's Gilgiti Cap — Side three-quarter view (Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Cream",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/childrens-gilgiti-cap/childrens-gilgiti-cap-photo-detail-v1.webp",
+    "card_src": "assets/img/products/childrens-gilgiti-cap/childrens-gilgiti-cap-photo-detail-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Children's Gilgiti Cap — Material and craftsmanship detail (Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Cream",
+    "role": "detail"
+   },
+   {
+    "src": "assets/img/products/childrens-gilgiti-cap/childrens-gilgiti-cap-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/childrens-gilgiti-cap/childrens-gilgiti-cap-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Children's Gilgiti Cap — Worn or carried naturally (Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Cream",
+    "role": "lifestyle"
    }
   ]
  },
@@ -702,18 +863,48 @@ window.RG_DATA.products = [
   },
   "images": [
    {
-    "src": "assets/img/products/embroidered-wool-shawl/embroidered-wool-shawl-hero-charcoal-with-maroon.webp",
-    "card_src": "assets/img/products/embroidered-wool-shawl/embroidered-wool-shawl-hero-charcoal-with-maroon-card.webp",
-    "image_width": 896,
-    "alt": "Embroidered Wool Shawl — Front three-quarter view (Charcoal with maroon)",
-    "caption": "Illustrative image",
-    "colour": "Charcoal with maroon"
+    "src": "assets/img/products/embroidered-wool-shawl/embroidered-wool-shawl-photo-front-v1.webp",
+    "card_src": "assets/img/products/embroidered-wool-shawl/embroidered-wool-shawl-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Wool Shawl — Full front view (Charcoal with maroon)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Charcoal with maroon",
+    "role": "front"
    },
    {
-    "src": "assets/img/products/embroidered-wool-shawl/embroidered-wool-shawl-detail.webp",
-    "alt": "Embroidered Wool Shawl — Macro close-up of the weave, embroidery and stitching",
-    "caption": "Illustrative image",
-    "colour": "Charcoal with maroon"
+    "src": "assets/img/products/embroidered-wool-shawl/embroidered-wool-shawl-photo-side-v1.webp",
+    "card_src": "assets/img/products/embroidered-wool-shawl/embroidered-wool-shawl-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Wool Shawl — Side three-quarter view (Charcoal with maroon)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Charcoal with maroon",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/embroidered-wool-shawl/embroidered-wool-shawl-photo-detail-v1.webp",
+    "card_src": "assets/img/products/embroidered-wool-shawl/embroidered-wool-shawl-photo-detail-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Wool Shawl — Material and craftsmanship detail (Charcoal with maroon)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Charcoal with maroon",
+    "role": "detail"
+   },
+   {
+    "src": "assets/img/products/embroidered-wool-shawl/embroidered-wool-shawl-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/embroidered-wool-shawl/embroidered-wool-shawl-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Wool Shawl — Worn or carried naturally (Charcoal with maroon)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Charcoal with maroon",
+    "role": "lifestyle"
    }
   ]
  },
@@ -818,18 +1009,48 @@ window.RG_DATA.products = [
   },
   "images": [
    {
-    "src": "assets/img/products/undyed-hand-woven-sheep-wool-shawl/undyed-hand-woven-sheep-wool-shawl-hero-natural-cream.webp",
-    "card_src": "assets/img/products/undyed-hand-woven-sheep-wool-shawl/undyed-hand-woven-sheep-wool-shawl-hero-natural-cream-card.webp",
-    "image_width": 896,
-    "alt": "Undyed Hand-Woven Sheep Wool Shawl — Front three-quarter view (Natural Cream)",
-    "caption": "Illustrative image",
-    "colour": "Natural Cream"
+    "src": "assets/img/products/undyed-hand-woven-sheep-wool-shawl/undyed-hand-woven-sheep-wool-shawl-photo-front-v1.webp",
+    "card_src": "assets/img/products/undyed-hand-woven-sheep-wool-shawl/undyed-hand-woven-sheep-wool-shawl-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Undyed Hand-Woven Sheep Wool Shawl — Full front view (Natural Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Natural Cream",
+    "role": "front"
    },
    {
-    "src": "assets/img/products/undyed-hand-woven-sheep-wool-shawl/undyed-hand-woven-sheep-wool-shawl-detail.webp",
-    "alt": "Undyed Hand-Woven Sheep Wool Shawl — Macro close-up of the weave, embroidery and stitching",
-    "caption": "Illustrative image",
-    "colour": "Natural Cream"
+    "src": "assets/img/products/undyed-hand-woven-sheep-wool-shawl/undyed-hand-woven-sheep-wool-shawl-photo-side-v1.webp",
+    "card_src": "assets/img/products/undyed-hand-woven-sheep-wool-shawl/undyed-hand-woven-sheep-wool-shawl-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Undyed Hand-Woven Sheep Wool Shawl — Side three-quarter view (Natural Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Natural Cream",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/undyed-hand-woven-sheep-wool-shawl/undyed-hand-woven-sheep-wool-shawl-photo-detail-v1.webp",
+    "card_src": "assets/img/products/undyed-hand-woven-sheep-wool-shawl/undyed-hand-woven-sheep-wool-shawl-photo-detail-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Undyed Hand-Woven Sheep Wool Shawl — Material and craftsmanship detail (Natural Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Natural Cream",
+    "role": "detail"
+   },
+   {
+    "src": "assets/img/products/undyed-hand-woven-sheep-wool-shawl/undyed-hand-woven-sheep-wool-shawl-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/undyed-hand-woven-sheep-wool-shawl/undyed-hand-woven-sheep-wool-shawl-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Undyed Hand-Woven Sheep Wool Shawl — Worn or carried naturally (Natural Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Natural Cream",
+    "role": "lifestyle"
    }
   ]
  },
@@ -935,12 +1156,48 @@ window.RG_DATA.products = [
   },
   "images": [
    {
-    "src": "assets/img/products/embroidered-lightweight-stole/embroidered-lightweight-stole-detail.webp",
-    "card_src": "assets/img/products/embroidered-lightweight-stole/embroidered-lightweight-stole-detail-card.webp",
-    "image_width": 896,
-    "alt": "Embroidered Lightweight Stole — Ivory fine wool-blend stole with floral border embroidery",
-    "caption": "Illustrative image",
-    "colour": "Ivory"
+    "src": "assets/img/products/embroidered-lightweight-stole/embroidered-lightweight-stole-photo-front-v1.webp",
+    "card_src": "assets/img/products/embroidered-lightweight-stole/embroidered-lightweight-stole-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Lightweight Stole — Full front view (Ivory)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Ivory",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/embroidered-lightweight-stole/embroidered-lightweight-stole-photo-side-v1.webp",
+    "card_src": "assets/img/products/embroidered-lightweight-stole/embroidered-lightweight-stole-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Lightweight Stole — Side three-quarter view (Ivory)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Ivory",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/embroidered-lightweight-stole/embroidered-lightweight-stole-photo-detail-v1.webp",
+    "card_src": "assets/img/products/embroidered-lightweight-stole/embroidered-lightweight-stole-photo-detail-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Lightweight Stole — Material and craftsmanship detail (Ivory)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Ivory",
+    "role": "detail"
+   },
+   {
+    "src": "assets/img/products/embroidered-lightweight-stole/embroidered-lightweight-stole-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/embroidered-lightweight-stole/embroidered-lightweight-stole-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Lightweight Stole — Worn or carried naturally (Ivory)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Ivory",
+    "role": "lifestyle"
    }
   ]
  },
@@ -1046,12 +1303,48 @@ window.RG_DATA.products = [
   },
   "images": [
    {
-    "src": "assets/img/products/hand-woven-wool-muffler/hand-woven-wool-muffler-detail.webp",
-    "card_src": "assets/img/products/hand-woven-wool-muffler/hand-woven-wool-muffler-detail-card.webp",
-    "image_width": 896,
-    "alt": "Hand-Woven Wool Muffler — Charcoal and rust herringbone sheep wool muffler with knotted fringe",
-    "caption": "Illustrative image",
-    "colour": "Charcoal"
+    "src": "assets/img/products/hand-woven-wool-muffler/hand-woven-wool-muffler-photo-front-v1.webp",
+    "card_src": "assets/img/products/hand-woven-wool-muffler/hand-woven-wool-muffler-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Hand-Woven Wool Muffler — Full front view (Charcoal)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Charcoal",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/hand-woven-wool-muffler/hand-woven-wool-muffler-photo-side-v1.webp",
+    "card_src": "assets/img/products/hand-woven-wool-muffler/hand-woven-wool-muffler-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Hand-Woven Wool Muffler — Side three-quarter view (Charcoal)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Charcoal",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/hand-woven-wool-muffler/hand-woven-wool-muffler-photo-detail-v1.webp",
+    "card_src": "assets/img/products/hand-woven-wool-muffler/hand-woven-wool-muffler-photo-detail-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Hand-Woven Wool Muffler — Material and craftsmanship detail (Charcoal)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Charcoal",
+    "role": "detail"
+   },
+   {
+    "src": "assets/img/products/hand-woven-wool-muffler/hand-woven-wool-muffler-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/hand-woven-wool-muffler/hand-woven-wool-muffler-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Hand-Woven Wool Muffler — Worn or carried naturally (Charcoal)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Charcoal",
+    "role": "lifestyle"
    }
   ]
  },
@@ -1161,18 +1454,48 @@ window.RG_DATA.products = [
   },
   "images": [
    {
-    "src": "assets/img/products/traditional-mens-waistcoat/traditional-mens-waistcoat-hero-charcoal.webp",
-    "card_src": "assets/img/products/traditional-mens-waistcoat/traditional-mens-waistcoat-hero-charcoal-card.webp",
-    "image_width": 896,
-    "alt": "Traditional Men's Waistcoat — Front three-quarter view (Charcoal)",
-    "caption": "Illustrative image",
-    "colour": "Charcoal"
+    "src": "assets/img/products/traditional-mens-waistcoat/traditional-mens-waistcoat-photo-front-v1.webp",
+    "card_src": "assets/img/products/traditional-mens-waistcoat/traditional-mens-waistcoat-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Traditional Men's Waistcoat — Full front view (Charcoal)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Charcoal",
+    "role": "front"
    },
    {
-    "src": "assets/img/products/traditional-mens-waistcoat/traditional-mens-waistcoat-detail.webp",
-    "alt": "Traditional Men's Waistcoat — Macro close-up of the weave, embroidery and stitching",
-    "caption": "Illustrative image",
-    "colour": "Charcoal"
+    "src": "assets/img/products/traditional-mens-waistcoat/traditional-mens-waistcoat-photo-side-v1.webp",
+    "card_src": "assets/img/products/traditional-mens-waistcoat/traditional-mens-waistcoat-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Traditional Men's Waistcoat — Side three-quarter view (Charcoal)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Charcoal",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/traditional-mens-waistcoat/traditional-mens-waistcoat-photo-detail-v1.webp",
+    "card_src": "assets/img/products/traditional-mens-waistcoat/traditional-mens-waistcoat-photo-detail-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Traditional Men's Waistcoat — Material and craftsmanship detail (Charcoal)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Charcoal",
+    "role": "detail"
+   },
+   {
+    "src": "assets/img/products/traditional-mens-waistcoat/traditional-mens-waistcoat-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/traditional-mens-waistcoat/traditional-mens-waistcoat-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Traditional Men's Waistcoat — Worn or carried naturally (Charcoal)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Charcoal",
+    "role": "lifestyle"
    }
   ]
  },
@@ -1282,18 +1605,48 @@ window.RG_DATA.products = [
   },
   "images": [
    {
-    "src": "assets/img/products/embroidered-womens-waistcoat/embroidered-womens-waistcoat-hero-black.webp",
-    "card_src": "assets/img/products/embroidered-womens-waistcoat/embroidered-womens-waistcoat-hero-black-card.webp",
-    "image_width": 896,
-    "alt": "Embroidered Women's Waistcoat — Front three-quarter view (Black)",
-    "caption": "Illustrative image",
-    "colour": "Black"
+    "src": "assets/img/products/embroidered-womens-waistcoat/embroidered-womens-waistcoat-photo-front-v1.webp",
+    "card_src": "assets/img/products/embroidered-womens-waistcoat/embroidered-womens-waistcoat-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Women's Waistcoat — Full front view (Black)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Black",
+    "role": "front"
    },
    {
-    "src": "assets/img/products/embroidered-womens-waistcoat/embroidered-womens-waistcoat-detail.webp",
-    "alt": "Embroidered Women's Waistcoat — Macro close-up of the weave, embroidery and stitching",
-    "caption": "Illustrative image",
-    "colour": "Black"
+    "src": "assets/img/products/embroidered-womens-waistcoat/embroidered-womens-waistcoat-photo-side-v1.webp",
+    "card_src": "assets/img/products/embroidered-womens-waistcoat/embroidered-womens-waistcoat-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Women's Waistcoat — Side three-quarter view (Black)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Black",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/embroidered-womens-waistcoat/embroidered-womens-waistcoat-photo-detail-v1.webp",
+    "card_src": "assets/img/products/embroidered-womens-waistcoat/embroidered-womens-waistcoat-photo-detail-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Women's Waistcoat — Material and craftsmanship detail (Black)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Black",
+    "role": "detail"
+   },
+   {
+    "src": "assets/img/products/embroidered-womens-waistcoat/embroidered-womens-waistcoat-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/embroidered-womens-waistcoat/embroidered-womens-waistcoat-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Women's Waistcoat — Worn or carried naturally (Black)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Black",
+    "role": "lifestyle"
    }
   ]
  },
@@ -1398,18 +1751,48 @@ window.RG_DATA.products = [
   },
   "images": [
    {
-    "src": "assets/img/products/woollen-chogha/woollen-chogha-hero-cream.webp",
-    "card_src": "assets/img/products/woollen-chogha/woollen-chogha-hero-cream-card.webp",
-    "image_width": 896,
-    "alt": "Woollen Chogha (Long Coat) — Front three-quarter view (Cream)",
-    "caption": "Illustrative image",
-    "colour": "Cream"
+    "src": "assets/img/products/woollen-chogha/woollen-chogha-photo-front-v1.webp",
+    "card_src": "assets/img/products/woollen-chogha/woollen-chogha-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Woollen Chogha (Long Coat) — Full front view (Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Cream",
+    "role": "front"
    },
    {
-    "src": "assets/img/products/woollen-chogha/woollen-chogha-detail.webp",
-    "alt": "Woollen Chogha (Long Coat) — Macro close-up of the weave, embroidery and stitching",
-    "caption": "Illustrative image",
-    "colour": "Cream"
+    "src": "assets/img/products/woollen-chogha/woollen-chogha-photo-side-v1.webp",
+    "card_src": "assets/img/products/woollen-chogha/woollen-chogha-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Woollen Chogha (Long Coat) — Side three-quarter view (Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Cream",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/woollen-chogha/woollen-chogha-photo-detail-v1.webp",
+    "card_src": "assets/img/products/woollen-chogha/woollen-chogha-photo-detail-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Woollen Chogha (Long Coat) — Material and craftsmanship detail (Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Cream",
+    "role": "detail"
+   },
+   {
+    "src": "assets/img/products/woollen-chogha/woollen-chogha-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/woollen-chogha/woollen-chogha-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Woollen Chogha (Long Coat) — Worn or carried naturally (Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Cream",
+    "role": "lifestyle"
    }
   ]
  },
@@ -1517,12 +1900,48 @@ window.RG_DATA.products = [
   },
   "images": [
    {
-    "src": "assets/img/products/hand-woven-wool-jacket/hand-woven-wool-jacket-detail.webp",
-    "card_src": "assets/img/products/hand-woven-wool-jacket/hand-woven-wool-jacket-detail-card.webp",
-    "image_width": 896,
-    "alt": "Hand-Woven Wool Jacket — Tailored Skardu herringbone wool jacket with horn button",
-    "caption": "Illustrative image",
-    "colour": "Slate"
+    "src": "assets/img/products/hand-woven-wool-jacket/hand-woven-wool-jacket-photo-front-v1.webp",
+    "card_src": "assets/img/products/hand-woven-wool-jacket/hand-woven-wool-jacket-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Hand-Woven Wool Jacket — Full front view (Slate)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Slate",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/hand-woven-wool-jacket/hand-woven-wool-jacket-photo-side-v1.webp",
+    "card_src": "assets/img/products/hand-woven-wool-jacket/hand-woven-wool-jacket-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Hand-Woven Wool Jacket — Side three-quarter view (Slate)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Slate",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/hand-woven-wool-jacket/hand-woven-wool-jacket-photo-detail-v1.webp",
+    "card_src": "assets/img/products/hand-woven-wool-jacket/hand-woven-wool-jacket-photo-detail-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Hand-Woven Wool Jacket — Material and craftsmanship detail (Slate)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Slate",
+    "role": "detail"
+   },
+   {
+    "src": "assets/img/products/hand-woven-wool-jacket/hand-woven-wool-jacket-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/hand-woven-wool-jacket/hand-woven-wool-jacket-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Hand-Woven Wool Jacket — Worn or carried naturally (Slate)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Slate",
+    "role": "lifestyle"
    }
   ]
  },
@@ -1627,12 +2046,48 @@ window.RG_DATA.products = [
   },
   "images": [
    {
-    "src": "assets/img/products/hunza-embroidered-dress/hunza-embroidered-dress-hero-black-with-multicolour.webp",
-    "card_src": "assets/img/products/hunza-embroidered-dress/hunza-embroidered-dress-hero-black-with-multicolour-card.webp",
-    "image_width": 896,
-    "alt": "Hunza Embroidered Dress — Front three-quarter view (Black with multicolour)",
-    "caption": "Illustrative image",
-    "colour": "Black with multicolour"
+    "src": "assets/img/products/hunza-embroidered-dress/hunza-embroidered-dress-photo-front-v1.webp",
+    "card_src": "assets/img/products/hunza-embroidered-dress/hunza-embroidered-dress-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Hunza Embroidered Dress — Full front view (Black with multicolour)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Black with multicolour",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/hunza-embroidered-dress/hunza-embroidered-dress-photo-side-v1.webp",
+    "card_src": "assets/img/products/hunza-embroidered-dress/hunza-embroidered-dress-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Hunza Embroidered Dress — Side three-quarter view (Black with multicolour)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Black with multicolour",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/hunza-embroidered-dress/hunza-embroidered-dress-photo-detail-v1.webp",
+    "card_src": "assets/img/products/hunza-embroidered-dress/hunza-embroidered-dress-photo-detail-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Hunza Embroidered Dress — Material and craftsmanship detail (Black with multicolour)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Black with multicolour",
+    "role": "detail"
+   },
+   {
+    "src": "assets/img/products/hunza-embroidered-dress/hunza-embroidered-dress-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/hunza-embroidered-dress/hunza-embroidered-dress-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Hunza Embroidered Dress — Worn or carried naturally (Black with multicolour)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Black with multicolour",
+    "role": "lifestyle"
    }
   ]
  },
@@ -1740,13 +2195,48 @@ window.RG_DATA.products = [
   },
   "images": [
    {
-    "src": "assets/img/products/embroidered-womens-kameez/embroidered-womens-kameez-illustration.webp",
-    "card_src": "assets/img/products/embroidered-womens-kameez/embroidered-womens-kameez-illustration-card.webp",
-    "image_width": 896,
-    "alt": "Embroidered Women's Kameez in Ivory",
-    "caption": "AI-generated product illustration",
+    "src": "assets/img/products/embroidered-womens-kameez/embroidered-womens-kameez-photo-front-v1.webp",
+    "card_src": "assets/img/products/embroidered-womens-kameez/embroidered-womens-kameez-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Women's Kameez — Full front view (Ivory)",
+    "caption": "AI-generated product photograph",
     "generated": true,
-    "colour": "Ivory"
+    "colour": "Ivory",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/embroidered-womens-kameez/embroidered-womens-kameez-photo-side-v1.webp",
+    "card_src": "assets/img/products/embroidered-womens-kameez/embroidered-womens-kameez-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Women's Kameez — Side three-quarter view (Ivory)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Ivory",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/embroidered-womens-kameez/embroidered-womens-kameez-photo-detail-v1.webp",
+    "card_src": "assets/img/products/embroidered-womens-kameez/embroidered-womens-kameez-photo-detail-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Women's Kameez — Material and craftsmanship detail (Ivory)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Ivory",
+    "role": "detail"
+   },
+   {
+    "src": "assets/img/products/embroidered-womens-kameez/embroidered-womens-kameez-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/embroidered-womens-kameez/embroidered-womens-kameez-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Women's Kameez — Worn or carried naturally (Ivory)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Ivory",
+    "role": "lifestyle"
    }
   ]
  },
@@ -1850,12 +2340,48 @@ window.RG_DATA.products = [
   },
   "images": [
    {
-    "src": "assets/img/products/bridal-ceremonial-ensemble/bridal-ceremonial-ensemble-hero-maroon-gold.webp",
-    "card_src": "assets/img/products/bridal-ceremonial-ensemble/bridal-ceremonial-ensemble-hero-maroon-gold-card.webp",
-    "image_width": 896,
-    "alt": "Bridal Ceremonial Ensemble — Front three-quarter view (Maroon & gold)",
-    "caption": "Illustrative image",
-    "colour": "Maroon & gold"
+    "src": "assets/img/products/bridal-ceremonial-ensemble/bridal-ceremonial-ensemble-photo-front-v1.webp",
+    "card_src": "assets/img/products/bridal-ceremonial-ensemble/bridal-ceremonial-ensemble-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Bridal Ceremonial Ensemble — Full front view (Maroon & gold)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Maroon & gold",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/bridal-ceremonial-ensemble/bridal-ceremonial-ensemble-photo-side-v1.webp",
+    "card_src": "assets/img/products/bridal-ceremonial-ensemble/bridal-ceremonial-ensemble-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Bridal Ceremonial Ensemble — Side three-quarter view (Maroon & gold)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Maroon & gold",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/bridal-ceremonial-ensemble/bridal-ceremonial-ensemble-photo-detail-v1.webp",
+    "card_src": "assets/img/products/bridal-ceremonial-ensemble/bridal-ceremonial-ensemble-photo-detail-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Bridal Ceremonial Ensemble — Material and craftsmanship detail (Maroon & gold)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Maroon & gold",
+    "role": "detail"
+   },
+   {
+    "src": "assets/img/products/bridal-ceremonial-ensemble/bridal-ceremonial-ensemble-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/bridal-ceremonial-ensemble/bridal-ceremonial-ensemble-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Bridal Ceremonial Ensemble — Worn or carried naturally (Maroon & gold)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Maroon & gold",
+    "role": "lifestyle"
    }
   ]
  },
@@ -1959,13 +2485,48 @@ window.RG_DATA.products = [
   },
   "images": [
    {
-    "src": "assets/img/products/grooms-festive-set/grooms-festive-set-illustration.webp",
-    "card_src": "assets/img/products/grooms-festive-set/grooms-festive-set-illustration-card.webp",
-    "image_width": 896,
-    "alt": "Groom's Festive Set in Cream",
-    "caption": "AI-generated product illustration",
+    "src": "assets/img/products/grooms-festive-set/grooms-festive-set-photo-front-v1.webp",
+    "card_src": "assets/img/products/grooms-festive-set/grooms-festive-set-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Groom's Festive Set — Full front view (Cream)",
+    "caption": "AI-generated product photograph",
     "generated": true,
-    "colour": "Cream"
+    "colour": "Cream",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/grooms-festive-set/grooms-festive-set-photo-side-v1.webp",
+    "card_src": "assets/img/products/grooms-festive-set/grooms-festive-set-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Groom's Festive Set — Side three-quarter view (Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Cream",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/grooms-festive-set/grooms-festive-set-photo-detail-v1.webp",
+    "card_src": "assets/img/products/grooms-festive-set/grooms-festive-set-photo-detail-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Groom's Festive Set — Material and craftsmanship detail (Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Cream",
+    "role": "detail"
+   },
+   {
+    "src": "assets/img/products/grooms-festive-set/grooms-festive-set-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/grooms-festive-set/grooms-festive-set-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Groom's Festive Set — Worn or carried naturally (Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Cream",
+    "role": "lifestyle"
    }
   ]
  },
@@ -2070,12 +2631,48 @@ window.RG_DATA.products = [
   },
   "images": [
    {
-    "src": "assets/img/products/embroidered-handbag/embroidered-handbag-hero-black.webp",
-    "card_src": "assets/img/products/embroidered-handbag/embroidered-handbag-hero-black-card.webp",
-    "image_width": 896,
-    "alt": "Embroidered Handbag — Front three-quarter view (Black)",
-    "caption": "Illustrative image",
-    "colour": "Black"
+    "src": "assets/img/products/embroidered-handbag/embroidered-handbag-photo-front-v1.webp",
+    "card_src": "assets/img/products/embroidered-handbag/embroidered-handbag-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Handbag — Full front view (Black)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Black",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/embroidered-handbag/embroidered-handbag-photo-side-v1.webp",
+    "card_src": "assets/img/products/embroidered-handbag/embroidered-handbag-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Handbag — Side three-quarter view (Black)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Black",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/embroidered-handbag/embroidered-handbag-photo-detail-v1.webp",
+    "card_src": "assets/img/products/embroidered-handbag/embroidered-handbag-photo-detail-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Handbag — Material and craftsmanship detail (Black)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Black",
+    "role": "detail"
+   },
+   {
+    "src": "assets/img/products/embroidered-handbag/embroidered-handbag-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/embroidered-handbag/embroidered-handbag-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Handbag — Worn or carried naturally (Black)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Black",
+    "role": "lifestyle"
    }
   ]
  },
@@ -2179,13 +2776,48 @@ window.RG_DATA.products = [
   },
   "images": [
    {
-    "src": "assets/img/products/embroidered-coin-purse/embroidered-coin-purse-illustration.webp",
-    "card_src": "assets/img/products/embroidered-coin-purse/embroidered-coin-purse-illustration-card.webp",
-    "image_width": 896,
-    "alt": "Embroidered Coin Purse in Assorted",
-    "caption": "AI-generated product illustration",
+    "src": "assets/img/products/embroidered-coin-purse/embroidered-coin-purse-photo-front-v1.webp",
+    "card_src": "assets/img/products/embroidered-coin-purse/embroidered-coin-purse-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Coin Purse — Full front view (Assorted)",
+    "caption": "AI-generated product photograph",
     "generated": true,
-    "colour": "Assorted"
+    "colour": "Assorted",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/embroidered-coin-purse/embroidered-coin-purse-photo-side-v1.webp",
+    "card_src": "assets/img/products/embroidered-coin-purse/embroidered-coin-purse-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Coin Purse — Side three-quarter view (Assorted)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Assorted",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/embroidered-coin-purse/embroidered-coin-purse-photo-detail-v1.webp",
+    "card_src": "assets/img/products/embroidered-coin-purse/embroidered-coin-purse-photo-detail-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Coin Purse — Material and craftsmanship detail (Assorted)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Assorted",
+    "role": "detail"
+   },
+   {
+    "src": "assets/img/products/embroidered-coin-purse/embroidered-coin-purse-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/embroidered-coin-purse/embroidered-coin-purse-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Coin Purse — Worn or carried naturally (Assorted)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Assorted",
+    "role": "lifestyle"
    }
   ]
  },
@@ -2291,13 +2923,48 @@ window.RG_DATA.products = [
   },
   "images": [
    {
-    "src": "assets/img/products/hand-woven-wool-belt/hand-woven-wool-belt-illustration.webp",
-    "card_src": "assets/img/products/hand-woven-wool-belt/hand-woven-wool-belt-illustration-card.webp",
-    "image_width": 896,
-    "alt": "Hand-Woven Wool Belt in Brown",
-    "caption": "AI-generated product illustration",
+    "src": "assets/img/products/hand-woven-wool-belt/hand-woven-wool-belt-photo-front-v1.webp",
+    "card_src": "assets/img/products/hand-woven-wool-belt/hand-woven-wool-belt-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Hand-Woven Wool Belt — Full front view (Brown)",
+    "caption": "AI-generated product photograph",
     "generated": true,
-    "colour": "Brown"
+    "colour": "Brown",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/hand-woven-wool-belt/hand-woven-wool-belt-photo-side-v1.webp",
+    "card_src": "assets/img/products/hand-woven-wool-belt/hand-woven-wool-belt-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Hand-Woven Wool Belt — Side three-quarter view (Brown)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Brown",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/hand-woven-wool-belt/hand-woven-wool-belt-photo-detail-v1.webp",
+    "card_src": "assets/img/products/hand-woven-wool-belt/hand-woven-wool-belt-photo-detail-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Hand-Woven Wool Belt — Material and craftsmanship detail (Brown)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Brown",
+    "role": "detail"
+   },
+   {
+    "src": "assets/img/products/hand-woven-wool-belt/hand-woven-wool-belt-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/hand-woven-wool-belt/hand-woven-wool-belt-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Hand-Woven Wool Belt — Worn or carried naturally (Brown)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Brown",
+    "role": "lifestyle"
    }
   ]
  },
@@ -2402,13 +3069,37 @@ window.RG_DATA.products = [
   },
   "images": [
    {
-    "src": "assets/img/products/embroidered-fabric-necklace/embroidered-fabric-necklace-illustration.webp",
-    "card_src": "assets/img/products/embroidered-fabric-necklace/embroidered-fabric-necklace-illustration-card.webp",
-    "image_width": 896,
-    "alt": "Embroidered Fabric Necklace in Red & gold",
-    "caption": "AI-generated product illustration",
+    "src": "assets/img/products/embroidered-fabric-necklace/embroidered-fabric-necklace-photo-front-v1.webp",
+    "card_src": "assets/img/products/embroidered-fabric-necklace/embroidered-fabric-necklace-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Fabric Necklace — Full front view (Red & gold)",
+    "caption": "AI-generated product photograph",
     "generated": true,
-    "colour": "Red & gold"
+    "colour": "Red & gold",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/embroidered-fabric-necklace/embroidered-fabric-necklace-photo-side-v1.webp",
+    "card_src": "assets/img/products/embroidered-fabric-necklace/embroidered-fabric-necklace-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Fabric Necklace — Side three-quarter view (Red & gold)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Red & gold",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/embroidered-fabric-necklace/embroidered-fabric-necklace-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/embroidered-fabric-necklace/embroidered-fabric-necklace-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Fabric Necklace — Worn or in natural use (Red & gold)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Red & gold",
+    "role": "lifestyle"
    }
   ]
  },
@@ -2513,12 +3204,37 @@ window.RG_DATA.products = [
   },
   "images": [
    {
-    "src": "assets/img/products/embroidered-cushion-covers/embroidered-cushion-covers-hero-cream.webp",
-    "card_src": "assets/img/products/embroidered-cushion-covers/embroidered-cushion-covers-hero-cream-card.webp",
-    "image_width": 896,
-    "alt": "Embroidered Cushion Covers (Pair) — Front three-quarter view (Cream)",
-    "caption": "Illustrative image",
-    "colour": "Cream"
+    "src": "assets/img/products/embroidered-cushion-covers/embroidered-cushion-covers-photo-front-v1.webp",
+    "card_src": "assets/img/products/embroidered-cushion-covers/embroidered-cushion-covers-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Cushion Covers (Pair) — Full front view (Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Cream",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/embroidered-cushion-covers/embroidered-cushion-covers-photo-side-v1.webp",
+    "card_src": "assets/img/products/embroidered-cushion-covers/embroidered-cushion-covers-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Cushion Covers (Pair) — Side three-quarter view (Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Cream",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/embroidered-cushion-covers/embroidered-cushion-covers-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/embroidered-cushion-covers/embroidered-cushion-covers-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Cushion Covers (Pair) — Worn or in natural use (Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Cream",
+    "role": "lifestyle"
    }
   ]
  },
@@ -2622,12 +3338,37 @@ window.RG_DATA.products = [
   },
   "images": [
    {
-    "src": "assets/img/products/hand-woven-wool-table-runner/hand-woven-wool-table-runner-hero-natural.webp",
-    "card_src": "assets/img/products/hand-woven-wool-table-runner/hand-woven-wool-table-runner-hero-natural-card.webp",
-    "image_width": 896,
-    "alt": "Hand-Woven Wool Table Runner — Front three-quarter view (Natural)",
-    "caption": "Illustrative image",
-    "colour": "Natural"
+    "src": "assets/img/products/hand-woven-wool-table-runner/hand-woven-wool-table-runner-photo-front-v1.webp",
+    "card_src": "assets/img/products/hand-woven-wool-table-runner/hand-woven-wool-table-runner-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Hand-Woven Wool Table Runner — Full front view (Natural)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Natural",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/hand-woven-wool-table-runner/hand-woven-wool-table-runner-photo-side-v1.webp",
+    "card_src": "assets/img/products/hand-woven-wool-table-runner/hand-woven-wool-table-runner-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Hand-Woven Wool Table Runner — Side three-quarter view (Natural)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Natural",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/hand-woven-wool-table-runner/hand-woven-wool-table-runner-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/hand-woven-wool-table-runner/hand-woven-wool-table-runner-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Hand-Woven Wool Table Runner — Worn or in natural use (Natural)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Natural",
+    "role": "lifestyle"
    }
   ]
  },
@@ -2737,12 +3478,37 @@ window.RG_DATA.products = [
   },
   "images": [
    {
-    "src": "assets/img/products/heritage-gift-set/heritage-gift-set-hero-ivory-stole-set.webp",
-    "card_src": "assets/img/products/heritage-gift-set/heritage-gift-set-hero-ivory-stole-set-card.webp",
-    "image_width": 896,
-    "alt": "Heritage Gift Set — Front three-quarter view (Ivory Stole Set)",
-    "caption": "Illustrative image",
-    "colour": "Ivory Stole Set"
+    "src": "assets/img/products/heritage-gift-set/heritage-gift-set-photo-front-v2.webp",
+    "card_src": "assets/img/products/heritage-gift-set/heritage-gift-set-photo-front-v2-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Heritage Gift Set — Full front view (Ivory Stole Set)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Ivory Stole Set",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/heritage-gift-set/heritage-gift-set-photo-side-v1.webp",
+    "card_src": "assets/img/products/heritage-gift-set/heritage-gift-set-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Heritage Gift Set — Side three-quarter view (Ivory Stole Set)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Ivory Stole Set",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/heritage-gift-set/heritage-gift-set-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/heritage-gift-set/heritage-gift-set-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Heritage Gift Set — Worn or in natural use (Ivory Stole Set)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Ivory Stole Set",
+    "role": "lifestyle"
    }
   ]
  },
@@ -2847,13 +3613,37 @@ window.RG_DATA.products = [
   },
   "images": [
    {
-    "src": "assets/img/products/mountain-keepsake-box/mountain-keepsake-box-illustration.webp",
-    "card_src": "assets/img/products/mountain-keepsake-box/mountain-keepsake-box-illustration-card.webp",
-    "image_width": 896,
-    "alt": "Mountain Keepsake Box in Red & Gold Edition",
-    "caption": "AI-generated product illustration",
+    "src": "assets/img/products/mountain-keepsake-box/mountain-keepsake-box-photo-front-v1.webp",
+    "card_src": "assets/img/products/mountain-keepsake-box/mountain-keepsake-box-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Mountain Keepsake Box — Full front view (Red & Gold Edition)",
+    "caption": "AI-generated product photograph",
     "generated": true,
-    "colour": "Red & Gold Edition"
+    "colour": "Red & Gold Edition",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/mountain-keepsake-box/mountain-keepsake-box-photo-side-v1.webp",
+    "card_src": "assets/img/products/mountain-keepsake-box/mountain-keepsake-box-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Mountain Keepsake Box — Side three-quarter view (Red & Gold Edition)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Red & Gold Edition",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/mountain-keepsake-box/mountain-keepsake-box-photo-lifestyle-v2.webp",
+    "card_src": "assets/img/products/mountain-keepsake-box/mountain-keepsake-box-photo-lifestyle-v2-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Mountain Keepsake Box — Worn or in natural use (Red & Gold Edition)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Red & Gold Edition",
+    "role": "lifestyle"
    }
   ]
  },
@@ -2874,13 +3664,37 @@ window.RG_DATA.products = [
   "currency": "PKR",
   "images": [
    {
-    "src": "assets/img/products/embroidered-heritage-wall-tapestry/embroidered-heritage-wall-tapestry-illustration.webp",
-    "card_src": "assets/img/products/embroidered-heritage-wall-tapestry/embroidered-heritage-wall-tapestry-illustration-card.webp",
-    "image_width": 896,
-    "alt": "Embroidered Heritage Wall Tapestry in Natural Ivory",
-    "caption": "AI-generated product illustration",
+    "src": "assets/img/products/embroidered-heritage-wall-tapestry/embroidered-heritage-wall-tapestry-photo-front-v1.webp",
+    "card_src": "assets/img/products/embroidered-heritage-wall-tapestry/embroidered-heritage-wall-tapestry-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Heritage Wall Tapestry — Full front view (Natural Ivory)",
+    "caption": "AI-generated product photograph",
     "generated": true,
-    "colour": "Natural Ivory"
+    "colour": "Natural Ivory",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/embroidered-heritage-wall-tapestry/embroidered-heritage-wall-tapestry-photo-side-v1.webp",
+    "card_src": "assets/img/products/embroidered-heritage-wall-tapestry/embroidered-heritage-wall-tapestry-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Heritage Wall Tapestry — Side three-quarter view (Natural Ivory)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Natural Ivory",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/embroidered-heritage-wall-tapestry/embroidered-heritage-wall-tapestry-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/embroidered-heritage-wall-tapestry/embroidered-heritage-wall-tapestry-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Heritage Wall Tapestry — Worn or in natural use (Natural Ivory)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Natural Ivory",
+    "role": "lifestyle"
    }
   ],
   "short_description": "A traditional hand-embroidered wall tapestry crafted in Hunza. Woven on a durable cotton canvas base with dense silk-thread geometric motifs and hand-knotted tassels for bringing mountain heritage into the home.",
@@ -2985,13 +3799,37 @@ window.RG_DATA.products = [
   "currency": "PKR",
   "images": [
    {
-    "src": "assets/img/products/highland-woven-wool-mittens/highland-woven-wool-mittens-illustration.webp",
-    "card_src": "assets/img/products/highland-woven-wool-mittens/highland-woven-wool-mittens-illustration-card.webp",
-    "image_width": 896,
-    "alt": "Highland Woven Wool Mittens in Natural Charcoal",
-    "caption": "AI-generated product illustration",
+    "src": "assets/img/products/highland-woven-wool-mittens/highland-woven-wool-mittens-photo-front-v1.webp",
+    "card_src": "assets/img/products/highland-woven-wool-mittens/highland-woven-wool-mittens-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Highland Woven Wool Mittens — Full front view (Natural Charcoal)",
+    "caption": "AI-generated product photograph",
     "generated": true,
-    "colour": "Natural Charcoal"
+    "colour": "Natural Charcoal",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/highland-woven-wool-mittens/highland-woven-wool-mittens-photo-side-v1.webp",
+    "card_src": "assets/img/products/highland-woven-wool-mittens/highland-woven-wool-mittens-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Highland Woven Wool Mittens — Side three-quarter view (Natural Charcoal)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Natural Charcoal",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/highland-woven-wool-mittens/highland-woven-wool-mittens-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/highland-woven-wool-mittens/highland-woven-wool-mittens-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Highland Woven Wool Mittens — Worn or in natural use (Natural Charcoal)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Natural Charcoal",
+    "role": "lifestyle"
    }
   ],
   "short_description": "Hand-knit sheep wool mittens crafted in the high pastures of Astore. Thick, water-resistant, and naturally insulating, designed for cold mornings, highland trekking, or winter evenings.",
@@ -3131,13 +3969,37 @@ window.RG_DATA.products = [
   "date_added": "2026-12-03",
   "images": [
    {
-    "src": "assets/img/products/charcoal-wool-pakol/charcoal-wool-pakol-illustration.webp",
-    "card_src": "assets/img/products/charcoal-wool-pakol/charcoal-wool-pakol-illustration-card.webp",
-    "image_width": 896,
-    "alt": "Charcoal Wool Pakol in Charcoal",
-    "caption": "AI-generated product illustration",
+    "src": "assets/img/products/charcoal-wool-pakol/charcoal-wool-pakol-photo-front-v1.webp",
+    "card_src": "assets/img/products/charcoal-wool-pakol/charcoal-wool-pakol-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Charcoal Wool Pakol — Full front view (Charcoal)",
+    "caption": "AI-generated product photograph",
     "generated": true,
-    "colour": "Charcoal"
+    "colour": "Charcoal",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/charcoal-wool-pakol/charcoal-wool-pakol-photo-side-v1.webp",
+    "card_src": "assets/img/products/charcoal-wool-pakol/charcoal-wool-pakol-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Charcoal Wool Pakol — Side three-quarter view (Charcoal)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Charcoal",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/charcoal-wool-pakol/charcoal-wool-pakol-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/charcoal-wool-pakol/charcoal-wool-pakol-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Charcoal Wool Pakol — Worn or in natural use (Charcoal)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Charcoal",
+    "role": "lifestyle"
    }
   ]
  },
@@ -3191,13 +4053,37 @@ window.RG_DATA.products = [
   "date_added": "2026-12-03",
   "images": [
    {
-    "src": "assets/img/products/ivory-quilted-cotton-cap/ivory-quilted-cotton-cap-illustration.webp",
-    "card_src": "assets/img/products/ivory-quilted-cotton-cap/ivory-quilted-cotton-cap-illustration-card.webp",
-    "image_width": 896,
-    "alt": "Ivory Quilted Cotton Cap in Ivory",
-    "caption": "AI-generated product illustration",
+    "src": "assets/img/products/ivory-quilted-cotton-cap/ivory-quilted-cotton-cap-photo-front-v1.webp",
+    "card_src": "assets/img/products/ivory-quilted-cotton-cap/ivory-quilted-cotton-cap-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Ivory Quilted Cotton Cap — Full front view (Ivory)",
+    "caption": "AI-generated product photograph",
     "generated": true,
-    "colour": "Ivory"
+    "colour": "Ivory",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/ivory-quilted-cotton-cap/ivory-quilted-cotton-cap-photo-side-v1.webp",
+    "card_src": "assets/img/products/ivory-quilted-cotton-cap/ivory-quilted-cotton-cap-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Ivory Quilted Cotton Cap — Side three-quarter view (Ivory)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Ivory",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/ivory-quilted-cotton-cap/ivory-quilted-cotton-cap-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/ivory-quilted-cotton-cap/ivory-quilted-cotton-cap-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Ivory Quilted Cotton Cap — Worn or in natural use (Ivory)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Ivory",
+    "role": "lifestyle"
    }
   ]
  },
@@ -3249,13 +4135,37 @@ window.RG_DATA.products = [
   "date_added": "2026-12-03",
   "images": [
    {
-    "src": "assets/img/products/rust-wool-ear-warmer/rust-wool-ear-warmer-illustration.webp",
-    "card_src": "assets/img/products/rust-wool-ear-warmer/rust-wool-ear-warmer-illustration-card.webp",
-    "image_width": 896,
-    "alt": "Rust Wool Ear Warmer in Rust",
-    "caption": "AI-generated product illustration",
+    "src": "assets/img/products/rust-wool-ear-warmer/rust-wool-ear-warmer-photo-front-v1.webp",
+    "card_src": "assets/img/products/rust-wool-ear-warmer/rust-wool-ear-warmer-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Rust Wool Ear Warmer — Full front view (Rust)",
+    "caption": "AI-generated product photograph",
     "generated": true,
-    "colour": "Rust"
+    "colour": "Rust",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/rust-wool-ear-warmer/rust-wool-ear-warmer-photo-side-v1.webp",
+    "card_src": "assets/img/products/rust-wool-ear-warmer/rust-wool-ear-warmer-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Rust Wool Ear Warmer — Side three-quarter view (Rust)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Rust",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/rust-wool-ear-warmer/rust-wool-ear-warmer-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/rust-wool-ear-warmer/rust-wool-ear-warmer-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Rust Wool Ear Warmer — Worn or in natural use (Rust)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Rust",
+    "role": "lifestyle"
    }
   ]
  },
@@ -3308,13 +4218,26 @@ window.RG_DATA.products = [
   "date_added": "2026-12-03",
   "images": [
    {
-    "src": "assets/img/products/indigo-windowpane-wool-shawl/indigo-windowpane-wool-shawl-illustration.webp",
-    "card_src": "assets/img/products/indigo-windowpane-wool-shawl/indigo-windowpane-wool-shawl-illustration-card.webp",
-    "image_width": 896,
-    "alt": "Indigo Windowpane Wool Shawl in Indigo",
-    "caption": "AI-generated product illustration",
+    "src": "assets/img/products/indigo-windowpane-wool-shawl/indigo-windowpane-wool-shawl-photo-front-v1.webp",
+    "card_src": "assets/img/products/indigo-windowpane-wool-shawl/indigo-windowpane-wool-shawl-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Indigo Windowpane Wool Shawl — Full front view (Indigo)",
+    "caption": "AI-generated product photograph",
     "generated": true,
-    "colour": "Indigo"
+    "colour": "Indigo",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/indigo-windowpane-wool-shawl/indigo-windowpane-wool-shawl-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/indigo-windowpane-wool-shawl/indigo-windowpane-wool-shawl-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Indigo Windowpane Wool Shawl — Worn or in natural use (Indigo)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Indigo",
+    "role": "lifestyle"
    }
   ]
  },
@@ -3366,13 +4289,26 @@ window.RG_DATA.products = [
   "date_added": "2026-12-03",
   "images": [
    {
-    "src": "assets/img/products/oatmeal-herringbone-scarf/oatmeal-herringbone-scarf-illustration.webp",
-    "card_src": "assets/img/products/oatmeal-herringbone-scarf/oatmeal-herringbone-scarf-illustration-card.webp",
-    "image_width": 896,
-    "alt": "Oatmeal Herringbone Scarf in Oatmeal",
-    "caption": "AI-generated product illustration",
+    "src": "assets/img/products/oatmeal-herringbone-scarf/oatmeal-herringbone-scarf-photo-front-v1.webp",
+    "card_src": "assets/img/products/oatmeal-herringbone-scarf/oatmeal-herringbone-scarf-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Oatmeal Herringbone Scarf — Full front view (Oatmeal)",
+    "caption": "AI-generated product photograph",
     "generated": true,
-    "colour": "Oatmeal"
+    "colour": "Oatmeal",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/oatmeal-herringbone-scarf/oatmeal-herringbone-scarf-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/oatmeal-herringbone-scarf/oatmeal-herringbone-scarf-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Oatmeal Herringbone Scarf — Worn or in natural use (Oatmeal)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Oatmeal",
+    "role": "lifestyle"
    }
   ]
  },
@@ -3424,13 +4360,26 @@ window.RG_DATA.products = [
   "date_added": "2026-12-03",
   "images": [
    {
-    "src": "assets/img/products/rust-stripe-cotton-stole/rust-stripe-cotton-stole-illustration.webp",
-    "card_src": "assets/img/products/rust-stripe-cotton-stole/rust-stripe-cotton-stole-illustration-card.webp",
-    "image_width": 896,
-    "alt": "Rust Stripe Cotton Stole in Rust and Cream",
-    "caption": "AI-generated product illustration",
+    "src": "assets/img/products/rust-stripe-cotton-stole/rust-stripe-cotton-stole-photo-front-v1.webp",
+    "card_src": "assets/img/products/rust-stripe-cotton-stole/rust-stripe-cotton-stole-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Rust Stripe Cotton Stole — Full front view (Rust and Cream)",
+    "caption": "AI-generated product photograph",
     "generated": true,
-    "colour": "Rust and Cream"
+    "colour": "Rust and Cream",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/rust-stripe-cotton-stole/rust-stripe-cotton-stole-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/rust-stripe-cotton-stole/rust-stripe-cotton-stole-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Rust Stripe Cotton Stole — Worn or in natural use (Rust and Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Rust and Cream",
+    "role": "lifestyle"
    }
   ]
  },
@@ -3482,13 +4431,26 @@ window.RG_DATA.products = [
   "date_added": "2026-12-03",
   "images": [
    {
-    "src": "assets/img/products/slate-wool-cape/slate-wool-cape-illustration.webp",
-    "card_src": "assets/img/products/slate-wool-cape/slate-wool-cape-illustration-card.webp",
-    "image_width": 896,
-    "alt": "Slate Wool Cape in Slate",
-    "caption": "AI-generated product illustration",
+    "src": "assets/img/products/slate-wool-cape/slate-wool-cape-photo-front-v1.webp",
+    "card_src": "assets/img/products/slate-wool-cape/slate-wool-cape-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Slate Wool Cape — Full front view (Slate)",
+    "caption": "AI-generated product photograph",
     "generated": true,
-    "colour": "Slate"
+    "colour": "Slate",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/slate-wool-cape/slate-wool-cape-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/slate-wool-cape/slate-wool-cape-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Slate Wool Cape — Worn or in natural use (Slate)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Slate",
+    "role": "lifestyle"
    }
   ]
  },
@@ -3543,13 +4505,26 @@ window.RG_DATA.products = [
   "date_added": "2026-12-03",
   "images": [
    {
-    "src": "assets/img/products/olive-quilted-cotton-jacket/olive-quilted-cotton-jacket-illustration.webp",
-    "card_src": "assets/img/products/olive-quilted-cotton-jacket/olive-quilted-cotton-jacket-illustration-card.webp",
-    "image_width": 896,
-    "alt": "Olive Quilted Cotton Jacket in Olive",
-    "caption": "AI-generated product illustration",
+    "src": "assets/img/products/olive-quilted-cotton-jacket/olive-quilted-cotton-jacket-photo-front-v1.webp",
+    "card_src": "assets/img/products/olive-quilted-cotton-jacket/olive-quilted-cotton-jacket-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Olive Quilted Cotton Jacket — Full front view (Olive)",
+    "caption": "AI-generated product photograph",
     "generated": true,
-    "colour": "Olive"
+    "colour": "Olive",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/olive-quilted-cotton-jacket/olive-quilted-cotton-jacket-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/olive-quilted-cotton-jacket/olive-quilted-cotton-jacket-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Olive Quilted Cotton Jacket — Worn or in natural use (Olive)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Olive",
+    "role": "lifestyle"
    }
   ]
  },
@@ -3603,13 +4578,26 @@ window.RG_DATA.products = [
   "date_added": "2026-12-03",
   "images": [
    {
-    "src": "assets/img/products/walnut-double-breasted-waistcoat/walnut-double-breasted-waistcoat-illustration.webp",
-    "card_src": "assets/img/products/walnut-double-breasted-waistcoat/walnut-double-breasted-waistcoat-illustration-card.webp",
-    "image_width": 896,
-    "alt": "Walnut Double-Breasted Waistcoat in Walnut",
-    "caption": "AI-generated product illustration",
+    "src": "assets/img/products/walnut-double-breasted-waistcoat/walnut-double-breasted-waistcoat-photo-front-v1.webp",
+    "card_src": "assets/img/products/walnut-double-breasted-waistcoat/walnut-double-breasted-waistcoat-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Walnut Double-Breasted Waistcoat — Full front view (Walnut)",
+    "caption": "AI-generated product photograph",
     "generated": true,
-    "colour": "Walnut"
+    "colour": "Walnut",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/walnut-double-breasted-waistcoat/walnut-double-breasted-waistcoat-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/walnut-double-breasted-waistcoat/walnut-double-breasted-waistcoat-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Walnut Double-Breasted Waistcoat — Worn or in natural use (Walnut)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Walnut",
+    "role": "lifestyle"
    }
   ]
  },
@@ -3664,13 +4652,26 @@ window.RG_DATA.products = [
   "date_added": "2026-12-03",
   "images": [
    {
-    "src": "assets/img/products/indigo-embroidered-kurta/indigo-embroidered-kurta-illustration.webp",
-    "card_src": "assets/img/products/indigo-embroidered-kurta/indigo-embroidered-kurta-illustration-card.webp",
-    "image_width": 896,
-    "alt": "Indigo Embroidered Kurta in Indigo",
-    "caption": "AI-generated product illustration",
+    "src": "assets/img/products/indigo-embroidered-kurta/indigo-embroidered-kurta-photo-front-v1.webp",
+    "card_src": "assets/img/products/indigo-embroidered-kurta/indigo-embroidered-kurta-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Indigo Embroidered Kurta — Full front view (Indigo)",
+    "caption": "AI-generated product photograph",
     "generated": true,
-    "colour": "Indigo"
+    "colour": "Indigo",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/indigo-embroidered-kurta/indigo-embroidered-kurta-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/indigo-embroidered-kurta/indigo-embroidered-kurta-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Indigo Embroidered Kurta — Worn or in natural use (Indigo)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Indigo",
+    "role": "lifestyle"
    }
   ]
  },
@@ -3726,13 +4727,26 @@ window.RG_DATA.products = [
   "date_added": "2026-12-03",
   "images": [
    {
-    "src": "assets/img/products/brick-red-embroidered-kameez/brick-red-embroidered-kameez-illustration.webp",
-    "card_src": "assets/img/products/brick-red-embroidered-kameez/brick-red-embroidered-kameez-illustration-card.webp",
-    "image_width": 896,
-    "alt": "Brick-Red Embroidered Kameez in Brick Red",
-    "caption": "AI-generated product illustration",
+    "src": "assets/img/products/brick-red-embroidered-kameez/brick-red-embroidered-kameez-photo-front-v1.webp",
+    "card_src": "assets/img/products/brick-red-embroidered-kameez/brick-red-embroidered-kameez-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Brick-Red Embroidered Kameez — Full front view (Brick Red)",
+    "caption": "AI-generated product photograph",
     "generated": true,
-    "colour": "Brick Red"
+    "colour": "Brick Red",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/brick-red-embroidered-kameez/brick-red-embroidered-kameez-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/brick-red-embroidered-kameez/brick-red-embroidered-kameez-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Brick-Red Embroidered Kameez — Worn or in natural use (Brick Red)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Brick Red",
+    "role": "lifestyle"
    }
   ]
  },
@@ -3789,13 +4803,26 @@ window.RG_DATA.products = [
   "date_added": "2026-12-03",
   "images": [
    {
-    "src": "assets/img/products/plum-festive-tunic/plum-festive-tunic-illustration.webp",
-    "card_src": "assets/img/products/plum-festive-tunic/plum-festive-tunic-illustration-card.webp",
-    "image_width": 896,
-    "alt": "Plum Festive Tunic in Plum",
-    "caption": "AI-generated product illustration",
+    "src": "assets/img/products/plum-festive-tunic/plum-festive-tunic-photo-front-v1.webp",
+    "card_src": "assets/img/products/plum-festive-tunic/plum-festive-tunic-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Plum Festive Tunic — Full front view (Plum)",
+    "caption": "AI-generated product photograph",
     "generated": true,
-    "colour": "Plum"
+    "colour": "Plum",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/plum-festive-tunic/plum-festive-tunic-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/plum-festive-tunic/plum-festive-tunic-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Plum Festive Tunic — Worn or in natural use (Plum)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Plum",
+    "role": "lifestyle"
    }
   ]
  },
@@ -3847,13 +4874,26 @@ window.RG_DATA.products = [
   "date_added": "2026-12-03",
   "images": [
    {
-    "src": "assets/img/products/woven-wool-crossbody-bag/woven-wool-crossbody-bag-illustration.webp",
-    "card_src": "assets/img/products/woven-wool-crossbody-bag/woven-wool-crossbody-bag-illustration-card.webp",
-    "image_width": 896,
-    "alt": "Woven Wool Crossbody Bag in Charcoal and Cream",
-    "caption": "AI-generated product illustration",
+    "src": "assets/img/products/woven-wool-crossbody-bag/woven-wool-crossbody-bag-photo-front-v1.webp",
+    "card_src": "assets/img/products/woven-wool-crossbody-bag/woven-wool-crossbody-bag-photo-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Woven Wool Crossbody Bag — Full front view (Charcoal and Cream)",
+    "caption": "AI-generated product photograph",
     "generated": true,
-    "colour": "Charcoal and Cream"
+    "colour": "Charcoal and Cream",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/woven-wool-crossbody-bag/woven-wool-crossbody-bag-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/woven-wool-crossbody-bag/woven-wool-crossbody-bag-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Woven Wool Crossbody Bag — Worn or in natural use (Charcoal and Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Charcoal and Cream",
+    "role": "lifestyle"
    }
   ]
  },
