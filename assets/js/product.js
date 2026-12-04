@@ -18,6 +18,9 @@
     return d.toLocaleDateString('en-PK', { month: 'short', day: 'numeric' });
   }
 
+  const capPhotoLabels = { front: 'Full view', side: 'Side', detail: 'Detail', lifestyle: 'On model' };
+  const colourKey = value => String(value || '').replace(/\s*\(#[0-9a-f]{6}\)/i, '').trim().toLowerCase();
+
   const RGProductPage = {
     init() {
       const container = document.getElementById('rg-single-product-container');
@@ -63,6 +66,8 @@
 
     renderProduct(container, product) {
       const fmt = window.RG.data.formatPKR;
+      const isGilgitiCap = product.slug === 'traditional-gilgiti-cap';
+      container.classList.toggle('pdp-gilgiti-cap', isGilgitiCap);
       const isConcept = product.availability === 'concept';
       const artisan = isConcept ? null : window.RG.data.getArtisanById(product.artisan_id);
       const cfg = window.RG.data.getConfig();
@@ -104,6 +109,7 @@
       const images = Array.isArray(product.images) ? product.images.filter((im) => im && im.src) : [];
       const hasImages = images.length > 0;
       const heroImg = hasImages ? images[0] : null;
+      const initialColour = colourKey(heroImg?.colour);
       const videoSpec = window.RG.productVideo ? window.RG.productVideo.getVideoSpec(product) : product.video;
       const totalThumbCount = images.length + (videoSpec ? 1 : 0);
       const showThumbStrip = totalThumbCount > 1;
@@ -116,10 +122,11 @@
 
       const mainGalleryHtml = hasImages
         ? `
-            <div class="woocommerce-product-gallery__main${heroImg.generated ? ' is-illustration' : ''}" id="rg-gallery-main" data-rg-video-host title="Hover to magnify · Click to open full lightbox">
+            <div class="woocommerce-product-gallery__main${heroImg.generated ? ' is-illustration' : ''}" id="rg-gallery-main" data-rg-video-host${isGilgitiCap ? '' : ' title="Hover to magnify · Click to open full lightbox"'}>
               <img src="${escHtml(heroImg.src)}" alt="${escHtml(heroImg.alt || product.name)}" fetchpriority="high" id="rg-gallery-main-img" width="640" height="800">
+              ${isGilgitiCap ? '<img class="pdp-worn-photo" alt="" aria-hidden="true" hidden width="640" height="800" decoding="async">' : ''}
               ${pdpVideoHtml}
-              <div class="rg-magnifier-lens" id="rg-magnifier-lens"></div>
+              ${isGilgitiCap ? '' : '<div class="rg-magnifier-lens" id="rg-magnifier-lens"></div>'}
               
               
             </div>
@@ -134,8 +141,9 @@
         ? `
             <div class="${thumbsClass}" role="region" aria-label="Product gallery thumbnails">
               ${images.map((img, idx) => `
-                <button type="button" class="woocommerce-product-gallery__thumb ${idx === 0 ? 'is-active' : ''}" aria-current="${idx === 0 ? 'true' : 'false'}" data-rg-thumb="${escHtml(img.src)}" data-rg-thumb-alt="${escHtml(img.alt || product.name)}" data-rg-thumb-colour="${escHtml(img.colour || '')}">
-                  <img src="${escHtml(img.card_src || img.src)}" alt="${escHtml(img.alt || product.name)}" width="120" height="120" loading="lazy" decoding="async" fetchpriority="low">
+                <button type="button" class="woocommerce-product-gallery__thumb ${idx === 0 ? 'is-active' : ''}" aria-current="${idx === 0 ? 'true' : 'false'}" data-rg-thumb="${escHtml(img.src)}" data-rg-thumb-alt="${escHtml(img.alt || product.name)}" data-rg-thumb-colour="${escHtml(img.colour || '')}"${isGilgitiCap && colourKey(img.colour) !== initialColour ? ' hidden' : ''}>
+                  <img src="${escHtml(img.card_src || img.src)}" alt="${isGilgitiCap ? '' : escHtml(img.alt || product.name)}" width="120" height="120" loading="lazy" decoding="async" fetchpriority="low">
+                  ${isGilgitiCap ? `<span>${capPhotoLabels[img.role] || 'Photo'}</span>` : ''}
                 </button>
               `).join('')}
               ${videoSpec ? `
@@ -158,6 +166,7 @@
         <div class="rg-single-product-grid">
           <header class="rg-product-heading">
             ${isConcept ? '<p class="rg-concept-label">Catalog concept</p>' : ''}
+            ${isGilgitiCap ? '<p class="pdp-cap-origin">Hand-rolled in Gilgit</p>' : ''}
             <h1 class="product_title entry-title">${escHtml(product.name)}</h1>
             <p class="price detail-font-size-12">
               ${product.sale_price && product.sale_price < product.regular_price ? `<span class="detail-font-size-13">${fmt(product.sale_price)}</span> <del class="detail-font-size-14">${fmt(product.regular_price)}</del>` : `<span class="woocommerce-Price-amount amount detail-font-size-13">${fmt(unitPrice)}</span>`}
@@ -167,8 +176,8 @@
           <div class="woocommerce-product-gallery">
             ${mainGalleryHtml}
             ${thumbStripHtml}
-            ${hasImages ? `<p class="gallery-caption" aria-live="polite" id="gallery-position"><span id="gallery-caption-text">Photo 1 of ${images.length}.</span> <button type="button" id="zoom-photo">Enlarge photo</button></p>` : ''}
-            ${heroImg?.generated ? '<p class="rg-concept-note">AI-generated product illustration</p>' : ''}
+            ${hasImages ? `<p class="gallery-caption" id="gallery-position"><span id="gallery-caption-text" aria-live="polite">${isGilgitiCap ? 'Full view · ' + escHtml(heroImg.colour) : 'Photo 1 of ' + images.length + '.'}</span> <button type="button" id="zoom-photo">Enlarge photo</button></p>` : ''}
+            ${heroImg?.generated ? `<p class="rg-concept-note">${isGilgitiCap ? 'AI-generated product photos' : 'AI-generated product illustration'}</p>` : ''}
           </div>
 
           <!-- Summary Column (.summary.entry-summary) -->
@@ -198,6 +207,7 @@
                       <button type="button" class="rg-size-btn is-disabled" disabled title="Currently out of stock in ${escHtml(u)}">${escHtml(u)}</button>
                     `).join('')}
                   </div>
+                  ${isGilgitiCap ? '<p class="pdp-cap-fit">Measure around your head just above your eyebrows and ears.</p>' : ''}
                 </div>
 
                 <!-- Colour Swatches -->
@@ -236,20 +246,25 @@
                   <button type="button" id="rg-qty-inc" aria-label="Increase quantity">+</button>
                 </div>
                 <button type="button" class="single_add_to_cart_button button alt detail-flex-1" id="rg-main-add-to-cart">
-                  Add to bag · ${fmt(unitPrice)}
+                  Add to bag${isGilgitiCap ? '' : ' · ' + fmt(unitPrice)}
                 </button>
                 <button type="button" class="rg-btn rg-btn--outline ${window.RG.wishlist && window.RG.wishlist.has(product.id) ? 'is-active' : ''} detail-width-6" data-rg-wishlist-toggle="${Number(product.id)}" aria-label="Save ${escHtml(product.name)} to Wishlist" aria-pressed="${window.RG.wishlist && window.RG.wishlist.has(product.id) ? 'true' : 'false'}">
                   <svg width="20" height="20" aria-hidden="true"><use href="#icon-heart"></use></svg>
                 </button>
               </div>
 
-              ${!isConcept ? `<div class="pdp-purchase-note">
+              ${isGilgitiCap ? `
+              <nav class="pdp-cap-policies" aria-label="Delivery and exchanges">
+                <a href="shipping-policy.html"><svg width="20" height="20" aria-hidden="true"><use href="#icon-truck"></use></svg><span><strong>Dispatches in ${minD}–${maxD} working days</strong><small>Cash on delivery available</small></span></a>
+                <a href="returns-exchange.html"><svg width="20" height="20" aria-hidden="true"><use href="#icon-check"></use></svg><span><strong>7-day size exchanges</strong><small>See exchange conditions</small></span></a>
+              </nav>` : !isConcept ? `<div class="pdp-purchase-note">
                 <p>${isMto
           ? `Made to order · ${minD}–${maxD} working days · advance payment`
           : `Dispatches in ${minD}–${maxD} working days · Cash on Delivery available`}</p>
               </div>
               <nav class="product-policy-links" aria-label="Purchase policies"><a href="shipping-policy.html">Delivery details</a><a href="returns-exchange.html">Exchange policy</a></nav>` : ''}
               <!-- Gift wrap & WhatsApp -->
+              ${isGilgitiCap ? '<details class="pdp-cap-extras"><summary>Gift wrap and sizing help</summary>' : ''}
               <div class="detail-display-12">
                 <label class="detail-font-size-16">
                   <input type="checkbox" id="rg-product-giftwrap"> Add heritage gift wrap (+PKR 300)
@@ -258,6 +273,7 @@
                   <svg width="15" height="15" aria-hidden="true"><use href="#icon-whatsapp"></use></svg> Need size help? WhatsApp Us
                 </a>
               </div>
+              ${isGilgitiCap ? '</details>' : ''}
             </form>
           </div>
         </div>
@@ -269,7 +285,7 @@
             <div class="rg-origin-card__title">
               <svg width="20" height="20" aria-hidden="true" class="detail-color-6"><use href="#icon-sparkles"></use></svg>
               <span>The Origin Card — ${escHtml(product.region)}</span>
-              ${product.verified ? '<span class="rg-badge rg-badge--verified">✓ Verified Provenance</span>' : '<span class="rg-badge rg-badge--hand-finished">Regional Review in Progress</span>'}
+              ${isGilgitiCap ? '' : product.verified ? '<span class="rg-badge rg-badge--verified">✓ Verified Provenance</span>' : '<span class="rg-badge rg-badge--hand-finished">Regional Review in Progress</span>'}
             </div>
             <button type="button" class="rg-btn rg-btn--outline rg-btn--sm" id="rg-origin-flip-btn" aria-expanded="false">Flip to Valley Map ↻</button>
           </div>
@@ -466,7 +482,7 @@
           </details>` : ''}
         </div>
 
-        ${pairProducts.length ? `
+        ${!isGilgitiCap && pairProducts.length ? `
         <!-- Frequently Bought Together Ensemble -->
         <section aria-label="Frequently Bought Together" class="detail-background-8">
           <div class="detail-display-19">
@@ -567,8 +583,25 @@
       const captionTextEl = document.getElementById('gallery-caption-text');
       const zoomBtn = document.getElementById('zoom-photo');
       const videoThumbBtn = document.getElementById('rg-video-thumb-btn');
+      const photoThumbs = Array.from(container.querySelectorAll('.woocommerce-product-gallery__thumb[data-rg-thumb]'));
+      const wornImg = mainBox?.querySelector('.pdp-worn-photo');
+      let wornPhoto = null;
+      const updateWornVisibility = () => {
+        wornImg.hidden = !wornPhoto || wornImg.getAttribute('src') !== wornPhoto.src || !wornImg.complete || !wornImg.naturalWidth;
+      };
+      if (wornImg) {
+        wornImg.addEventListener('load', updateWornVisibility);
+        wornImg.addEventListener('error', updateWornVisibility);
+      }
       const syncGalleryState = (mode, photoIdx = 0) => {
-        const photoThumbs = Array.from(container.querySelectorAll('.woocommerce-product-gallery__thumb[data-rg-thumb]'));
+        const photo = mode === 'photo' ? images[photoIdx] : null;
+        if (wornImg) {
+          wornPhoto = photo?.role === 'front' ? window.RG.ui.getCardLifestyleImage(product, photo) : null;
+          if (wornPhoto && wornImg.getAttribute('src') !== wornPhoto.src) {
+            wornImg.src = wornPhoto.src;
+          }
+          updateWornVisibility();
+        }
         if (mode === 'video') {
           photoThumbs.forEach((b) => { b.classList.remove('is-active'); b.setAttribute('aria-current', 'false'); });
           if (videoThumbBtn) {
@@ -581,6 +614,7 @@
           const safeIdx = Math.max(0, Math.min(images.length - 1, photoIdx));
           photoThumbs.forEach((b, idx) => {
             const active = idx === safeIdx;
+            if (wornImg) b.hidden = colourKey(images[idx].colour) !== colourKey(photo?.colour);
             b.classList.toggle('is-active', active);
             b.setAttribute('aria-current', active ? 'true' : 'false');
           });
@@ -588,21 +622,25 @@
             videoThumbBtn.classList.remove('is-active');
             videoThumbBtn.setAttribute('aria-current', 'false');
           }
-          if (captionTextEl) captionTextEl.textContent = `Photo ${safeIdx + 1} of ${Math.max(1, images.length)}.`;
+          if (captionTextEl) captionTextEl.textContent = wornImg && photo
+            ? `${capPhotoLabels[photo.role] || 'Photo'} · ${photo.colour}`
+            : `Photo ${safeIdx + 1} of ${Math.max(1, images.length)}.`;
           if (zoomBtn) zoomBtn.hidden = false;
         }
       };
+      if (wornImg) syncGalleryState('photo');
 
-      const openZoomModal = () => {
+      const openZoomModal = (showWorn = false) => {
         if (!mainImg || mainImg.hidden) return;
         const modal = document.getElementById('rg-quickview-modal');
         const body = document.getElementById('rg-quickview-body');
         if (!modal || !body) return;
-        const capTxt = captionTextEl ? captionTextEl.textContent : '';
+        const photo = showWorn ? wornPhoto : mainImg;
+        const capTxt = showWorn ? `On model · ${photo.colour}` : captionTextEl?.textContent || '';
         modal.setAttribute('aria-label', `Enlarged photograph of ${product.name}`);
         window.RG.render(body, `
           <figure>
-            <img src="${escHtml(mainImg.src)}" alt="${escHtml(mainImg.alt || product.name)}" class="detail-width-13">
+            <img src="${escHtml(photo.src)}" alt="${escHtml(photo.alt || product.name)}" class="detail-width-13">
             <figcaption class="detail-text-align-2">${escHtml(capTxt)} Illustrative photograph — ${escHtml(product.name)}</figcaption>
           </figure>
         `);
@@ -610,7 +648,7 @@
       };
 
       if (zoomBtn) {
-        zoomBtn.addEventListener('click', openZoomModal);
+        zoomBtn.addEventListener('click', () => openZoomModal());
       }
 
       const restoreImageGallery = () => {
@@ -659,7 +697,7 @@
             const diffY = e.changedTouches[0].clientY - touchStartY;
             // Trigger when horizontal swipe is dominant and exceeds 35px threshold
             if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 35) {
-              const thumbs = Array.from(container.querySelectorAll('.woocommerce-product-gallery__thumb'));
+              const thumbs = Array.from(container.querySelectorAll('.woocommerce-product-gallery__thumb:not([hidden])'));
               if (thumbs.length > 1) {
                 const activeIndex = thumbs.findIndex((t) => t.classList.contains('is-active'));
                 let targetIndex = activeIndex;
@@ -718,7 +756,7 @@
         if (mainBox && mainImg) {
             mainBox.addEventListener('click', (e) => {
               if (e.target.closest('video, [data-rg-pdp-video-toggle], .rg-product-video-overlay, .rg-video-toggle-pill') || mainBox.classList.contains('is-video-playing')) return;
-              openZoomModal();
+              openZoomModal(Boolean(wornPhoto && !wornImg.hidden && supportsHoverZoom && mainBox.matches(':hover')));
             });
           }
 
@@ -743,8 +781,8 @@
               });
               const lbl = document.getElementById('rg-selected-colour-label');
               if (lbl) lbl.textContent = btn.getAttribute('data-rg-colour-btn');
-              const colLabel = String(btn.getAttribute('data-rg-colour-btn') || '').replace(/\s*\(#[0-9A-Fa-f]{6}\)/, '').trim().toLowerCase();
-              const matchedIdx = images.findIndex((im) => im.colour && im.colour.toLowerCase() === colLabel);
+              const colLabel = colourKey(btn.getAttribute('data-rg-colour-btn'));
+              const matchedIdx = images.findIndex((im) => im.colour && colourKey(im.colour) === colLabel);
               if (matchedIdx >= 0 && images[matchedIdx] && mainImg) {
                 restoreImageGallery();
                 mainImg.src = images[matchedIdx].src;

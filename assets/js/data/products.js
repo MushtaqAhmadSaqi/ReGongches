@@ -4951,6 +4951,41 @@ window.RG_DATA.products = [
     "alt": "Loom Stripe Pencil Pouch in Ochre",
     "caption": "AI-generated product illustration",
     "generated": true,
+    "colour": "Ochre",
+    "image_height": 1120,
+    "role": "front"
+   },
+   {
+    "role": "side",
+    "src": "assets/img/products/loom-stripe-pencil-pouch/loom-stripe-pencil-pouch-photo-side-v1.webp",
+    "card_src": "assets/img/products/loom-stripe-pencil-pouch/loom-stripe-pencil-pouch-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Loom Stripe Pencil Pouch — Three-quarter view (Ochre)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Ochre"
+   },
+   {
+    "role": "detail",
+    "src": "assets/img/products/loom-stripe-pencil-pouch/loom-stripe-pencil-pouch-photo-detail-v1.webp",
+    "card_src": "assets/img/products/loom-stripe-pencil-pouch/loom-stripe-pencil-pouch-photo-detail-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Loom Stripe Pencil Pouch — Textile and stitching detail (Ochre)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Ochre"
+   },
+   {
+    "role": "lifestyle",
+    "src": "assets/img/products/loom-stripe-pencil-pouch/loom-stripe-pencil-pouch-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/loom-stripe-pencil-pouch/loom-stripe-pencil-pouch-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Loom Stripe Pencil Pouch — In use (Ochre)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
     "colour": "Ochre"
    }
   ]
@@ -5011,6 +5046,41 @@ window.RG_DATA.products = [
     "alt": "Felted Wool Slippers in Natural Grey",
     "caption": "AI-generated product illustration",
     "generated": true,
+    "colour": "Natural Grey",
+    "image_height": 1120,
+    "role": "front"
+   },
+   {
+    "role": "side",
+    "src": "assets/img/products/felted-wool-slippers/felted-wool-slippers-photo-side-v1.webp",
+    "card_src": "assets/img/products/felted-wool-slippers/felted-wool-slippers-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Felted Wool Slippers — Three-quarter view (Natural Grey)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Natural Grey"
+   },
+   {
+    "role": "detail",
+    "src": "assets/img/products/felted-wool-slippers/felted-wool-slippers-photo-detail-v1.webp",
+    "card_src": "assets/img/products/felted-wool-slippers/felted-wool-slippers-photo-detail-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Felted Wool Slippers — Textile and stitching detail (Natural Grey)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Natural Grey"
+   },
+   {
+    "role": "lifestyle",
+    "src": "assets/img/products/felted-wool-slippers/felted-wool-slippers-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/felted-wool-slippers/felted-wool-slippers-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Felted Wool Slippers — In use (Natural Grey)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
     "colour": "Natural Grey"
    }
   ]
@@ -5067,6 +5137,41 @@ window.RG_DATA.products = [
     "image_width": 896,
     "alt": "Embroidered Glasses Sleeve in Ink Blue",
     "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Ink Blue",
+    "image_height": 1120,
+    "role": "front"
+   },
+   {
+    "role": "side",
+    "src": "assets/img/products/embroidered-glasses-sleeve/embroidered-glasses-sleeve-photo-side-v1.webp",
+    "card_src": "assets/img/products/embroidered-glasses-sleeve/embroidered-glasses-sleeve-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Glasses Sleeve — Three-quarter view (Ink Blue)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Ink Blue"
+   },
+   {
+    "role": "detail",
+    "src": "assets/img/products/embroidered-glasses-sleeve/embroidered-glasses-sleeve-photo-detail-v1.webp",
+    "card_src": "assets/img/products/embroidered-glasses-sleeve/embroidered-glasses-sleeve-photo-detail-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Glasses Sleeve — Textile and stitching detail (Ink Blue)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Ink Blue"
+   },
+   {
+    "role": "lifestyle",
+    "src": "assets/img/products/embroidered-glasses-sleeve/embroidered-glasses-sleeve-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/embroidered-glasses-sleeve/embroidered-glasses-sleeve-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Glasses Sleeve — In use (Ink Blue)",
+    "caption": "AI-generated product photograph",
     "generated": true,
     "colour": "Ink Blue"
    }
@@ -5126,6 +5231,41 @@ window.RG_DATA.products = [
     "alt": "Woven Wool Laptop Sleeve in Sand and Charcoal",
     "caption": "AI-generated product illustration",
     "generated": true,
+    "colour": "Sand and Charcoal",
+    "image_height": 1120,
+    "role": "front"
+   },
+   {
+    "role": "side",
+    "src": "assets/img/products/woven-wool-laptop-sleeve/woven-wool-laptop-sleeve-photo-side-v1.webp",
+    "card_src": "assets/img/products/woven-wool-laptop-sleeve/woven-wool-laptop-sleeve-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Woven Wool Laptop Sleeve — Three-quarter view (Sand and Charcoal)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Sand and Charcoal"
+   },
+   {
+    "role": "detail",
+    "src": "assets/img/products/woven-wool-laptop-sleeve/woven-wool-laptop-sleeve-photo-detail-v1.webp",
+    "card_src": "assets/img/products/woven-wool-laptop-sleeve/woven-wool-laptop-sleeve-photo-detail-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Woven Wool Laptop Sleeve — Textile and stitching detail (Sand and Charcoal)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Sand and Charcoal"
+   },
+   {
+    "role": "lifestyle",
+    "src": "assets/img/products/woven-wool-laptop-sleeve/woven-wool-laptop-sleeve-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/woven-wool-laptop-sleeve/woven-wool-laptop-sleeve-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Woven Wool Laptop Sleeve — In use (Sand and Charcoal)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
     "colour": "Sand and Charcoal"
    }
   ]
@@ -5183,6 +5323,41 @@ window.RG_DATA.products = [
     "image_width": 896,
     "alt": "Geometric Wool Floor Cushion in Rust and Charcoal",
     "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Rust and Charcoal",
+    "image_height": 1120,
+    "role": "front"
+   },
+   {
+    "role": "side",
+    "src": "assets/img/products/geometric-wool-floor-cushion/geometric-wool-floor-cushion-photo-side-v1.webp",
+    "card_src": "assets/img/products/geometric-wool-floor-cushion/geometric-wool-floor-cushion-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Geometric Wool Floor Cushion — Three-quarter view (Rust and Charcoal)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Rust and Charcoal"
+   },
+   {
+    "role": "detail",
+    "src": "assets/img/products/geometric-wool-floor-cushion/geometric-wool-floor-cushion-photo-detail-v1.webp",
+    "card_src": "assets/img/products/geometric-wool-floor-cushion/geometric-wool-floor-cushion-photo-detail-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Geometric Wool Floor Cushion — Textile and stitching detail (Rust and Charcoal)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Rust and Charcoal"
+   },
+   {
+    "role": "lifestyle",
+    "src": "assets/img/products/geometric-wool-floor-cushion/geometric-wool-floor-cushion-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/geometric-wool-floor-cushion/geometric-wool-floor-cushion-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Geometric Wool Floor Cushion — In use (Rust and Charcoal)",
+    "caption": "AI-generated product photograph",
     "generated": true,
     "colour": "Rust and Charcoal"
    }
@@ -5242,6 +5417,41 @@ window.RG_DATA.products = [
     "alt": "Striped Cotton Placemat Set in Ink and Cream",
     "caption": "AI-generated product illustration",
     "generated": true,
+    "colour": "Ink and Cream",
+    "image_height": 1120,
+    "role": "front"
+   },
+   {
+    "role": "side",
+    "src": "assets/img/products/striped-cotton-placemat-set/striped-cotton-placemat-set-photo-side-v1.webp",
+    "card_src": "assets/img/products/striped-cotton-placemat-set/striped-cotton-placemat-set-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Striped Cotton Placemat Set — Three-quarter view (Ink and Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Ink and Cream"
+   },
+   {
+    "role": "detail",
+    "src": "assets/img/products/striped-cotton-placemat-set/striped-cotton-placemat-set-photo-detail-v1.webp",
+    "card_src": "assets/img/products/striped-cotton-placemat-set/striped-cotton-placemat-set-photo-detail-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Striped Cotton Placemat Set — Textile and stitching detail (Ink and Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Ink and Cream"
+   },
+   {
+    "role": "lifestyle",
+    "src": "assets/img/products/striped-cotton-placemat-set/striped-cotton-placemat-set-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/striped-cotton-placemat-set/striped-cotton-placemat-set-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Striped Cotton Placemat Set — In use (Ink and Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
     "colour": "Ink and Cream"
    }
   ]
@@ -5300,6 +5510,41 @@ window.RG_DATA.products = [
     "alt": "Oatmeal Wool Throw in Oatmeal",
     "caption": "AI-generated product illustration",
     "generated": true,
+    "colour": "Oatmeal",
+    "image_height": 1120,
+    "role": "front"
+   },
+   {
+    "role": "side",
+    "src": "assets/img/products/oatmeal-wool-throw/oatmeal-wool-throw-photo-side-v1.webp",
+    "card_src": "assets/img/products/oatmeal-wool-throw/oatmeal-wool-throw-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Oatmeal Wool Throw — Three-quarter view (Oatmeal)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Oatmeal"
+   },
+   {
+    "role": "detail",
+    "src": "assets/img/products/oatmeal-wool-throw/oatmeal-wool-throw-photo-detail-v1.webp",
+    "card_src": "assets/img/products/oatmeal-wool-throw/oatmeal-wool-throw-photo-detail-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Oatmeal Wool Throw — Textile and stitching detail (Oatmeal)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Oatmeal"
+   },
+   {
+    "role": "lifestyle",
+    "src": "assets/img/products/oatmeal-wool-throw/oatmeal-wool-throw-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/oatmeal-wool-throw/oatmeal-wool-throw-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Oatmeal Wool Throw — In use (Oatmeal)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
     "colour": "Oatmeal"
    }
   ]
@@ -5357,6 +5602,41 @@ window.RG_DATA.products = [
     "image_width": 896,
     "alt": "Embroidered Table Napkin Set in Ivory",
     "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Ivory",
+    "image_height": 1120,
+    "role": "front"
+   },
+   {
+    "role": "side",
+    "src": "assets/img/products/embroidered-table-napkin-set/embroidered-table-napkin-set-photo-side-v1.webp",
+    "card_src": "assets/img/products/embroidered-table-napkin-set/embroidered-table-napkin-set-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Table Napkin Set — Three-quarter view (Ivory)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Ivory"
+   },
+   {
+    "role": "detail",
+    "src": "assets/img/products/embroidered-table-napkin-set/embroidered-table-napkin-set-photo-detail-v1.webp",
+    "card_src": "assets/img/products/embroidered-table-napkin-set/embroidered-table-napkin-set-photo-detail-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Table Napkin Set — Textile and stitching detail (Ivory)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Ivory"
+   },
+   {
+    "role": "lifestyle",
+    "src": "assets/img/products/embroidered-table-napkin-set/embroidered-table-napkin-set-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/embroidered-table-napkin-set/embroidered-table-napkin-set-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Embroidered Table Napkin Set — In use (Ivory)",
+    "caption": "AI-generated product photograph",
     "generated": true,
     "colour": "Ivory"
    }
@@ -5417,6 +5697,41 @@ window.RG_DATA.products = [
     "alt": "Tea Table Textile Gift Set in Cream and Ochre",
     "caption": "AI-generated product illustration",
     "generated": true,
+    "colour": "Cream and Ochre",
+    "image_height": 1120,
+    "role": "front"
+   },
+   {
+    "role": "side",
+    "src": "assets/img/products/tea-table-textile-gift-set/tea-table-textile-gift-set-photo-side-v1.webp",
+    "card_src": "assets/img/products/tea-table-textile-gift-set/tea-table-textile-gift-set-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Tea Table Textile Gift Set — Three-quarter view (Cream and Ochre)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Cream and Ochre"
+   },
+   {
+    "role": "detail",
+    "src": "assets/img/products/tea-table-textile-gift-set/tea-table-textile-gift-set-photo-detail-v1.webp",
+    "card_src": "assets/img/products/tea-table-textile-gift-set/tea-table-textile-gift-set-photo-detail-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Tea Table Textile Gift Set — Textile and stitching detail (Cream and Ochre)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Cream and Ochre"
+   },
+   {
+    "role": "lifestyle",
+    "src": "assets/img/products/tea-table-textile-gift-set/tea-table-textile-gift-set-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/tea-table-textile-gift-set/tea-table-textile-gift-set-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Tea Table Textile Gift Set — In use (Cream and Ochre)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
     "colour": "Cream and Ochre"
    }
   ]
@@ -5474,6 +5789,41 @@ window.RG_DATA.products = [
     "image_width": 896,
     "alt": "Winter Warmth Gift Set in Walnut and Cream",
     "caption": "AI-generated product illustration",
+    "generated": true,
+    "colour": "Walnut and Cream",
+    "image_height": 1120,
+    "role": "front"
+   },
+   {
+    "role": "side",
+    "src": "assets/img/products/winter-warmth-gift-set/winter-warmth-gift-set-photo-side-v1.webp",
+    "card_src": "assets/img/products/winter-warmth-gift-set/winter-warmth-gift-set-photo-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Winter Warmth Gift Set — Three-quarter view (Walnut and Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Walnut and Cream"
+   },
+   {
+    "role": "detail",
+    "src": "assets/img/products/winter-warmth-gift-set/winter-warmth-gift-set-photo-detail-v1.webp",
+    "card_src": "assets/img/products/winter-warmth-gift-set/winter-warmth-gift-set-photo-detail-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Winter Warmth Gift Set — Textile and stitching detail (Walnut and Cream)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Walnut and Cream"
+   },
+   {
+    "role": "lifestyle",
+    "src": "assets/img/products/winter-warmth-gift-set/winter-warmth-gift-set-photo-lifestyle-v1.webp",
+    "card_src": "assets/img/products/winter-warmth-gift-set/winter-warmth-gift-set-photo-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Winter Warmth Gift Set — In use (Walnut and Cream)",
+    "caption": "AI-generated product photograph",
     "generated": true,
     "colour": "Walnut and Cream"
    }
