@@ -49,7 +49,7 @@ window.RG_DATA.products = [
    "lining": "Breathable cotton headband lining",
    "closure": "Fitted crown"
   },
-  "short_description": "A rolled-brim sheep wool cap shaped by hand in Gilgit. Warm in winter, breathable indoors, and sized by head circumference so it sits right the first time.",
+  "short_description": "Hand-rolled sheep wool keeps you warm on cool days, while a breathable cotton band sits softly against your forehead. Choose your size by head circumference for a comfortable fit.",
   "description_html": "<p>The Gilgiti cap is one of the most recognisable pieces of dress in the north, and this one is made the slow way. Ustad Karim Khan begins with local sheep wool, which is washed, spun and woven into a dense cloth before being cut, stitched and rolled into the cap's characteristic brim.</p><p>The result has real structure. The rolled band holds its shape without feeling stiff, and the wool keeps warmth in on cold mornings while still breathing indoors. Because the brim is rolled by hand, you can adjust how it sits: tighter for a neat, formal look, looser for everyday wear.</p><p>Wear it with a waistcoat and shalwar kameez for a wedding or Eid, or with a plain jacket for a university cultural day. It is also a thoughtful gift for anyone from the north living away from home across Pakistan.</p><p>Every cap is checked for even rolling, clean stitching and accurate sizing in centimetres before it leaves our workshop. Small differences in tone and texture are the natural mark of handwork, not a flaw.</p>",
   "highlights": [
    "Hand-rolled, adjustable brim holds its shape over seasons of wear",
@@ -122,11 +122,11 @@ window.RG_DATA.products = [
     "role": "front"
    },
    {
-    "src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-photo-side-v1.webp",
-    "card_src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-photo-side-v1-card.webp",
+    "src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-photo-side-v2.webp",
+    "card_src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-photo-side-v2-card.webp",
     "image_width": 1122,
     "image_height": 1402,
-    "alt": "Traditional Gilgiti Cap — Side three-quarter view (Natural Cream)",
+    "alt": "Traditional Gilgiti Cap — Low three-quarter view (Natural Cream)",
     "caption": "AI-generated product photograph",
     "generated": true,
     "colour": "Natural Cream",
@@ -148,23 +148,77 @@ window.RG_DATA.products = [
     "card_src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-photo-lifestyle-v1-card.webp",
     "image_width": 1122,
     "image_height": 1402,
-    "alt": "Traditional Gilgiti Cap — Worn or carried naturally (Natural Cream)",
+    "alt": "Traditional Gilgiti Cap worn by a model in Natural Cream",
     "caption": "AI-generated product photograph",
     "generated": true,
     "colour": "Natural Cream",
     "role": "lifestyle"
    },
    {
-    "src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-hero-charcoal.webp",
-    "alt": "Traditional Gilgiti Cap — Studio view in Charcoal",
-    "caption": "Illustrative image",
-    "colour": "Charcoal"
+    "src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-photo-charcoal-front-v1.webp",
+    "card_src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-photo-charcoal-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Traditional Gilgiti Cap — Full view (Charcoal)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Charcoal",
+    "role": "front"
    },
    {
-    "src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-hero-walnut-brown.webp",
-    "alt": "Traditional Gilgiti Cap — Studio view in Walnut Brown",
-    "caption": "Illustrative image",
-    "colour": "Walnut Brown"
+    "src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-photo-charcoal-side-v1.webp",
+    "card_src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-photo-charcoal-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Traditional Gilgiti Cap — Low three-quarter view (Charcoal)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Charcoal",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-photo-charcoal-lifestyle-v1.webp",
+    "card_src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-photo-charcoal-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Traditional Gilgiti Cap — Worn by a model (Charcoal)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Charcoal",
+    "role": "lifestyle"
+   },
+   {
+    "src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-photo-walnut-front-v1.webp",
+    "card_src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-photo-walnut-front-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Traditional Gilgiti Cap — Full view (Walnut Brown)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Walnut Brown",
+    "role": "front"
+   },
+   {
+    "src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-photo-walnut-side-v1.webp",
+    "card_src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-photo-walnut-side-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Traditional Gilgiti Cap — Low three-quarter view (Walnut Brown)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Walnut Brown",
+    "role": "side"
+   },
+   {
+    "src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-photo-walnut-lifestyle-v1.webp",
+    "card_src": "assets/img/products/traditional-gilgiti-cap/traditional-gilgiti-cap-photo-walnut-lifestyle-v1-card.webp",
+    "image_width": 1122,
+    "image_height": 1402,
+    "alt": "Traditional Gilgiti Cap — Worn by a model (Walnut Brown)",
+    "caption": "AI-generated product photograph",
+    "generated": true,
+    "colour": "Walnut Brown",
+    "role": "lifestyle"
    }
   ]
  },

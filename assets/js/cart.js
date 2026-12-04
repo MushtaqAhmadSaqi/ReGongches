@@ -106,10 +106,12 @@
       const customNote = clampText(options.customNote, 280);
       const addQty = clampQty(qty);
       const key = `${product.id}__${size}__${colour}__${customNote}`;
+      const selectedImage = options.image && product.images?.find(photo => photo.src === options.image)?.src;
 
       const existing = state.items.find((item) => item.key === key);
       if (existing) {
         existing.qty = Math.min(99, Math.max(1, clampQty(existing.qty) + addQty));
+        if (selectedImage) existing.image = selectedImage;
       } else {
         state.items.push({
           key,
@@ -118,7 +120,7 @@
           name: product.name,
           price: product.sale_price || product.price,
           regular_price: product.regular_price,
-          image: product.images && product.images[0] ? product.images[0].src : '',
+          image: selectedImage || product.images?.[0]?.src || '',
           region: product.region,
           availability: product.availability,
           craft_type: product.craft_type,

@@ -5,13 +5,11 @@
     control.type = 'button';
     control.className = 'hero-motion-control';
     const syncVideoControl = () => {
-      control.textContent = heroVideo.paused ? 'Play background video' : 'Pause background video';
+      const action = heroVideo.paused ? 'Play' : 'Pause';
+      control.textContent = `${action} film`;
+      control.setAttribute('aria-label', `${action} background film`);
     };
-    control.addEventListener('click', async () => {
-      if (!heroVideo.paused) {
-        heroVideo.pause();
-        return;
-      }
+    const startVideo = async () => {
       if (!heroVideo.hasAttribute('src')) heroVideo.src = heroVideo.dataset.src;
       heroVideo.hidden = false;
       control.disabled = true;
@@ -29,6 +27,13 @@
         control.disabled = false;
         control.removeAttribute('aria-busy');
       }
+    };
+    control.addEventListener('click', () => {
+      if (heroVideo.paused) {
+        startVideo();
+      } else {
+        heroVideo.pause();
+      }
     });
     heroVideo.addEventListener('play', syncVideoControl);
     heroVideo.addEventListener('pause', syncVideoControl);
@@ -42,6 +47,7 @@
     motion.addEventListener('change', respectMotion);
     heroVideo.after(control);
     respectMotion();
+    if (!motion.matches) startVideo();
   }
   const menu = document.getElementById('shop-links');
   const trigger = document.getElementById('shop-menu-trigger');

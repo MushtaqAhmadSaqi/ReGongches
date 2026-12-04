@@ -894,7 +894,8 @@
             const colour = colEl ? colEl.getAttribute('data-rg-colour-btn') : 'Default';
             const customNote = customEl ? customEl.value.trim() : '';
 
-            window.RG.cart.addItem(product.id, qty, { size, colour, customNote });
+            const colourPhoto = wornImg && images.find(photo => photo.role === 'front' && colourKey(photo.colour) === colourKey(colour));
+            window.RG.cart.addItem(product.id, qty, { size, colour, customNote, image: colourPhoto?.src });
             if (wrapEl && wrapEl.checked) {
               window.RG.cart.setGiftWrap(true);
             }

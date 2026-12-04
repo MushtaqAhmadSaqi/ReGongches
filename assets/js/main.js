@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
  ReGongches Main Application Bootstrapper (assets/js/main.js)
  Initialises global header/footer interactions, theme presets, search,
  mini-cart, compare tray, gift finder quiz, cap size finder, hotspots,
@@ -861,8 +861,13 @@
         if (breadcrumbEl) breadcrumbEl.textContent = art.name;
         const artProds = window.RG.data.getProducts().filter((p) => p.artisan_id === art.id);
         window.RG.render(singleArtBox, `
- <div class="detail-display-6">
- <img src="${escHtml(safeUrl(art.avatar, ''))}" alt="${escHtml(art.name)}" class="detail-width-4" width="140" height="140">
+ <div class="detail-display-6${art.avatarCaption ? ' artisan-profile--illustrated' : ''}">
+ ${art.avatarCaption
+   ? `<figure class="artisan-profile__portrait">
+     <img src="${escHtml(safeUrl(art.avatar, ''))}" alt="Illustrative portrait of ${escHtml(art.name)}" width="280" height="280">
+     <figcaption>${escHtml(art.avatarCaption)}</figcaption>
+    </figure>`
+   : `<img src="${escHtml(safeUrl(art.avatar, ''))}" alt="${escHtml(art.name)}" class="detail-width-4" width="140" height="140">`}
  <div>
  <span class="rg-badge rg-badge--handmade">${escHtml((art.district || art.region || '').trim())}</span>
  <h1 class="detail-margin-block-3">${escHtml(art.name)}</h1>
