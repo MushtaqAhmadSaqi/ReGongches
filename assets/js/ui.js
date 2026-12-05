@@ -610,10 +610,7 @@
               const selColEl = body.querySelector('[data-qv-colour].rg-btn--secondary');
               const size = selSizeEl ? selSizeEl.getAttribute('data-qv-size') : sizes[0];
               const colour = selColEl ? selColEl.getAttribute('data-qv-colour') : colours[0];
-              window.RG.cart.addItem(product.id, 1, { size, colour });
-              this.closeModal('rg-quickview-modal');
-              this.openDrawer('rg-minicart-drawer');
-              this.toast(`Added to your bag: ${product.name} (${size}).`, { viewCart: true });
+              this.addToBag(addBtn, () => window.RG.cart.addItem(product.id, 1, { size, colour }));
             });
           }
 
@@ -716,7 +713,7 @@
         },
 
         _onDialogClosed(panel) {
-          this._detachFallbackTrap();
+          if (this._fallbackTrapPanel === panel) this._detachFallbackTrap();
           if (panel) {
             panel.classList.remove('is-open');
             panel.querySelectorAll('video').forEach((video) => video.pause());
@@ -730,7 +727,7 @@
           }
         },
 
-        openModal(id) {
+        openModal(id, returnFocus) {
           this._ensureActivationTracking();
           const panel = document.getElementById(id);
           if (!panel || panel.open) return;
@@ -738,15 +735,14 @@
           if (!alreadyOpen) {
             const activeEl = document.activeElement;
             const recentClick = this._lastActivatedEl && (Date.now() - this._lastActivatedAt) < 350 && document.contains(this._lastActivatedEl);
-            const candidate = recentClick
+            const candidate = returnFocus || (recentClick
               ? this._lastActivatedEl
-              : (activeEl && activeEl !== document.body && !activeEl.closest('dialog[open]') ? activeEl : this._lastActivatedEl);
+              : (activeEl && activeEl !== document.body && !activeEl.closest('dialog[open]') ? activeEl : this._lastActivatedEl));
             if (candidate && document.contains(candidate)) {
               this._lastFocusEl = candidate;
             }
           }
           if (alreadyOpen) {
-            this._lastFocusEl = null;
             document.querySelectorAll('dialog[open]').forEach((openDlg) => {
               openDlg.classList.remove('is-open');
               if (openDlg.close) openDlg.close();
@@ -766,8 +762,109 @@
           }
           document.documentElement.classList.add('has-open-dialog');
         },
-        openDrawer(id) {
-          this.openModal(id === 'rg-filter-drawer' ? 'filter-dialog' : id);
+        openDrawer(id, returnFocus) {
+          this.openModal(id === 'rg-filter-drawer' ? 'filter-dialog' : id, returnFocus);
+        },
+        addToBag(button, addItems) {
+          if (this._openingBag || button.hasAttribute('data-rg-added')) return;
+
+          const previousDialog = document.querySelector('dialog[open]');
+          const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const flight = reducedMotion ? null : this.prepareBagParcel(button, previousDialog);
+          this._holdBagCount = Boolean(flight);
+          if (!addItems()) {
+            this._holdBagCount = false;
+            return;
+          }
+          const originalLabel = document.createElement('span');
+          originalLabel.className = 'rg-add-original-label';
+          originalLabel.append(...button.childNodes);
+          const confirmation = document.createElement('span');
+          confirmation.className = 'rg-add-confirmation';
+          confirmation.textContent = '✓ Added';
+          button.append(originalLabel, confirmation);
+          button.setAttribute('data-rg-added', '');
+
+          const openBag = () => {
+            this._openingBag = false;
+            this._holdBagCount = false;
+            this.renderBagCount(window.RG.cart.getSummary().count);
+            if (document.querySelector('dialog[open]') === previousDialog) {
+              this.openDrawer('rg-minicart-drawer', previousDialog ? null : button);
+            }
+          };
+          this._openingBag = true;
+          if (flight) flight().then(openBag, openBag);
+          else if (reducedMotion) openBag();
+          else setTimeout(openBag, 140);
+
+          setTimeout(() => {
+            if (originalLabel.parentNode === button) button.replaceChildren(...originalLabel.childNodes);
+            button.removeAttribute('data-rg-added');
+          }, 500);
+        },
+        prepareBagParcel(button, dialog) {
+          const image = document.querySelector(dialog ? '#rg-qv-main-img' : '#rg-gallery-main-img');
+          const bagIcon = document.querySelector('.mast-bag svg');
+          const target = bagIcon?.getBoundingClientRect();
+          if (!image?.naturalWidth || !target?.width || !bagIcon.animate ||
+            target.top < 0 || target.bottom > window.innerHeight ||
+            target.left < 0 || target.right > window.innerWidth) return null;
+
+          const source = image.getBoundingClientRect();
+          const visibleTop = Math.max(target.bottom + 12, source.top);
+          const visibleBottom = Math.min(window.innerHeight, source.bottom);
+          const origin = visibleBottom - visibleTop >= 96 ? source : button.getBoundingClientRect();
+          const x = origin.left + origin.width / 2;
+          const y = origin === source ? (visibleTop + visibleBottom) / 2 : origin.top + origin.height / 2;
+          const endX = target.left + target.width / 2;
+          const endY = target.top + target.height / 2;
+          const size = 84;
+          const thumbnail = image.currentSrc || image.src;
+          return async () => {
+            const parcel = document.createElement('div');
+            parcel.className = 'rg-bag-parcel';
+            parcel.setAttribute('aria-hidden', 'true');
+            if (dialog && !parcel.showPopover) return;
+            if (parcel.showPopover) parcel.setAttribute('popover', 'manual');
+            parcel.style.left = `${x - size / 2}px`;
+            parcel.style.top = `${y - size / 2}px`;
+            const photo = document.createElement('img');
+            photo.src = thumbnail;
+            photo.alt = '';
+            const wrap = document.createElement('span');
+            wrap.className = 'rg-bag-parcel-wrap';
+            parcel.append(photo, wrap);
+            (dialog || document.body).append(parcel);
+            try {
+              parcel.showPopover?.();
+              const frames = [
+                { transform: 'translate(0, 0) scale(1)', opacity: 1, offset: 0 },
+                { transform: 'translate(0, -12px) scale(1.04)', opacity: 1, offset: 0.18 },
+                { transform: 'translate(0, -12px) scale(.78)', opacity: 1, offset: 0.42 }
+              ];
+              const dx = endX - x;
+              const dy = endY - y + 12;
+              for (let step = 1; step <= 8; step++) {
+                const progress = step / 8;
+                const t = progress * progress * (3 - 2 * progress);
+                const arc = Math.min(68, Math.abs(dx) * 0.28 + 24) * 4 * t * (1 - t);
+                const scale = 0.78 - 0.63 * t;
+                frames.push({
+                  transform: `translate(${dx * t}px, ${-12 + dy * t - arc}px) scale(${scale})`,
+                  opacity: step === 8 ? 0 : 1,
+                  offset: 0.42 + 0.58 * progress
+                });
+              }
+              await parcel.animate(frames, { duration: 590, fill: 'forwards' }).finished;
+              if (document.querySelector('dialog[open]') === dialog) {
+                bagIcon.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }],
+                  { duration: 180, easing: 'ease-out' });
+              }
+            } finally {
+              parcel.remove();
+            }
+          };
         },
         closeModal(id) {
           const panel = document.getElementById(id);
@@ -784,125 +881,115 @@
           document.querySelectorAll('dialog[open]').forEach((panel) => this.closeModal(panel.id));
         },
 
+        renderBagCount(count) {
+          if (this._holdBagCount) return;
+          const motionEnabled = window.matchMedia?.('(prefers-reduced-motion: no-preference)').matches;
+          const previousCount = this._renderedBagCount;
+          this._renderedBagCount = count;
+
+          document.querySelectorAll('[data-rg-cart-count]').forEach((el) => {
+            const trigger = el.closest('button[data-rg-open-drawer]');
+            if (trigger) trigger.setAttribute('aria-label', `Shopping bag, ${count} ${count === 1 ? 'item' : 'items'}`);
+            if (el.textContent.trim() === String(count)) return;
+            el.textContent = String(count);
+            if (trigger && previousCount !== undefined && motionEnabled) {
+              el.animate?.([{ opacity: 0.55 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
+            }
+          });
+        },
+
         renderMiniCart() {
           const summary = window.RG.cart.getSummary();
           const fmt = window.RG.data.formatPKR;
-          const activeKey = document.activeElement && document.activeElement.getAttribute ? document.activeElement.getAttribute('data-rg-minicart-qty') : null;
-
-          document.querySelectorAll('[data-rg-cart-count]').forEach((el) => {
-            const count = String(summary.count);
-            const trigger = el.closest('button[data-rg-open-drawer]');
-            if (trigger) trigger.setAttribute('aria-label', `Shopping bag, ${count} ${summary.count === 1 ? 'item' : 'items'}`);
-            if (el.textContent.trim() === count) return;
-            el.textContent = count;
-            el.classList.add('is-bouncing');
-            setTimeout(() => el.classList.remove('is-bouncing'), 250);
-          });
+          this.renderBagCount(summary.count);
 
           const body = document.getElementById('rg-minicart-body');
           const footer = document.getElementById('rg-minicart-footer');
           if (!body || !footer) return;
 
-          const isUnlocked = summary.freeShippingRemaining <= 0;
-          const shipMsg = !isUnlocked
-            ? `Add <strong>${fmt(summary.freeShippingRemaining)}</strong> more for free delivery across Pakistan.`
-            : `<span class="detail-color-9"><svg width="15" height="15" aria-hidden="true"><use href="#icon-check"></use></svg> You've unlocked free delivery across Pakistan!</span>`;
+          const active = document.activeElement;
+          const control = ['data-rg-cart-dec', 'data-rg-minicart-qty', 'data-rg-cart-inc', 'data-rg-cart-remove']
+            .find((attr) => active?.hasAttribute(attr) && active.closest('#rg-minicart-body'));
+          const activeKey = control && active.getAttribute(control);
+          const previousRow = activeKey ? active.closest('.rg-bag-item') : null;
+          const previousIndex = previousRow ? Array.from(body.querySelectorAll('.rg-bag-item')).indexOf(previousRow) : -1;
 
-          if (summary.items.length === 0) {
-            const suggested = window.RG.data.getProducts().slice(0, 3);
+          if (!summary.items.length) {
             window.RG.render(body, `
-          <div class="detail-text-align-4">
-            <p class="detail-font-family-1">Your bag is empty. Browse pieces from Gilgit and Hunza or explore the full collection.</p>
-            <a href="shop.html" class="rg-btn rg-btn--primary rg-btn--sm">Explore the collection</a>
-          </div>
-          <hr class="rg-stitch-line detail-margin-block-7">
-          <h4 class="detail-font-size-54">Pieces to explore</h4>
-          <div class="detail-display-44">
-            ${suggested.map((p) => {
-              const sImg = p.images && p.images[0] && p.images[0].src;
-              return `
-              <div class="detail-display-45">
-                ${sImg
-                  ? `<img src="${escHtml(safeUrl(sImg, ''))}" alt="${escHtml(p.name)}" width="52" height="64" class="detail-width-19">`
-                  : `<span class="detail-width-20">${this.renderMediaPlaceholder(p, 'thumb')}</span>`}
-                <div class="detail-flex-3">
-                  <a href="product.html?id=${encodeURIComponent(p.id)}" class="detail-font-weight-8">${escHtml(p.name)}</a>
-                  <span class="detail-font-size-39">${fmt(p.price)}</span>
-                </div>
-                <button type="button" class="rg-btn rg-btn--outline rg-btn--sm" data-rg-add-to-cart="${escHtml(p.id)}">+ Add</button>
+              <div class="rg-bag-empty">
+                <p>Your bag is empty.</p>
+                <a href="shop.html" class="rg-btn rg-btn--primary">Explore the collection</a>
               </div>
-            `;
-            }).join('')}
-          </div>
-        `);
+            `);
             window.RG.render(footer, '');
+            footer.hidden = true;
+            if (activeKey) body.querySelector('a')?.focus({ preventScroll: true });
             return;
           }
 
           window.RG.render(body, `
-        <div class="rg-shipping-bar ${isUnlocked ? 'is-unlocked' : ''}">
-          <div class="detail-font-size-55">${shipMsg}</div>
-          <div class="rg-shipping-bar__track">
-            <div class="rg-shipping-bar__fill" data-progress="${Number(summary.freeShippingProgress) || 0}"></div>
-          </div>
-        </div>
-        <div class="detail-display-46">
-          ${summary.items.map((item) => `
-            <div class="detail-display-47">
-              <a href="product.html?id=${encodeURIComponent(item.productId)}">
-                ${item.image
-              ? `<img src="${escHtml(safeUrl(item.image, ''))}" alt="${escHtml(item.name)}" width="64" height="80" class="detail-width-21">`
-              : `<span class="detail-display-48">${this.renderMediaPlaceholder(item, 'thumb')}</span>`}
-              </a>
-              <div class="detail-flex-3">
-                <div class="detail-display-49">
-                  <a href="product.html?id=${encodeURIComponent(item.productId)}" class="detail-font-weight-9">${escHtml(item.name)}</a>
-                  <button type="button" aria-label="Remove ${escHtml(item.name)}" data-rg-cart-remove="${escHtml(item.key)}" class="detail-color-4">✕</button>
-                </div>
-                <div class="detail-font-size-56">
-                  ${escHtml(item.size)} · ${escHtml(String(item.colour || '').replace(/\s*\(#[0-9A-Fa-f]{6}\)/, ''))}
-                </div>
-                <div class="detail-display-50">
-                  <div class="quantity detail-height-1">
-                    <button type="button" data-rg-cart-dec="${escHtml(item.key)}" aria-label="Decrease quantity for ${escHtml(item.name)}">−</button>
-                    <input type="number" class="qty detail-width-23" value="${Number(item.qty) || 1}" min="1" max="99" data-rg-minicart-qty="${escHtml(item.key)}" aria-label="Quantity for ${escHtml(item.name)}">
-                    <button type="button" data-rg-cart-inc="${escHtml(item.key)}" aria-label="Increase quantity for ${escHtml(item.name)}">+</button>
+            <ul class="rg-bag-items" role="list">
+              ${summary.items.map((item) => {
+                const key = escHtml(item.key);
+                const name = escHtml(item.name);
+                const image = safeUrl(item.image, '');
+                const colour = String(item.colour || '').replace(/\s*\(#[0-9a-f]{6}\)/i, '').trim();
+                const options = [item.size === 'Standard' ? '' : item.size, colour === 'Default' ? '' : colour].filter(Boolean);
+                return `<li class="rg-bag-item">
+                  <div class="rg-bag-image">
+                    ${image ? `<img src="${escHtml(image)}" alt="" width="76" height="95">` : this.renderMediaPlaceholder(item, 'thumb')}
                   </div>
-                  <strong class="rg-tabular detail-font-size-57">${fmt((Number(item.price) || 0) * (Number(item.qty) || 1))}</strong>
-                </div>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      `);
+                  <div class="rg-bag-item-copy">
+                    <a class="rg-bag-item-name" href="product.html?id=${encodeURIComponent(item.productId)}">${name}</a>
+                    ${options.length ? `<p class="rg-bag-item-options">${escHtml(options.join(' · '))}</p>` : ''}
+                    ${item.customNote ? `<p class="rg-bag-item-options">${escHtml(item.customNote)}</p>` : ''}
+                    <div class="rg-bag-item-controls">
+                      <div class="rg-bag-stepper">
+                        <button type="button" data-rg-cart-dec="${key}" aria-label="Decrease quantity for ${name}" ${item.qty === 1 ? 'disabled' : ''}>−</button>
+                        <input type="number" inputmode="numeric" value="${item.qty}" min="1" max="99" data-rg-minicart-qty="${key}" aria-label="Quantity for ${name}">
+                        <button type="button" data-rg-cart-inc="${key}" aria-label="Increase quantity for ${name}" ${item.qty === 99 ? 'disabled' : ''}>+</button>
+                      </div>
+                      <strong class="rg-bag-price">${fmt(item.price * item.qty)}</strong>
+                    </div>
+                    <button type="button" class="rg-bag-remove" data-rg-cart-remove="${key}" aria-label="Remove ${name}">Remove</button>
+                  </div>
+                </li>`;
+              }).join('')}
+            </ul>
+          `);
 
-          body.querySelectorAll('[data-rg-minicart-qty]').forEach((qtyField) => {
-            qtyField.addEventListener('change', () => {
-              const k = qtyField.getAttribute('data-rg-minicart-qty');
-              const parsed = Math.trunc(Number(qtyField.value));
-              const qty = Number.isFinite(parsed) ? Math.max(1, Math.min(99, parsed)) : 1;
-              window.RG.cart.updateQty(k, qty);
+          body.querySelectorAll('[data-rg-minicart-qty]').forEach((field) => {
+            field.addEventListener('change', () => {
+              const value = Math.trunc(Number(field.value));
+              const qty = Number.isFinite(value) ? Math.max(1, Math.min(99, value)) : 1;
+              const key = field.getAttribute('data-rg-minicart-qty');
+              const current = summary.items.find((item) => item.key === key);
+              field.value = String(qty);
+              if (current && current.qty !== qty) window.RG.cart.updateQty(key, qty);
             });
           });
 
           if (activeKey) {
-            const refocused = body.querySelector(`[data-rg-minicart-qty="${CSS.escape(activeKey)}"]`);
-            if (refocused) refocused.focus();
+            const key = CSS.escape(activeKey);
+            const sameControl = body.querySelector(`[${control}="${key}"]:not(:disabled)`);
+            const quantity = body.querySelector(`[data-rg-minicart-qty="${key}"]`);
+            const rows = body.querySelectorAll('.rg-bag-item');
+            const nextRemove = rows[Math.min(previousIndex, rows.length - 1)]?.querySelector('[data-rg-cart-remove]');
+            (sameControl || quantity || nextRemove)?.focus({ preventScroll: true });
           }
 
+          footer.hidden = false;
           window.RG.render(footer, `
-        <label class="detail-display-51">
-          <span><input type="checkbox" data-rg-giftwrap-toggle ${summary.giftWrap ? 'checked' : ''}> Add heritage gift wrap & origin card (+PKR 300)</span>
-        </label>
-        <div class="detail-display-52">
-          <span>Subtotal</span>
-          <span>${fmt(summary.total)}</span>
-        </div>
-        <div class="detail-display-53">
-          <a href="cart.html" class="rg-btn rg-btn--outline">View Bag</a>
-          <a href="checkout.html" class="rg-btn rg-btn--primary">Checkout</a>
-        </div>
-      `);
+            <div class="rg-bag-subtotal">
+              <span>Subtotal</span>
+              <strong class="rg-bag-price">${fmt(summary.subtotal)}</strong>
+            </div>
+            <p class="rg-bag-delivery">${summary.freeShippingRemaining === 0
+              ? 'Your bag qualifies for free delivery.'
+              : 'Delivery is calculated at checkout.'}</p>
+            <a href="checkout.html" class="rg-btn rg-btn--primary rg-bag-checkout">Checkout</a>
+            <a href="cart.html" class="rg-bag-view">View bag</a>
+          `);
         }
       };
 

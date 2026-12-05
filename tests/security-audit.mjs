@@ -244,7 +244,7 @@ check('SEC-01 & SEC-04: Cart clamps negative/excess quantities and UI escapes at
   assert.equal(summary.items[0].qty, 1, 'Negative qty in storage must clamp to 1');
 
   sb.RG.ui.renderMiniCart();
-  assert.ok(bodyEl.innerHTML.includes('rg-shipping-bar'), 'Mini-cart body should have rendered');
+  assert.ok(bodyEl.innerHTML.includes('rg-bag-items'), 'Mini-cart item list should have rendered');
   assert.ok(!bodyEl.innerHTML.includes('<img src=x onerror=alert(1)>'), 'Raw HTML payload must be escaped');
   assert.ok(!bodyEl.innerHTML.includes('javascript:alert(1)'), 'javascript: URL must be blocked');
   assert.ok(bodyEl.innerHTML.includes('&quot; onclick=&quot;alert(1)'), 'Attribute breakout must be escaped');

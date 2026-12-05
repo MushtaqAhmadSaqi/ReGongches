@@ -826,16 +826,18 @@
               const sizeEl = container.querySelector('[data-rg-size-btn].is-selected');
               const colEl = container.querySelector('[data-rg-colour-btn].rg-btn--secondary');
               const customEl = document.getElementById('rg-custom-note-input');
-              window.RG.cart.addItem(product.id, 1, {
-                size: sizeEl ? sizeEl.getAttribute('data-rg-size-btn') : 'Standard',
-                colour: colEl ? colEl.getAttribute('data-rg-colour-btn') : 'Default',
-                customNote: customEl ? customEl.value.trim() : '',
+              window.RG.ui.addToBag(addBundleBtn, () => {
+                const added = window.RG.cart.addItem(product.id, 1, {
+                  size: sizeEl?.getAttribute('data-rg-size-btn'),
+                  colour: colEl?.getAttribute('data-rg-colour-btn'),
+                  customNote: customEl?.value
+                });
+                if (!added) return false;
+                bundleChecks.forEach((chk) => {
+                  if (chk.checked) window.RG.cart.addItem(Number(chk.getAttribute('data-rg-bundle-check')), 1);
+                });
+                return true;
               });
-              bundleChecks.forEach((chk) => {
-                if (chk.checked) window.RG.cart.addItem(Number(chk.getAttribute('data-rg-bundle-check')), 1);
-              });
-              window.RG.ui.openDrawer('rg-minicart-drawer');
-              window.RG.ui.toast(`Added to your cart: ${product.name} ensemble.`, { viewCart: true });
             });
           }
 
@@ -876,7 +878,7 @@
           }
 
           // Main Add to bag
-          const triggerMainAdd = () => {
+          const triggerMainAdd = (button) => {
             const sizeEl = container.querySelector('[data-rg-size-btn].is-selected');
             const colEl = container.querySelector('[data-rg-colour-btn].rg-btn--secondary');
             const customEl = document.getElementById('rg-custom-note-input');
@@ -895,17 +897,16 @@
             const customNote = customEl ? customEl.value.trim() : '';
 
             const colourPhoto = wornImg && images.find(photo => photo.role === 'front' && colourKey(photo.colour) === colourKey(colour));
-            window.RG.cart.addItem(product.id, qty, { size, colour, customNote, image: colourPhoto?.src });
-            if (wrapEl && wrapEl.checked) {
-              window.RG.cart.setGiftWrap(true);
-            }
-            window.RG.ui.openDrawer('rg-minicart-drawer');
-            window.RG.ui.toast(`Added to your bag: ${product.name} (${size}).`, { viewCart: true });
+            window.RG.ui.addToBag(button, () => {
+              const added = window.RG.cart.addItem(product.id, qty, { size, colour, customNote, image: colourPhoto?.src });
+              if (added && wrapEl?.checked) window.RG.cart.setGiftWrap(true);
+              return added;
+            });
           };
 
           const addBtn = document.getElementById('rg-main-add-to-cart');
           if (addBtn) {
-            addBtn.addEventListener('click', triggerMainAdd);
+            addBtn.addEventListener('click', () => triggerMainAdd(addBtn));
           }
 
           const stickyAddBtn = document.getElementById('rg-sticky-add-btn');
@@ -918,14 +919,15 @@
               const rect = addBtn.getBoundingClientRect();
               selecting = mobile.matches && rect.top > window.innerHeight && window.scrollY > 100;
               const label = selecting ? 'Choose options' : originalLabel;
-              if (stickyAddBtn.textContent !== label) stickyAddBtn.textContent = label;
+              const text = stickyAddBtn.querySelector('.rg-add-original-label') || stickyAddBtn;
+              if (text.textContent !== label) text.textContent = label;
               const visible = selecting || rect.bottom < 0;
               stickyBar.classList.toggle('is-visible', visible);
               stickyBar.inert = !visible;
             };
             stickyAddBtn.addEventListener('click', () => {
               if (!selecting) {
-                triggerMainAdd();
+                triggerMainAdd(stickyAddBtn);
                 return;
               }
               const firstOption = container.querySelector('[data-rg-size-btn]:not(:disabled), [data-rg-colour-btn]:not(:disabled)') || addBtn;

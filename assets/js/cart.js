@@ -106,7 +106,9 @@
       const customNote = clampText(options.customNote, 280);
       const addQty = clampQty(qty);
       const key = `${product.id}__${size}__${colour}__${customNote}`;
-      const selectedImage = options.image && product.images?.find(photo => photo.src === options.image)?.src;
+      const colourName = String(colour).replace(/\s*\(#[0-9a-f]{6}\)/i, '').trim().toLowerCase();
+      const selectedImage = product.images?.find((photo) => photo.src && photo.src === options.image)?.src
+        || product.images?.find((photo) => photo.src && photo.role !== 'lifestyle' && photo.colour?.trim().toLowerCase() === colourName)?.src;
 
       const existing = state.items.find((item) => item.key === key);
       if (existing) {

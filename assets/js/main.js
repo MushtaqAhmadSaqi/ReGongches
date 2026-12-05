@@ -488,11 +488,7 @@
       if (addBtn) {
         e.preventDefault();
         const pid = addBtn.getAttribute('data-rg-add-to-cart');
-        const prod = window.RG.cart.addItem(pid, 1);
-        if (prod) {
-          window.RG.ui.openDrawer('rg-minicart-drawer');
-          window.RG.ui.toast(`Added "${prod.name}" to your bag.`);
-        }
+        window.RG.ui.addToBag(addBtn, () => window.RG.cart.addItem(pid, 1));
         return;
       }
 
@@ -620,17 +616,7 @@
       if (hsAdd) {
         e.preventDefault();
         const pid = Number(hsAdd.getAttribute('data-rg-add-hotspot'));
-        const prod = window.RG.data.getProductById(pid);
-        if (prod) {
-          window.RG.cart.addItem(pid, 1);
-          window.RG.ui.openDrawer('rg-minicart-drawer');
-          const defaultSize = (prod.attributes && prod.attributes.size && prod.attributes.size[0]) || 'Standard';
-          window.RG.ui.toast(`Added to your bag: ${prod.name} (${defaultSize}).`, { viewCart: true });
-          document.querySelectorAll('[data-rg-cart-count]').forEach((b) => {
-            b.classList.add('is-bouncing');
-            setTimeout(() => b.classList.remove('is-bouncing'), 400);
-          });
-        }
+        window.RG.ui.addToBag(hsAdd, () => window.RG.cart.addItem(pid, 1));
         return;
       }
 
@@ -1077,15 +1063,11 @@
           giftBuilderForm.elements.gift_cap?.focus();
           return;
         }
-        products.forEach((p) => window.RG.cart.addItem(p.id, 1, { silent: true }));
-        window.RG.cart.setGiftWrap(boxFee > 0, giftBuilderForm.elements.gift_message?.value || '');
-        window.RG.ui.renderMiniCart();
-        window.RG.ui.openDrawer('rg-minicart-drawer');
-        window.RG.ui.toast(
-          products.length === 1
-            ? `Added ${products[0].name} to your bag.`
-            : `Added your ${products.length}-piece custom selection to your bag.`
-        );
+        window.RG.ui.addToBag(e.submitter || giftBuilderForm.querySelector('button[type="submit"]'), () => {
+          products.forEach((p) => window.RG.cart.addItem(p.id, 1));
+          window.RG.cart.setGiftWrap(boxFee > 0, giftBuilderForm.elements.gift_message?.value || '');
+          return true;
+        });
       });
     }
 

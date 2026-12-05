@@ -45,7 +45,7 @@
       syncVideoControl();
     };
     motion.addEventListener('change', respectMotion);
-    heroVideo.after(control);
+    heroVideo.closest('.opening').append(control);
     respectMotion();
     if (!motion.matches) startVideo();
   }
