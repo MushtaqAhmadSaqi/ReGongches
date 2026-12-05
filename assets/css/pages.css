@@ -499,50 +499,6 @@
           gap: var(--space-3);
         }
 
-        /* Luxury Segmented Grid Density Switcher */
-        [aria-label="Grid column density"],
-        .rg-grid-density-group {
-          display: inline-flex;
-          align-items: center;
-          background: var(--bg-secondary);
-          border: 1px solid var(--rg-border);
-          border-radius: var(--radius-editorial);
-          padding: 2px;
-          gap: 2px;
-        }
-
-        [aria-label="Grid column density"] [data-rg-grid-cols],
-        .rg-grid-density-group [data-rg-grid-cols] {
-          min-height: 36px;
-          padding: 4px 12px;
-          font-size: var(--text-xs);
-          font-weight: 700;
-          letter-spacing: 0.04em;
-          border-radius: var(--radius-editorial);
-          border: 1px solid transparent;
-          background: transparent;
-          color: var(--text-secondary);
-          box-shadow: none;
-          transition: none;
-          cursor: pointer;
-        }
-
-        [aria-label="Grid column density"] [data-rg-grid-cols]:hover,
-        .rg-grid-density-group [data-rg-grid-cols]:hover {
-          color: var(--text-primary);
-          background: var(--rg-surface-hover);
-        }
-
-        [aria-label="Grid column density"] [data-rg-grid-cols].rg-btn--secondary,
-        [aria-label="Grid column density"] [data-rg-grid-cols].is-active,
-        .rg-grid-density-group [data-rg-grid-cols].rg-btn--secondary,
-        .rg-grid-density-group [data-rg-grid-cols].is-active {
-          background: var(--btn-secondary-bg);
-          color: var(--btn-secondary-ink);
-          border-color: var(--btn-secondary-bg);
-          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
-        }
-
         .rg-active-chips {
           display: flex;
           flex-wrap: wrap;

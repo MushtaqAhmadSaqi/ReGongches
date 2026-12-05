@@ -101,6 +101,11 @@
         switcher.hidden = false;
         if (toggle) toggle.setAttribute('aria-expanded', 'true');
       }
+      document.addEventListener('click', (event) => {
+        if (switcher.hidden || switcher.contains(event.target) || toggle?.contains(event.target)) return;
+        switcher.hidden = true;
+        toggle?.setAttribute('aria-expanded', 'false');
+      }, { capture: true });
       switcher.querySelectorAll('[data-rg-theme-set]').forEach((btn) => {
         const isActive = btn.getAttribute('data-rg-theme-set') === active;
         btn.classList.toggle('is-active', isActive);
@@ -499,14 +504,6 @@
         return;
       }
 
-      // Compare toggle button
-      const cmpBtn = target.closest('[data-rg-compare-toggle]');
-      if (cmpBtn) {
-        e.preventDefault();
-        window.RG.ui.toggleCompare(cmpBtn.getAttribute('data-rg-compare-toggle'));
-        return;
-      }
-
       if (target.closest('[data-rg-open-compare-modal]')) {
         e.preventDefault();
         window.RG.ui.openCompareModal();
@@ -764,6 +761,9 @@
     });
 
     document.addEventListener('change', (e) => {
+      if (e.target.matches('[data-rg-compare-toggle]')) {
+        window.RG.ui.toggleCompare(e.target.getAttribute('data-rg-compare-toggle'));
+      }
       if (e.target.matches('[data-rg-giftwrap-toggle]')) {
         window.RG.cart.setGiftWrap(e.target.checked);
       }
@@ -778,6 +778,43 @@
     });
   }
 
+  function initHomeReviews() {
+    const grid = document.getElementById('rg-home-reviews-grid');
+    if (!grid) return;
+
+    const reviews = window.RG.data.getReviews().filter((review) =>
+      (review?.verifiedPurchase === true || review?.verifiedBuyer === true) &&
+      Number.isInteger(review.rating) && review.rating >= 1 && review.rating <= 5 &&
+      [review.title, review.comment, review.reviewer].every((value) => typeof value === 'string' && value.trim())
+    );
+    if (!reviews.length) return;
+
+    const average = reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length;
+    const count = `${reviews.length} ${reviews.length === 1 ? 'review' : 'reviews'}`;
+    document.getElementById('rg-home-reviews-label').textContent = `${average.toFixed(1)} out of 5 · ${count}`;
+    document.getElementById('rg-home-reviews-title').textContent = 'What our customers say';
+    const recent = [...reviews].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+    window.RG.render(grid, recent.slice(0, 3).map((review) => {
+      const product = review.productId && window.RG.data.getProductById(review.productId, true);
+      const source = [review.source, review.date].filter(Boolean).join(' · ');
+      const fit = review.fitFeedback || review.fitScore;
+      return `<li class="home-review-card">
+        <div class="home-review-meta">
+          <span class="home-review-stars" role="img" aria-label="${review.rating} out of 5 stars"><span aria-hidden="true">${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}</span></span>
+          ${source ? `<p class="home-review-tag">${escHtml(source)}</p>` : ''}
+        </div>
+        <h3>${escHtml(review.title)}</h3>
+        <blockquote>${escHtml(review.comment)}</blockquote>
+        ${review.photo ? `<img class="home-review-photo" src="${escHtml(review.photo)}" alt="${escHtml(review.photoAlt)}" loading="lazy" width="64" height="64">` : ''}
+        <div class="home-review-footer">
+          <p><strong>${escHtml(review.reviewer)}</strong></p>
+          ${fit ? `<p class="home-review-fit">Fit: ${escHtml(fit)}</p>` : ''}
+          ${product ? `<a href="product.html?id=${encodeURIComponent(product.id)}">${escHtml(product.name)}</a>` : ''}
+        </div>
+      </li>`;
+    }).join(''));
+  }
+
   function initHomeSections() {
     const featured = document.getElementById('rg-featured-collection');
     if (featured) {
@@ -789,6 +826,7 @@
       }).filter(Boolean);
       window.RG.render(featured, picks.map((product) => window.RG.ui.renderProductCard(product, { headingTag: 'h3' })).join(''));
     }
+    initHomeReviews();
     const journal = document.getElementById('rg-home-journal-grid');
     if (journal) window.RG.render(journal, window.RG.data.getJournalPosts().slice(0, 3).map(j => window.RG.ui.renderJournalCard(j)).join(''));
   }
@@ -1144,7 +1182,7 @@
           window.RG.render(contactTrackOut, `
  <div class="detail-padding-1">
  <strong>No order found matching "${escHtml(idVal)}"</strong><br>
- <span>Check your session order reference from Checkout, test sample ID <code>RG-2026-0104</code>, or message +92 340 8500976 on WhatsApp.</span>
+ <span>Check your session order reference from Checkout, test sample ID <code>RG-2026-0104</code>, or message +92 3149574912 on WhatsApp.</span>
  </div>
  `);
         }
@@ -1262,6 +1300,28 @@
   }, true);
 
   document.addEventListener('DOMContentLoaded', () => {
+    const newsletter = document.getElementById('rg-newsletter-form');
+    if (newsletter) {
+      const email = newsletter.querySelector('input');
+      const status = document.getElementById('rg-newsletter-status');
+      const draft = document.getElementById('rg-newsletter-draft');
+      const recipient = window.RG.data.getConfig().supportEmail;
+      newsletter.hidden = false;
+      newsletter.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const subject = encodeURIComponent('Letters from the North signup');
+        const body = encodeURIComponent(`Please subscribe ${email.value.trim()} to Letters from the North.`);
+        draft.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+        draft.hidden = false;
+        status.textContent = 'Your draft is ready. Open it and send the email to request a subscription.';
+        draft.focus();
+      });
+      email.addEventListener('input', () => {
+        draft.hidden = true;
+        draft.removeAttribute('href');
+        status.textContent = 'Send your request from your email app.';
+      });
+    }
     initThemePresets();
 
     initAnnouncementBar();

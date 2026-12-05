@@ -89,9 +89,9 @@
           : '';
         const price = window.RG.data.formatPKR;
         const saved = window.RG.wishlist?.has(product.id) || false;
-        const liveCompare = readCompareIds();
-        const colours = (product.attributes?.colour || []).slice(0, 4);
-        const swatches = colours.map(colour => {
+        const isCompared = compareIds.includes(Number(product.id));
+        const colours = product.attributes?.colour || [];
+        const swatches = colours.slice(0, 4).map(colour => {
           const label = String(colour).replace(/\s*\(#[a-f\d]{6}\)/i, '');
           const match = product.images?.find(item => item.role !== 'lifestyle' && item.colour?.toLowerCase() === label.toLowerCase());
           const shade = label.toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -102,18 +102,27 @@
       }).join('');
     return `<!-- WP PARTIAL: template-parts/content-product-card.php -->
         <li class="product type-product" data-product-id="${id}">
-          <div class="piece-media">
-            <a href="${href}" class="woocommerce-LoopProduct-link">${image ? `<img class="rg-product-card__img-primary" width="640" height="800" loading="lazy" decoding="async" ${opts.lowPriority ? 'fetchpriority="low"' : ''} src="${escHtml(image.card_src || image.src)}" ${imageSet} alt="${escHtml(image.alt || product.name)}">` : this.renderMediaPlaceholder(product)}${lifestyle ? `<img class="rg-product-card__img-secondary" width="640" height="800" loading="lazy" decoding="async" fetchpriority="low" src="${escHtml(lifestyle.card_src || lifestyle.src)}" alt="" aria-hidden="true">` : ''}</a>
-            <button class="save-piece" data-rg-wishlist-toggle="${id}" type="button" aria-label="Save ${name}" aria-pressed="${saved}"><svg width="19" height="19" aria-hidden="true"><use href="#icon-heart"></use></svg></button>
-          </div>
-          <div class="piece-copy"><a class="piece-origin" href="region.html?region=${encodeURIComponent(product.region)}">${escHtml(region)}</a>
-            <${hTag} class="woocommerce-loop-product__title"><!-- WP: the_title() --><a href="${href}">${name}</a></${hTag}>
-            <span class="price"><!-- WP: wc_price() -->${price(product.sale_price || product.price)} ${product.sale_price && product.sale_price < product.regular_price ? `<del>${price(product.regular_price)}</del>` : ''}</span>
-            ${isConcept ? '<small class="rg-concept-label">Catalog concept</small>' : ''}
-            <div class="piece-options">${swatches}</div>
-            <a class="piece-view" href="${href}" aria-label="View details for ${name}">View piece</a>
-            <div class="piece-actions"><button type="button" data-rg-quick-view="${id}">Quick view</button><label><input type="checkbox" data-rg-compare-toggle="${id}" ${liveCompare.includes(Number(product.id)) ? 'checked' : ''}> Compare</label></div>
-          </div>
+          <a href="${href}" class="woocommerce-LoopProduct-link piece-link">
+            <div class="piece-media" aria-hidden="true">${image ? `<img class="rg-product-card__img-primary" width="640" height="800" loading="lazy" decoding="async" ${opts.lowPriority ? 'fetchpriority="low"' : ''} src="${escHtml(image.card_src || image.src)}" ${imageSet} alt="">` : this.renderMediaPlaceholder(product)}${lifestyle ? `<img class="rg-product-card__img-secondary" width="640" height="800" loading="lazy" decoding="async" fetchpriority="low" src="${escHtml(lifestyle.card_src || lifestyle.src)}" alt="">` : ''}</div>
+            <div class="piece-copy">
+              <span class="piece-origin">${escHtml(region)}</span>
+              <${hTag} class="woocommerce-loop-product__title"><!-- WP: the_title() -->${name}</${hTag}>
+              <div class="piece-price-row">
+                <span class="price"><!-- WP: wc_price() -->${price(product.sale_price || product.price)} ${product.sale_price && product.sale_price < product.regular_price ? `<del>${price(product.regular_price)}</del>` : ''}</span>
+                <span class="piece-arrow" aria-hidden="true">→</span>
+              </div>
+              ${isConcept ? '<small class="rg-concept-label">Catalog concept</small>' : ''}
+            </div>
+          </a>
+          <button class="save-piece" data-rg-wishlist-toggle="${id}" type="button" aria-label="Save ${name}" aria-pressed="${saved}"><svg width="19" height="19" aria-hidden="true"><use href="#icon-heart"></use></svg></button>
+          <details class="piece-tools"${isCompared ? ' open' : ''}>
+            <summary><span>More options<span class="screen-reader-text"> for ${name}</span></span>${colours.length > 1 ? `<span class="piece-colour-count">${colours.length} colours</span>` : ''}</summary>
+            <div class="piece-actions">
+              <button type="button" data-rg-quick-view="${id}" aria-label="Quick view ${name}">Quick view</button>
+              <label><input type="checkbox" data-rg-compare-toggle="${id}"${isCompared ? ' checked' : ''}> Compare<span class="screen-reader-text"> ${name}</span></label>
+            </div>
+            ${swatches ? `<div class="piece-options" role="group" aria-label="Colours for ${name}">${swatches}</div>` : ''}
+          </details>
         </li>`;
   },
 

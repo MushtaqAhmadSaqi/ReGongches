@@ -11,9 +11,9 @@ window.RG_DATA.config = {
   "freeDeliveryThreshold": 5000,
   "standardDeliveryFee": 250,
   "giftWrapFee": 300,
-  "whatsappNumber": "923408500976",
-  "supportEmail": "care@regongches.store",
-  "supportPhone": "+92 340 8500976",
+  "whatsappNumber": "923149574912",
+  "supportEmail": "saqijanitormiki@gmail.com",
+  "supportPhone": "+92 3149574912",
   "founder": {
     "name": "Mushtaq Ahmad",
     "role": "Founder & CEO",

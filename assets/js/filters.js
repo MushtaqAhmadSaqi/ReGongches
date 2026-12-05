@@ -76,7 +76,6 @@
       dispatch: '',
       q: '',
       sort: 'featured',
-      columns: '3',
       limit: PAGE_SIZE
     },
     _routeType: '',
@@ -338,46 +337,6 @@
             }
           }
 
-          const setGridCols = (cols) => {
-            this.state.columns = String(cols);
-            const gridEl = document.getElementById('rg-shop-products-grid');
-            if (gridEl) gridEl.setAttribute('data-columns', String(cols));
-            try {
-              localStorage.setItem('rg_grid_cols', String(cols));
-            } catch (e) { }
-            document.querySelectorAll('[data-rg-grid-cols]').forEach((b) => {
-              const isActive = b.getAttribute('data-rg-grid-cols') === String(cols);
-              b.classList.toggle('rg-btn--secondary', isActive);
-              b.classList.toggle('rg-btn--outline', !isActive);
-              b.classList.toggle('is-active', isActive);
-              b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-            });
-          };
-
-          document.querySelectorAll('[data-rg-grid-cols]').forEach((btn) => {
-            if (btn.dataset.rgBound === '1') return;
-            btn.dataset.rgBound = '1';
-            btn.addEventListener('click', () => {
-              const cols = btn.getAttribute('data-rg-grid-cols');
-              setGridCols(cols);
-            });
-          });
-
-            let appliedSavedCols = false;
-            try {
-              const savedCols = localStorage.getItem('rg_grid_cols');
-              if (savedCols && ['2', '3', '4'].includes(savedCols)) {
-                setGridCols(savedCols);
-                appliedSavedCols = true;
-              }
-            } catch (e) { }
-            if (!appliedSavedCols) {
-              document.querySelectorAll('[data-rg-grid-cols]').forEach((b) => {
-                const isActive = b.getAttribute('data-rg-grid-cols') === String(this.state.columns);
-                b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-              });
-            }
-
                 const loadMoreBtn = document.getElementById('rg-load-more-btn');
                 if (loadMoreBtn && loadMoreBtn.dataset.rgBound !== '1') {
                   loadMoreBtn.dataset.rgBound = '1';
@@ -432,7 +391,6 @@
                   dispatch: '',
                   q: '',
                   sort: 'featured',
-                  columns: this.state.columns,
                   limit: PAGE_SIZE
                 };
                 const form = document.getElementById('rg-filter-form');
