@@ -1,0 +1,13 @@
+# CSC417 final handoff — 17 December 2026 (PKT)
+
+Capture each screenshot with the full browser URL and system date/time visible. Keep claims aligned with the screens. No paid ad was launched or billed.
+
+| Phase | Verified result | Screenshot to save |
+| --- | --- | --- |
+| 1–4 | Owner reported complete; this pass saw 50 published products and a competitor footer link. Other phase details were not re-audited. | `2026-12-17_P1_checkout_thank_you.png`, `2026-12-17_P2_20_active_plugins.png`, `2026-12-17_P3_50_products.png`, `2026-12-17_P4_competitor_page.png` only if each screen is actually visible. Also capture desktop/mobile home, filtered shop/search, and product gallery with price/SKU/Origin Card/size chart/WhatsApp. |
+| 5 | Homepage exact SEO metadata saved; flagship shawl SEO and readability Good; sitemap Search Console Success, 80 discovered URLs. Separate PageSpeed URL could not resolve the site, but Site Kit displays mobile/desktop lab metrics. Homepage Yoast content analysis is limited by theme-rendered content. | `2026-12-17_P5_home_metadata_after.png`, `2026-12-17_P5_shawl_yoast_after.png`, `2026-12-17_P5_SearchConsole_sitemap_success.png`, `2026-12-17_P5_SiteKit_mobile_lab.png`, `2026-12-17_P5_SiteKit_desktop_lab.png`. Preserve earlier before captures. |
+| 6 | Site Kit Analytics connected and gathering data. Three MailPoet content drafts saved, all unsent. MailPoet review, zero subscribed contacts, genuine mailing address and verified event receipts are outstanding. | `2026-12-17_P6_SiteKit_gathering_data.png`, `2026-12-17_P6_MailPoet_three_drafts.png`. Sent/open/click screenshots are unavailable until actual sending occurs. |
+| 7 | Google Search ad text/keywords/callouts and PKR 1,000 mock budget saved in draft. No billing or launch. Seven-day social copy/calendar prepared locally, unscheduled pending Buffer login/linked accounts and actual media. | `2026-12-17_P7_Search_ad_preview.png`, `2026-12-17_P7_budget_draft_1000PKR.png`. Social account/queue screenshots only after genuine connection and scheduling. |
+| 8 | This handoff and progress log record actual status and gaps. | Save each real screenshot with URL/date; do not represent drafts as sent or scheduled results. |
+
+Before any later email send, use only addresses whose owners explicitly consented, replace template logo/social placeholders, and provide a genuine mailing address. Before any later ad launch, correct the inherited wrong phone asset and complete targeting/schedule/negative keywords/sitelinks. The owner has explicitly ruled out spending, so ad launch and boosts are outside this demo.
