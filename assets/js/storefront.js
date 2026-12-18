@@ -130,13 +130,42 @@
       dialog.className = 'filter-sheet';
       dialog.setAttribute('aria-label', 'Filter products');
       dialog.setAttribute('closedby', 'any');
+      const triggers = document.querySelectorAll('[data-rg-open-drawer="rg-filter-drawer"]');
+      const close = sidebar.querySelector('[data-rg-close-overlays]');
+      const syncExpanded = () => {
+        triggers.forEach((button) => button.setAttribute('aria-expanded', String(dialog.open)));
+      };
+      triggers.forEach((button) => {
+        button.setAttribute('aria-controls', dialog.id);
+        button.setAttribute('aria-haspopup', 'dialog');
+        button.addEventListener('click', (event) => {
+          if (!mobile.matches || dialog.open) return;
+          event.stopPropagation();
+          if (typeof dialog.showModal === 'function') {
+            dialog.showModal();
+          } else {
+            window.RG?.ui?.openModal(dialog.id, button);
+          }
+          if (!dialog.open) return;
+          syncExpanded();
+          document.documentElement.classList.add('has-open-dialog');
+          close?.focus();
+        });
+      });
+      close?.addEventListener('click', (event) => {
+        if (!dialog.open || typeof dialog.close !== 'function') return;
+        event.stopPropagation();
+        dialog.close();
+      });
+      dialog.addEventListener('close', syncExpanded);
+      syncExpanded();
       document.body.append(dialog);
       const mobile = matchMedia('(max-width: 900px)');
       function arrange() {
         const wasOpen = dialog.open;
-        if (wasOpen && window.RG?.ui) {
-          window.RG.ui._lastFocusEl = null;
-          window.RG.ui.closeModal(dialog.id);
+        if (wasOpen) {
+          if (typeof dialog.close === 'function') dialog.close();
+          else window.RG?.ui?.closeModal(dialog.id);
         }
         if (mobile.matches) dialog.append(sidebar);
         else anchor.after(sidebar);
