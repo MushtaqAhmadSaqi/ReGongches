@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ReGongches — CSC417 Lab Terminal Project Viva Guide</title>
+<style>
+  :root {
+    --slate: #14242E;
+    --slate-mid: #1F3644;
+    --ochre: #A94F24;
+    --ochre-soft: #F7EAE2;
+    --limestone: #F5F2EC;
+    --paper: #FFFFFF;
+    --ink: #1C262D;
+    --muted: #52616B;
+    --line: #DDD6CA;
+    --ok-bg: #E7F3EC;
+    --ok-ink: #1E5A38;
+    --warn-bg: #FDF2E4;
+    --warn-ink: #8A4A12;
+  }
+
+  @page {
+    size: A4;
+    margin: 9.5mm 11mm 11.5mm 11mm;
+    @bottom-left {
+      content: "ReGongches — CSC417 E-Commerce & Digital Marketing Viva Guide";
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 7.5pt;
+      color: #6B7780;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 7.5pt;
+      color: #6B7780;
+    }
+  }
+
+  @page :first {
+    margin: 0;
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 8.1pt;
+    line-height: 1.34;
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Cover page */
+  .cover {
+    width: 210mm;
+    height: 297mm;
+    background: linear-gradient(155deg, var(--slate) 0%, #1B313E 62%, #243C4B 100%);
+    color: var(--limestone);
+    padding: 28mm 22mm 20mm 22mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::after {
+    content: "";
+    position: absolute;
+    right: -32mm;
+    bottom: -30mm;
+    width: 140mm;
+    height: 140mm;
+    border-radius: 50%;
+    border: 18mm solid rgba(169, 79, 36, 0.14);
+  }
+  .cover-eyebrow {
+    display: inline-block;
+    font-size: 9pt;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #E7A27E;
+    border-bottom: 2px solid var(--ochre);
+    padding-bottom: 5px;
+    font-weight: 700;
+  }
+  .cover h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 36pt;
+    line-height: 1.08;
+    margin: 18px 0 12px 0;
+    color: #FFFFFF;
+    font-weight: 700;
+  }
+  .cover-sub {
+    font-size: 13pt;
+    color: #DCE3E7;
+    max-width: 145mm;
+    line-height: 1.45;
+    margin: 0;
+  }
+  .cover-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 26px;
+  }
+  .stat-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-top: 3px solid var(--ochre);
+    padding: 11px 12px;
+    border-radius: 4px;
+  }
+  .stat-val {
+    font-size: 19pt;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.1;
+  }
+  .stat-lbl {
+    font-size: 7.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #CBD5DC;
+    margin-top: 3px;
+  }
+  .cover-meta {
+    background: rgba(15, 26, 33, 0.55);
+    border-left: 4px solid var(--ochre);
+    padding: 14px 18px;
+    border-radius: 3px;
+    z-index: 1;
+  }
+  .cover-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 24px;
+    font-size: 9pt;
+  }
+  .cover-meta strong { color: #E7A27E; font-weight: 600; }
+
+  .swatch-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 14px;
+    z-index: 1;
+  }
+  .swatch {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 7.8pt;
+    color: #DCE3E7;
+  }
+  .swatch i {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    border: 1px solid rgba(255,255,255,0.4);
+  }
+
+  /* Headings */
+  .section-head {
+    background: var(--slate);
+    color: #FFFFFF;
+    padding: 5.5px 11px;
+    border-left: 5px solid var(--ochre);
+    border-radius: 3px;
+    margin: 0 0 7px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 11.8pt;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+  .section-head .tag {
+    font-size: 6.8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    background: var(--ochre);
+    color: #FFF;
+    padding: 2px 7px;
+    border-radius: 2px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  h3 {
+    font-size: 9pt;
+    color: var(--slate);
+    margin: 7px 0 3px 0;
+    border-bottom: 1.5px solid var(--ochre);
+    padding-bottom: 1.5px;
+    display: inline-block;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  p { margin: 3px 0 5px 0; }
+
+  .lead-box {
+    background: var(--limestone);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--ochre);
+    padding: 6.5px 10px;
+    border-radius: 3px;
+    margin: 5px 0 7px 0;
+    font-size: 7.9pt;
+    line-height: 1.36;
+    break-inside: avoid;
+  }
+  .note-box {
+    background: var(--warn-bg);
+    border: 1px solid #E9CBA7;
+    border-left: 4px solid #C26B1F;
+    padding: 5.5px 9px;
+    border-radius: 3px;
+    margin: 5px 0 6px 0;
+    font-size: 7.55pt;
+    color: #5A310B;
+    break-inside: avoid;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4px 0 7px 0;
+    font-size: 7.45pt;
+    line-height: 1.3;
+  }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; page-break-inside: avoid; }
+  th {
+    background: var(--slate-mid);
+    color: #FFFFFF;
+    text-align: left;
+    padding: 4px 5.5px;
+    font-weight: 700;
+    font-size: 6.95pt;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border: 1px solid var(--slate-mid);
+  }
+  td {
+    padding: 3.6px 5.5px;
+    border: 1px solid var(--line);
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: #FAF8F4; }
+  .compact td { padding: 3px 5px; font-size: 7.2pt; line-height: 1.28; }
+  .compact th { padding: 3.5px 5px; font-size: 6.75pt; }
+
+  /* Status badges */
+  .badge {
+    display: inline-block;
+    padding: 1.5px 5.5px;
+    border-radius: 2px;
+    font-size: 6.8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .b-ok { background: var(--ok-bg); color: var(--ok-ink); border: 1px solid #B5DAC4; }
+  .b-part { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid #EACBA5; }
+  .b-new { background: var(--ochre-soft); color: var(--ochre); border: 1px solid #DFB8A3; }
+
+  /* Q&A cards */
+  .qa-card {
+    border: 1px solid var(--line);
+    border-left: 3.5px solid var(--slate);
+    border-radius: 3px;
+    padding: 3.5px 7.5px;
+    margin: 2.6px 0;
+    background: #FFFFFF;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .qa-card.tricky {
+    border-left-color: var(--ochre);
+    background: #FFFCF9;
+  }
+  .qa-q {
+    font-weight: 700;
+    color: var(--slate);
+    font-size: 7.7pt;
+    margin-bottom: 1px;
+  }
+  .qa-q .num {
+    color: var(--ochre);
+    margin-right: 4px;
+  }
+  .qa-a {
+    color: var(--ink);
+    font-size: 7.3pt;
+    line-height: 1.26;
+    margin: 0;
+  }
+  .qa-tip {
+    font-size: 7.4pt;
+    color: var(--muted);
+    margin-top: 2px;
+    font-style: italic;
+  }
+
+  /* Two-column utility */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    break-inside: avoid;
+  }
+  .mini-panel {
+    background: var(--limestone);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 7px 10px;
+    font-size: 8pt;
+  }
+  .mini-panel h4 {
+    margin: 0 0 4px 0;
+    color: var(--ochre);
+    font-size: 8.4pt;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .mini-panel ul {
+    margin: 2px 0 0 0;
+    padding-left: 14px;
+  }
+  .mini-panel li { margin-bottom: 2px; }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 7.5pt;
+    background: #EFEBE3;
+    padding: 0.5px 3.5px;
+    border-radius: 2px;
+    color: var(--slate);
+  }
+
+  .page-break { page-break-before: always; }
+
+  /* Demo timeline */
+  .step-row {
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    gap: 7px;
+    align-items: start;
+    padding: 3.5px 0;
+    font-size: 7.65pt;
+    line-height: 1.3;
+    border-bottom: 1px dashed var(--line);
+    break-inside: avoid;
+  }
+  .step-num {
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: var(--ochre);
+    color: #FFF;
+    font-size: 7.3pt;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER PAGE ==================== -->
+<div class="cover">
+  <div>
+    <span class="cover-eyebrow">CSC417 &middot; E-Commerce &amp; Digital Marketing &middot; Lab Terminal Viva</span>
+    <h1>ReGongches<br>Viva Preparation<br>&amp; Plugin Summary</h1>
+    <p class="cover-sub">
+      A concise, examiner-ready defense guide covering all 60-marks project pillars, all 21 active WordPress/WooCommerce plugins (what each does &amp; why we chose it), likely viva questions with model answers, honest scope notes, and a 3-minute live demo flow.
+    </p>
+
+    <div class="cover-stats">
+      <div class="stat-card">
+        <div class="stat-val">50</div>
+        <div class="stat-lbl">Published Products</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">21</div>
+        <div class="stat-lbl">Active Plugins</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">80</div>
+        <div class="stat-lbl">Sitemap URLs</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">PKR 0</div>
+        <div class="stat-lbl">Real Ad Spend</div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="cover-meta">
+      <div class="cover-meta-grid">
+        <div><strong>Brand:</strong> ReGongches &mdash; Gilgit-Baltistan Heritage Clothing &amp; Crafts</div>
+        <div><strong>Live Site:</strong> https://regongches.store</div>
+        <div><strong>Currency / Timezone:</strong> PKR (Rs) &middot; Asia/Karachi (PKT)</div>
+        <div><strong>Theme:</strong> Custom <code>regongches</code> (v2.1.2)</div>
+        <div><strong>Student / Owner:</strong> Mushtaq Ahmad (COMSATS Islamabad)</div>
+        <div><strong>Guide Date:</strong> 23 December 2026</div>
+        <div><strong>Public Contact:</strong> +92 314 9574912 &middot; Mon&ndash;Sat, 9 AM&ndash;8 PM PKT</div>
+        <div><strong>Business Model:</strong> Online-Only Heritage Storefront (Zero Paid Ads)</div>
+      </div>
+    </div>
+    <div class="swatch-row">
+      <div class="swatch"><i style="background:#14242E;"></i> Karakoram Slate <code>#14242E</code></div>
+      <div class="swatch"><i style="background:#A94F24;"></i> Hunza Apricot Ochre <code>#A94F24</code></div>
+      <div class="swatch"><i style="background:#F5F2EC;"></i> Alpine Limestone <code>#F5F2EC</code></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2: EXECUTIVE SUMMARY & 60 MARKS MAP ==================== -->
+<div class="section-head" style="margin-top:0;">
+  <h2>1. 30-Second Elevator Pitch &amp; Project Map (60 Marks Topics)</h2>
+  <span class="tag">Start Here</span>
+</div>
+
+<div class="lead-box">
+  <strong>Opening Statement to Sir (Memorize This):</strong><br>
+  &ldquo;Assalam-o-Alaikum Sir. My CSC417 project is <strong>ReGongches</strong> (<code>regongches.store</code>), an online-only WordPress &amp; WooCommerce heritage storefront selling authentic Gilgit-Baltistan wool clothing and crafts in <strong>PKR</strong> under <strong>Asia/Karachi (PKT)</strong> time. I built it on a custom theme using our three brand colors, with <strong>50 published products</strong> across 4 reporting families, <strong>21 active plugins</strong> (10 customer-centric + 10 platform-centric + WPBot AI concierge), reconciled shipping zones (<strong>PKR 5,000+ free shipping</strong>), simulation-safe checkout (<strong>COD &amp; Direct Bank Transfer / Raast</strong>), a dedicated <strong>3-competitor comparison page</strong>, Yoast SEO + Search Console sitemap verified (<strong>80 URLs</strong>), live GA4 tracking, and zero-spend drafts for MailPoet, Google Ads, and a 7-day PKT social calendar.&rdquo;
+</div>
+
+<div class="note-box">
+  <strong>Academic Honesty Note on &ldquo;60 Marks&rdquo; Breakdown:</strong> Because the instructor&rsquo;s original assignment PDF was not placed in this workspace folder, exact per-row mark weights are not invented here. Every core project area from Phases 1&ndash;8 is mapped honestly below with its real live status vs. zero-spend draft status.
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:15%;">Phase / Topic</th>
+      <th style="width:41%;">Key Deliverable &amp; Viva Evidence</th>
+      <th style="width:28%;">Exact Live Proof / Metric</th>
+      <th style="width:16%;">Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Phase 1</strong><br>Store Settings, Policies &amp; Checkout</td>
+      <td>PKR currency, <code>Asia/Karachi</code> timezone, 3 Pakistan shipping zones matching FAQ, COD + BACS only, test order Thank-You page, Size Guide (caps, waistcoats, shawls), FAQ wool care, 7-day exchange, 24-hr damage, Contact WPForms, single WhatsApp <code>+92 314 9574912</code>.</td>
+      <td>Zones: 2&ndash;3 / 3&ndash;5 / 5&ndash;7 days; Free shipping PKR 5,000+, Flat PKR 250. Test Order <code>#96</code> (<code>Rs 8,400</code>). WPForms <code>#92</code> verified.</td>
+      <td><span class="badge b-ok">Live Verified</span></td>
+    </tr>
+    <tr>
+      <td><strong>Phase 2 + Chatbot</strong><br>Plugin Ecosystem</td>
+      <td>10 Customer-Centric + 10 Platform-Centric distinct plugins (no duplicates), plus <code>AI ChatBot - WPBot</code> (<code>v10.1.0</code>) installed later. Junk/erroring plugins deleted.</td>
+      <td><strong>21 Active / 0 Inactive</strong>. FiboSearch, WOOF, Size Chart, Wishlist, WhatsApp &amp; WPBot verified live.</td>
+      <td><span class="badge b-ok">Live Verified</span></td>
+    </tr>
+    <tr>
+      <td><strong>Phase 3</strong><br>50+ Product Catalogue</td>
+      <td>50 published WooCommerce products across 4 reporting families (keeping 8 original shop categories intact), heritage descriptions, <strong>Origin Card</strong> (Theory Assignment 3 differentiation), unique SKUs, PKR prices, stock, SEO alt text.</td>
+      <td>Families: Shawls <strong>15</strong>, Caps <strong>12</strong>, Waistcoats/Apparel <strong>13</strong>, Gifts/Acc. <strong>10</strong>. Flagship: <code>RG-SHL-007</code> (<code>Rs 4,200</code>).</td>
+      <td><span class="badge b-part">50 Live / 4+1 Img Note</span></td>
+    </tr>
+    <tr>
+      <td><strong>Phase 4</strong><br>Competitor Comparison</td>
+      <td>Dedicated public page comparing ReGongches against 3 Pakistani benchmarks (Brayt, Silk Route Bazar, GB Mart), linked in global footer for viva access.</td>
+      <td><code>/competitor-comparison/</code> (Page <code>#197</code>) with matrix table + 3 benchmark cards + ABOUT footer link.</td>
+      <td><span class="badge b-ok">Live Verified</span></td>
+    </tr>
+    <tr>
+      <td><strong>Phase 5</strong><br>Technical &amp; On-Page SEO + Speed</td>
+      <td>Yoast SEO (Theory Assignment 4 keyphrases, titles, meta descriptions), Offer schema, Search Console <code>/sitemap_index.xml</code> fix, LiteSpeed cache exclusions &amp; speed optimization.</td>
+      <td>Flagship: <strong>SEO Good / Readability Good</strong>. Sitemap: <strong>HTTP 200 &middot; Success &middot; 80 URLs</strong>. Site Kit Lab: Mobile LCP 2.6s / Desktop 0.5s.</td>
+      <td><span class="badge b-part">Verified (PSI Note)</span></td>
+    </tr>
+    <tr>
+      <td><strong>Phase 6</strong><br>GA4 Analytics &amp; Email Marketing</td>
+      <td>Site Kit connected to GA4; MailPoet Starter connected with 3 heritage email drafts (Welcome, Winter Drop, Wool Care &amp; Sizing). WP Mail SMTP fixed from broken <code>SMTP.com</code>.</td>
+      <td>GA4 <code>G-ZWDBFH5NN0</code> firing live <code>g/collect &rarr; 204</code> hits. 3 MailPoet drafts saved (paused by review; 0 fake sends).</td>
+      <td><span class="badge b-part">GA4 Live / Mail Draft</span></td>
+    </tr>
+    <tr>
+      <td><strong>Phase 7</strong><br>SEM Preview &amp; 7-Day Social</td>
+      <td>Google Search Ads draft (Search Network, exact/phrase/negative keywords, RSAs, display path, callouts, mock PKR 1,000/day budget). 7-day PKT social calendar drafted locally.</td>
+      <td>Zero-spend draft in Google Ads; <code>SOCIAL-CALENDAR-DRAFT.md</code> (Mon&ndash;Sun PKT). No billing or paid boosts.</td>
+      <td><span class="badge b-part">Draft Only (Rs 0)</span></td>
+    </tr>
+    <tr>
+      <td><strong>Phase 8</strong><br>Safety, Backups &amp; Handoff</td>
+      <td>UpdraftPlus full backups before changes, custom theme preserved, zero fabricated reviews/traffic/addresses, dated screenshot checklist &amp; DOCX evidence report.</td>
+      <td>2 full backups (<code>Dec 16</code> &amp; <code>Dec 17, 2026</code>). <code>CSC417-Phase-8-Final-Verification-2026-12-17.docx</code>.</td>
+      <td><span class="badge b-ok">Documented</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>3-Column Theory-to-Practice Snapshot (Great Examiner Talking Point)</h3>
+<div class="grid-2">
+  <div class="mini-panel">
+    <h4>Theory Assignment 3 &mdash; Differentiation</h4>
+    <ul>
+      <li><strong>Origin Card</strong> on every product answers: Who made it, where it&rsquo;s from (e.g., Nagar/Hunza), material &amp; weave, and craft standard.</li>
+      <li>Apparel-first UX vs. multi-category bazaars (Silk Route Bazar) and grocery-heavy stores (GB Mart).</li>
+      <li>Consistent policies: 7-day size exchange, 24-hr transit damage with photos, custom garment alteration policy.</li>
+    </ul>
+  </div>
+  <div class="mini-panel">
+    <h4>Theory Assignment 4 &mdash; On-Page SEO</h4>
+    <ul>
+      <li><strong>Homepage Keyphrase:</strong> <code>gilgit baltistan heritage clothing pakistan</code></li>
+      <li><strong>Flagship Keyphrase:</strong> <code>hand loomed wool pattu shawl pakistan</code></li>
+      <li>Single H1 per page, H2/H3 hierarchy, internal links (<code>/size-guide/</code>, <code>/faq/</code>, <code>/shipping-policy/</code>), live <code>Offer</code> schema (<code>PKR 4200</code> / <code>InStock</code>).</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ==================== PAGE 3: ALL 21 ACTIVE PLUGINS SUMMARY ==================== -->
+<div class="page-break"></div>
+<div class="section-head" style="margin-top:0;">
+  <h2>2. Quick-Reference Plugins Summary (21 Active / 0 Inactive)</h2>
+  <span class="tag">Core Viva Table</span>
+</div>
+<p style="font-size:8.1pt; color:var(--muted); margin-bottom:6px;">
+  Memorize the <strong>Why We Used It</strong> column &mdash; examiners commonly pick 3&ndash;5 plugins at random and ask why they are installed instead of leaving WordPress bare. Grouping them as <strong>10 Customer-Centric</strong> (storefront UX &amp; conversion), <strong>10 Platform-Centric</strong> (SEO, speed, security, email, ops), and <strong>1 Added AI ChatBot</strong> shows clean architectural thinking.
+</p>
+
+<h3>A. Customer-Centric Plugins (10) &mdash; Storefront UX, Trust &amp; Conversion</h3>
+<table class="compact">
+  <thead>
+    <tr>
+      <th style="width:4%;">#</th>
+      <th style="width:24%;">Plugin (Version)</th>
+      <th style="width:31%;">What It Does</th>
+      <th style="width:29%;">Why We Used It (Viva Answer)</th>
+      <th style="width:12%;">Where to Show</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td><strong>FiboSearch &ndash; AJAX Search</strong><br><code>v1.35.0</code></td>
+      <td>Live autocomplete search showing product thumbnails, categories &amp; PKR prices as users type.</td>
+      <td>Reduces friction on a 50-SKU catalog; shoppers find &ldquo;shawl&rdquo; or &ldquo;pakol&rdquo; instantly without reloading pages.</td>
+      <td>Header bar (<code>[fibosearch]</code>)</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td><strong>YITH WooCommerce Wishlist</strong><br><code>v4.22.0</code></td>
+      <td>Lets shoppers save favourite shawls, caps &amp; waistcoats for later comparison.</td>
+      <td>High-consideration heritage wear (PKR 4k&ndash;38k) isn&rsquo;t always bought on visit 1; wishlists boost return conversions.</td>
+      <td>Product page heart button</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td><strong>Click to Chat (WhatsApp)</strong><br><code>v4.48</code></td>
+      <td>Floating bottom-right WhatsApp button with pre-filled, user-reviewed enquiry message (no auto-send).</td>
+      <td>Pakistani buyers strongly prefer quick sizing/weave checks on WhatsApp (<code>+92 314 9574912</code>) before ordering COD.</td>
+      <td>Bottom-right widget</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td><strong>Customer Reviews for WC (CusRev)</strong><br><code>v5.132.0</code></td>
+      <td>Enhanced verified-buyer reviews framework (photo reviews &amp; reminder workflows).</td>
+      <td>Builds social proof honestly&mdash;ready for genuine post-order feedback without fabricating fake reviews.</td>
+      <td>Product Reviews tab / Admin</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td><strong>HUSKY &ndash; Products Filter (WOOF)</strong><br><code>v1.5.2</code></td>
+      <td>Faceted WooCommerce filter sidebar for PKR price slider, categories, colour &amp; size.</td>
+      <td>Turns a 50-item catalog into a guided shopping tool so buyers narrow by budget (<code>Rs 900&ndash;38,000</code>) and type.</td>
+      <td><code>/shop/</code> sidebar (<code>[woof]</code>)</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td><strong>Variation Swatches for WC</strong><br><code>v2.7.0</code></td>
+      <td>Converts plain HTML dropdowns into visual colour/size swatch buttons.</td>
+      <td>Cleaner mobile UX and instant visual clarity for wool tones (e.g., Natural Cream / Natural Brown) and sizes.</td>
+      <td>Single product page</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td><strong>Product Size Charts Plugin</strong><br><code>v2.4.9</code></td>
+      <td>Adds custom sizing tables directly as a product tab (<code>Size Chart #109</code>).</td>
+      <td>Reduces costly COD size-return rates by showing cap head circumference, waistcoat chest &amp; shawl dimensions at point of purchase.</td>
+      <td>Product &ldquo;Size Chart&rdquo; tab</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td><strong>YITH WooCommerce Quick View</strong><br><code>v2.21.0</code></td>
+      <td>Modal preview of product summary/options without leaving the shop grid.</td>
+      <td>Speeds up browsing across collections (especially mobile users comparing shawls/caps).</td>
+      <td>Shop cards / Admin settings</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td><strong>Trakoo &ndash; Orders Tracking</strong><br><code>v1.3.4</code></td>
+      <td>Adds WooCommerce courier tracking fields and order-tracking management.</td>
+      <td>Essential post-purchase trust for Pakistan couriers (Leopards/TCS/Pakistan Post); lowers &ldquo;Where is my order?&rdquo; messages.</td>
+      <td>Admin Orders / Tracking</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td><strong>WPForms Lite</strong><br><code>v2.0.5.3</code></td>
+      <td>Drag-and-drop forms: Contact (<code>#92</code>), Custom Order Inquiry (<code>#110</code>), 7-Day Exchange/Return (<code>#112</code>).</td>
+      <td>Replaces static demo forms with real server-side enquiry, bespoke sizing, and damage-reporting workflows.</td>
+      <td><code>/contact/</code> &amp; WPForms Admin</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+<h3 style="margin-top: 0;">B. Platform-Centric Plugins (10) &mdash; Core Commerce, SEO, Speed, Security &amp; Marketing</h3>
+<table class="compact">
+  <thead>
+    <tr>
+      <th style="width:4%;">#</th>
+      <th style="width:24%;">Plugin (Version)</th>
+      <th style="width:31%;">What It Does</th>
+      <th style="width:29%;">Why We Used It (Viva Answer)</th>
+      <th style="width:12%;">Where to Show</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td><strong>WooCommerce</strong><br><code>v11.3.2</code></td>
+      <td>Core e-commerce engine: products, SKUs, stock, cart, shipping zones, COD/BACS checkout, orders.</td>
+      <td>Full ownership, zero monthly SaaS fees, PKR support, flexible Pakistan shipping zones &amp; custom theme compatibility.</td>
+      <td>WC Settings / Orders / Shop</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td><strong>Yoast SEO</strong><br><code>v29.1</code></td>
+      <td>On-page SEO/readability scoring, titles, meta descriptions, Open Graph, schema &amp; XML sitemaps.</td>
+      <td>Drives organic Google search visibility; produces <code>/sitemap_index.xml</code> and live Product metadata.</td>
+      <td>Product <code>#57</code> / Sitemap</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td><strong>Site Kit by Google</strong><br><code>v1.194.0</code></td>
+      <td>Official connector for Search Console, GA4 (<code>G-ZWDBFH5NN0</code>) &amp; PageSpeed lab metrics.</td>
+      <td>Single verified dashboard for traffic, indexing, and Core Web Vitals lab snapshots without manual script hacks.</td>
+      <td>Site Kit Dashboard</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td><strong>LiteSpeed Cache</strong><br><code>v7.9.5</code></td>
+      <td>Server-level page caching, CSS/JS minification, cache purge &amp; URI exclusions.</td>
+      <td>Improves LCP/TTFB on mobile Pakistan connections while excluding <code>sitemap_index.xml</code> from stale caching.</td>
+      <td>LiteSpeed Toolbox &amp; Excludes</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td><strong>Wordfence Security</strong><br><code>v9.2.1</code></td>
+      <td>Web application firewall (WAF), malware scanner &amp; login brute-force protection.</td>
+      <td>Protects customer order data &amp; WP Admin from attacks. <em>(Honest note: free license email step pending.)</em></td>
+      <td>Wordfence menu</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td><strong>UpdraftPlus</strong><br><code>v1.26.17</code></td>
+      <td>Scheduled/manual full backups of Database, Plugins, Themes, Uploads &amp; Others.</td>
+      <td>Critical rollback safety net before any plugin/theme/SEO edit (2 full backups: Dec 16 &amp; Dec 17).</td>
+      <td>Settings &rarr; UpdraftPlus</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td><strong>Smush</strong><br><code>v4.4.1</code></td>
+      <td>Image compression backup &amp; Lazy Load so off-screen images load only when scrolled.</td>
+      <td>50 products &times; multi-angle galleries are heavy; Lazy Load keeps mobile pages responsive. <em>(WebP/AVIF is Pro.)</em></td>
+      <td>Smush Dashboard</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td><strong>WP Mail SMTP</strong><br><code>v4.11.0</code></td>
+      <td>Manages WordPress outgoing email sender/mailer routing and error alerts.</td>
+      <td>Diagnosed &amp; fixed broken empty-key <code>SMTP.com</code> config &rarr; switched to working <code>Default (none)</code>; ready for future Brevo/Gmail SMTP.</td>
+      <td>WP Mail SMTP Settings</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td><strong>MailPoet</strong><br><code>v5.48.0</code></td>
+      <td>Built-in WordPress email marketing lists, templates &amp; campaign builder.</td>
+      <td>Retains shoppers with Welcome, Winter Drop &amp; Wool Care emails without exporting data to external tools. <em>(3 drafts saved.)</em></td>
+      <td>MailPoet Emails (3 drafts)</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td><strong>Redirection</strong><br><code>v5.10.1</code></td>
+      <td>301 redirect manager, permalink monitoring &amp; 404 error log.</td>
+      <td>Prevents broken links/SEO loss; live 301 verified: <code>/shipping/ &rarr; /shipping-policy/</code>.</td>
+      <td>Tools &rarr; Redirection</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>C. Added Conversational Support Plugin (1) &mdash; Enhancement Beyond Base 20</h3>
+<table class="compact">
+  <thead>
+    <tr>
+      <th style="width:4%;">#</th>
+      <th style="width:24%;">Plugin (Version)</th>
+      <th style="width:31%;">What It Does</th>
+      <th style="width:29%;">Why We Used It (Viva Answer)</th>
+      <th style="width:12%;">Where to Show</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>21</td>
+      <td><strong>AI ChatBot &ndash; WPBot</strong><br><span class="badge b-new">Added</span> <code>v10.1.0</code></td>
+      <td>Site-wide interactive chatbot (<strong>ReGongches Concierge</strong>) in <em>Off-grid mode</em> with 8 start-menu actions, 5 FAQs &amp; 5 searchable text responses.</td>
+      <td>24/7 instant self-service answers on shipping, COD, returns, sizing &amp; wool care &mdash; zero paid API cost; docked <strong>bottom-left</strong> in <code>#14242E</code> so it never overlaps WhatsApp (bottom-right).</td>
+      <td>Bottom-left launcher</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="lead-box" style="margin-top:6px;">
+  <strong>Bonus Fact &mdash; Why We Deleted 7 Unused Plugins (Good Hygiene Question!):</strong>
+  We removed <code>Akismet</code>, <code>Hello Dolly</code>, <code>Jetpack</code>, <code>Google for WooCommerce</code>, <code>Reddit for WooCommerce</code>, <code>Snapchat for WooCommerce</code>, and <code>WooCommerce PayPal Payments</code>. <strong>Why?</strong> Reddit &amp; Snapchat threw JS console errors (<code>rdt</code>/<code>snaptr</code> not implemented), PayPal is unsupported/unconfigured for PKR demo checkout, and unused plugins bloat load time and security attack surface.
+</div>
+
+<!-- ==================== PAGE 4: DETAILED VIVA Q&A PART 1 ==================== -->
+<div class="page-break"></div>
+<div class="section-head" style="margin-top:0;">
+  <h2>3. Detailed Viva Q&amp;A &mdash; Storefront, Products, Competition &amp; Tech</h2>
+  <span class="tag">Model Answers</span>
+</div>
+
+<h3>Brand, Theme &amp; Phase 1 (Settings, Shipping, Policies, Checkout)</h3>
+
+<div class="qa-card">
+  <div class="qa-q"><span class="num">Q1.</span> Why did you build ReGongches as an online-only store without a Google Business Profile address?</div>
+  <p class="qa-a">ReGongches operates as a direct-to-consumer, online-only heritage brand sourcing from Gilgit-Baltistan artisans. Under Google Business Profile guidelines (and our CSC417 honesty rules), creating a fake street address violates policy and misleads customers, so GBP remains <strong>conceptual only</strong> until a genuine physical showroom exists.</p>
+</div>
+
+<div class="qa-card">
+  <div class="qa-q"><span class="num">Q2.</span> Explain your custom theme &amp; brand palette. Why didn&rsquo;t you use a generic free theme?</div>
+  <p class="qa-a">We kept our custom standalone WordPress theme <code>regongches</code> (<code>v2.1.2</code>) with three intentional mountain-heritage colors: <strong>Karakoram Slate</strong> (<code>#14242E</code>) for trust &amp; structure, <strong>Hunza Apricot Ochre</strong> (<code>#A94F24</code>) for warmth &amp; CTAs, and <strong>Alpine Limestone</strong> (<code>#F5F2EC</code>) for editorial readability. Pages render via <code>storefront.php</code> with <code>do_shortcode()</code> so live plugins (WPForms, FiboSearch, WOOF, WPBot) integrate cleanly without losing brand identity.</p>
+</div>
+
+<div class="qa-card">
+  <div class="qa-q"><span class="num">Q3.</span> How did you align WooCommerce Shipping Zones with your public FAQ &amp; Shipping Policy?</div>
+  <p class="qa-a">Previously WooCommerce had unconditional Free Shipping (<code>min_amount: 0</code>), contradicting the policy page. We configured <strong>3 non-overlapping Pakistan priority zones</strong>, each offering <strong>Free Shipping at PKR 5,000+</strong> and <strong>PKR 250 Flat Rate below PKR 5,000</strong>: (1) <strong>Islamabad / Rawalpindi</strong> (2&ndash;3 business days, postcode range <code>44000&ndash;46999</code> because Rawalpindi sits inside Punjab in WooCommerce), (2) <strong>Northern &amp; Remote Areas</strong> (Gilgit-Baltistan, Azad Kashmir, Balochistan, FATA &mdash; 5&ndash;7 days), and (3) <strong>Major Cities &amp; Rest of Pakistan</strong> (3&ndash;5 days). Both <code>/faq/</code> and <code>/shipping-policy/</code> match these exact numbers.</p>
+</div>
+
+<div class="qa-card">
+  <div class="qa-q"><span class="num">Q4.</span> Why are only Cash on Delivery (COD) and Direct Bank Transfer / Raast enabled?</div>
+  <p class="qa-a">This is a simulation-safe academic project (zero real card charges) AND reflects Pakistani buyer trust reality where COD and Raast/bank transfer dominate heritage apparel. We deactivated PayPal and ran an end-to-end COD test order (<strong>Order <code>#96</code></strong>, <code>Undyed Hand-Woven Sheep Wool Shawl &times; 2</code>, <code>Rs 8,400</code>, Free Shipping unlocked) which loaded the live Thank-You page and registered as <em>Processing</em> in WooCommerce Admin.</p>
+</div>
+
+<div class="qa-card">
+  <div class="qa-q"><span class="num">Q5.</span> Summarize your return/exchange &amp; contact policy in one sentence.</div>
+  <p class="qa-a"><strong>7-day size exchange</strong> on ready-to-ship caps/waistcoats (with Origin Card), <strong>24-hour transit damage reporting with photos</strong>, free tailoring alterations for custom garments, and consistent support via <strong>WPForms (<code>#92</code>)</strong> or WhatsApp <strong><code>+92 314 9574912</code></strong> (Mon&ndash;Sat, 9 AM&ndash;8 PM PKT). We also fixed a real footer mismatch where display text said <code>+92 340 8500976</code> while the link went to <code>+92 314 9574912</code>.</p>
+</div>
+
+<h3>Phase 3 &amp; 4 (50-Product Catalogue, Differentiation &amp; Competitors)</h3>
+
+<div class="qa-card">
+  <div class="qa-q"><span class="num">Q6.</span> How is your 50-product catalogue organized without breaking the navigation menu?</div>
+  <p class="qa-a">All <strong>50 WooCommerce products are Published (0 Draft)</strong> with unique SKUs, PKR prices, stock counts (<code>3&ndash;25</code>), heritage descriptions (material, weave, sizing, wool care), and <strong>Origin Cards</strong>. We preserved all <strong>8 existing storefront categories</strong> for navigation while adding <strong>4 reporting family categories</strong> with exact counts: <strong>Wool Pattu Shawls (15)</strong>, <strong>Gilgiti Caps &amp; Pakols (12)</strong>, <strong>Pattu Waistcoats &amp; Regional Apparel (13)</strong>, and <strong>Artisanal Mountain Gifts &amp; Accessories (10)</strong>. <code>Uncategorized</code> is 0.</p>
+</div>
+
+<div class="qa-card">
+  <div class="qa-q"><span class="num">Q7.</span> What is the &ldquo;Origin Card&rdquo; and which theory concept does it represent?</div>
+  <p class="qa-a">It applies <strong>Product/Service Differentiation (Theory Assignment 3)</strong>. Every product documents its Origin District (e.g., Nagar/Hunza), Artisan Guild, weave/craft standard, SKU authenticity check, and care/exchange guarantees&mdash;turning a commodity wool shawl into a verifiable, story-led heritage piece.</p>
+</div>
+
+<div class="qa-card">
+  <div class="qa-q"><span class="num">Q8.</span> Who are your 3 Pakistani competitors and how does ReGongches beat each one?</div>
+  <p class="qa-a">Published live at <code>/competitor-comparison/</code> (linked from the footer <strong>ABOUT</strong> column):<br>
+  &bull; <strong>Brayt</strong> (<code>brayt.pk</code>): General Pakistani artisanal apparel/gifts &rarr; <em>ReGongches advantage:</em> dedicated Gilgit-Baltistan wool provenance &amp; Origin Cards on every SKU.<br>
+  &bull; <strong>Silk Route Bazar</strong> (<code>shop.silkroutebazar.com</code>): Multi-category northern bazaar &rarr; <em>ReGongches advantage:</em> apparel-first UX with interactive Size Chart (<code>#109</code>), Variation Swatches, and wool care guides.<br>
+  &bull; <strong>GB Mart</strong> (<code>gbmart.pk</code>): Regional groceries/general goods &rarr; <em>ReGongches advantage:</em> editorial heritage fashion curation, cohesive palette, and multi-angle product galleries.</p>
+</div>
+
+<h3>Phase 5 (SEO, Schema, Search Console &amp; Performance)</h3>
+
+<div class="qa-card">
+  <div class="qa-q"><span class="num">Q9.</span> What SEO improvements did you make (Theory Assignment 4)?</div>
+  <p class="qa-a">We set exact focus keyphrases, SEO titles, and meta descriptions on both the <strong>Homepage</strong> (<code>gilgit baltistan heritage clothing pakistan</code> &rarr; <em>&ldquo;Gilgit-Baltistan Heritage Clothing Pakistan | ReGongches&rdquo;</em>) and our flagship <strong>Undyed Hand-Woven Sheep Wool Shawl (<code>RG-SHL-007</code>)</strong> (<code>hand loomed wool pattu shawl pakistan</code> &rarr; <em>&ldquo;Hand-Loomed Wool Pattu Shawl Pakistan | ReGongches&rdquo;</em>). We added sizing, care, delivery copy &amp; internal links to the product (achieving <strong>Yoast SEO: Good &amp; Readability: Good</strong>), fixed <code>assets/js/seo.js</code> so JS doesn&rsquo;t overwrite Yoast&rsquo;s server-rendered tags, and added live <strong><code>Offer</code> schema</strong> (<code>PKR 4200</code>, <code>InStock</code>, zero fake ratings).</p>
+</div>
+
+<div class="qa-card">
+  <div class="qa-q"><span class="num">Q10.</span> How did you fix the Google Search Console &ldquo;Couldn&rsquo;t fetch&rdquo; sitemap error?</div>
+  <p class="qa-a">Three checks fixed it cleanly: (1) confirmed <strong>Yoast XML Sitemaps</strong> toggle is ON, (2) excluded <code>/sitemap_index.xml</code>, <code>-sitemap</code>, and <code>sitemap.xml</code> from <strong>LiteSpeed Cache</strong> (<em>Do Not Cache URIs</em> &amp; <em>Page Optimization Excludes</em>) and purged cache, and (3) verified HTTP <strong><code>200 OK</code></strong> with <code>text/xml</code> and <code>no-cache</code> headers. Google Search Console now reports <strong>Success &mdash; 80 discovered pages</strong> (last read 17 Dec 2026).</p>
+</div>
+
+<div class="qa-card">
+  <div class="qa-q"><span class="num">Q11.</span> What are your actual site speed numbers right now?</div>
+  <p class="qa-a">From <strong>Site Kit Speed Lab</strong> (lab snapshots, not 28-day field CrUX data):<br>
+  &bull; <strong>Mobile:</strong> LCP <strong>2.6 s</strong> (Needs improvement), CLS <strong>0.034</strong> (Good), TBT <strong>40 ms</strong> (Good).<br>
+  &bull; <strong>Desktop:</strong> LCP <strong>0.5 s</strong> (Good), CLS <strong>0.004</strong> (Good), TBT <strong>20 ms</strong> (Good).<br>
+  LiteSpeed CSS/JS minification &amp; Smush Lazy Load are ON. <em>Honest caveat:</em> the standalone PageSpeed Insights URL returned an external <em>&ldquo;Unable to resolve&rdquo;</em> error even though DNS resolved to <code>88.198.1.117</code>, so we present the Site Kit lab metrics instead of inventing an overall 95/100 score.</p>
+</div>
+
+<!-- ==================== PAGE 5: VIVA Q&A PART 2 (MARKETING + TRICKY QUESTIONS) ==================== -->
+<div class="page-break"></div>
+<div class="section-head" style="margin-top:0;">
+  <h2>4. Viva Q&amp;A &mdash; Analytics, Email, Ads, Social &amp; Tricky Defense</h2>
+  <span class="tag">High-Impact</span>
+</div>
+
+<h3>Phase 6, 7 &amp; Chatbot (GA4, MailPoet, Google Ads, Social &amp; WPBot)</h3>
+
+<div class="qa-card">
+  <div class="qa-q"><span class="num">Q12.</span> How do you know Google Analytics 4 is actually working?</div>
+  <p class="qa-a"><strong>Site Kit by Google</strong> is connected to our live GA4 property (<strong><code>G-ZWDBFH5NN0</code></strong>, created 17 Dec 2026). During browser network inspection we confirmed live GA4 beacons returning <strong><code>POST google-analytics.com/g/collect &rarr; HTTP 204</code></strong> on storefront page loads. Because the property is new and traffic is early, full populated audience/acquisition reports are still gathering data (no fake bot traffic was injected).</p>
+</div>
+
+<div class="qa-card">
+  <div class="qa-q"><span class="num">Q13.</span> What did you fix in WP Mail SMTP, and what is the status of MailPoet?</div>
+  <p class="qa-a">During inspection we caught a red admin error: WP Mail SMTP was configured with <code>SMTP.com</code> and an <strong>empty API key</strong>, causing failed emails (<code>smtpcom-api-key-invalid</code>). Switching to <code>Default (none)</code> with <code>mushtaqahmedsaqi1234@gmail.com</code> cleared the error immediately (and can be upgraded to Brevo/Gmail SMTP with an API key later). In <strong>MailPoet</strong>, we created <strong>3 clean heritage drafts</strong> (<em>Welcome</em>, <em>Winter Wool Collection</em>, <em>Wool Care &amp; Sizing Guide</em>) and removed blank-template fake logos/social links. Sending is paused pending MailPoet&rsquo;s subscription review, consenting test subscribers, and a genuine postal footer address.</p>
+</div>
+
+<div class="qa-card">
+  <div class="qa-q"><span class="num">Q14.</span> Walk me through your Google Ads SEM strategy (and why didn&rsquo;t you spend money?).</div>
+  <p class="qa-a">Our lab rule strictly prohibits real billing/spend. The campaign is saved as an <strong>unpaid Draft / Preview</strong> targeting the <strong>Google Search Network</strong> (Search Partners &amp; Display OFF) with a mock <strong>PKR 1,000/day</strong> budget, Islamabad/Rawalpindi/Lahore/Karachi + PKT peak hours (12&ndash;3 PM &amp; 7&ndash;11:30 PM) plan:<br>
+  &bull; <strong>Target Keywords:</strong> <code>[buy gilgiti cap online pakistan]</code> (Exact), <code>"hand loomed pattu shawl pakistan"</code>, <code>"gilgit baltistan wool shawl price"</code>, <code>"pattu waistcoat for men pakistan"</code> (Phrase).<br>
+  &bull; <strong>Negative Keywords:</strong> <code>free, pdf, history essay, wholesale, synthetic</code> (protects budget from non-buying searches).<br>
+  &bull; <strong>RSA Copy &amp; Path:</strong> <code>regongches.store/wool-shawls/pattu</code> &middot; Callouts: <em>Heritage Crafts, PKR Pricing, Sizing Help</em>. <em>Note:</em> inherited account phone asset <code>0513 8761 2801</code> is flagged for removal before any future launch.</p>
+</div>
+
+<div class="qa-card">
+  <div class="qa-q"><span class="num">Q15.</span> Describe your 7-day social media automation calendar.</div>
+  <p class="qa-a">Drafted in <code>SOCIAL-CALENDAR-DRAFT.md</code> (PKT timezone, 21&ndash;27 Dec 2026) mixing education, storytelling &amp; conversion across IG/FB/TikTok: <strong>Mon 8 PM</strong> (Carousel: spot genuine wool pattu), <strong>Tue 8:30 PM</strong> (Reel: style a Gilgiti cap), <strong>Wed 1:30 PM</strong> (Artisan weaving story), <strong>Thu 7:30 PM</strong> (Poll: shawl vs waistcoat), <strong>Fri 5 PM</strong> (Styling reel; boost strictly draft-only), <strong>Sat 12:30 PM</strong> (Wool care guide), <strong>Sun 8 PM</strong> (Sizing/delivery FAQ). Kept unscheduled until owned media &amp; linked Buffer/Meta accounts are authenticated.</p>
+</div>
+
+<div class="qa-card">
+  <div class="qa-q"><span class="num">Q16.</span> Why did you add WPBot in &ldquo;Off-grid mode&rdquo; when you already have WhatsApp?</div>
+  <p class="qa-a">They serve complementary roles: <strong>WPBot (<code>v10.1.0</code>, bottom-left, <code>#14242E</code>)</strong> gives instant 24/7 automated answers (shipping, COD, returns, sizing, product search) right inside the site with zero API cost or paid OpenAI subscription. <strong>Click to Chat WhatsApp (bottom-right)</strong> escalates complex custom orders or weave questions to a human during Mon&ndash;Sat 9 AM&ndash;8 PM PKT. Both sit on opposite corners with zero overlap.</p>
+</div>
+
+<h3>&ldquo;Tricky Examiner Questions&rdquo; &mdash; Honest, High-Scoring Defenses</h3>
+
+<div class="qa-card tricky">
+  <div class="qa-q"><span class="num">T1.</span> &ldquo;Why are there no MailPoet open/click stats or live Google Ads impressions?&rdquo;</div>
+  <p class="qa-a">Because I followed ethical lab rules: <strong>zero real ad spend</strong>, <strong>zero unconsented email blasts</strong>, and <strong>zero fabricated analytics</strong>. Real-world marketing platforms require billing (Ads) or review approval + genuine postal address (MailPoet). Presenting honest drafts is strictly better than Photoshopping fake CTR or open rates.</p>
+</div>
+
+<div class="qa-card tricky">
+  <div class="qa-q"><span class="num">T2.</span> &ldquo;Why does your homepage Yoast SEO box still show content warnings even though the product is green?&rdquo;</div>
+  <p class="qa-a">Our custom <code>regongches</code> theme renders homepage layout via PHP template (<code>front-page.php</code> &rarr; <code>storefront.php</code>) instead of the WordPress block editor, so Yoast&rsquo;s backend editor parser sees an empty content body. However, the <strong>live rendered HTML</strong> has our exact SEO title, meta description, single H1, and H2/H3 structure verified. Meanwhile, our flagship product (<code>#57</code>) uses native WooCommerce content and achieves <strong>Yoast SEO Good &amp; Readability Good (both green)</strong>.</p>
+</div>
+
+<div class="qa-card tricky">
+  <div class="qa-q"><span class="num">T3.</span> &ldquo;Are all 5 images on every product genuine separate photos of that exact item?&rdquo;</div>
+  <p class="qa-a">To be completely transparent: the custom theme bundles <strong>4 accurate illustrative angles</strong> per product (front, side, detail, lifestyle), and all 50 WooCommerce products have <strong>5 real Media Library images</strong> attached with SEO alt text so WooCommerce/FiboSearch/Smush never show broken thumbnails. For the flagship shawl (<code>RG-SHL-007</code>), I explicitly noted in the Phase 8 audit that a genuine <em>5th Origin Card / physical packaging photograph</em> requires a real camera shoot before commercial launch.</p>
+</div>
+
+<div class="qa-card tricky">
+  <div class="qa-q"><span class="num">T4.</span> &ldquo;I opened DevTools and saw a 401 console log from YITH Wishlist &mdash; is your site broken?&rdquo;</div>
+  <p class="qa-a">No. That is standard <code>YITH WooCommerce Wishlist v4.22.0</code> behavior for anonymous logged-out guests querying <code>/wp-json/yith/wishlist/v1/lists/</code> before saving a first item or logging in. It causes zero UI breakage, and all other storefront scripts, FiboSearch, WOOF, WPForms, and WPBot run cleanly.</p>
+</div>
+
+<div class="qa-card tricky">
+  <div class="qa-q"><span class="num">T5.</span> &ldquo;Why did you choose WordPress + WooCommerce instead of Shopify?&rdquo;</div>
+  <p class="qa-a">For a Pakistani student/heritage brand, WooCommerce eliminates recurring USD platform fees (Shopify Basic + plugin fees), gives <strong>full source-code &amp; database ownership</strong> (enabling custom theme <code>regongches</code>, <code>Origin Card</code> differentiation, and custom <code>PKR 44000&ndash;46999</code> postcode shipping zones), and lets us teach every real stack layer&mdash;caching, security, SEO, SMTP, backups, and analytics&mdash;directly.</p>
+</div>
+
+<!-- ==================== PAGE 6: 3-MINUTE LIVE DEMO FLOW & CHECKLIST ==================== -->
+<div class="page-break"></div>
+<div class="section-head" style="margin-top:0;">
+  <h2>5. 3-Minute Live Demo Flow (Keep These Tabs Open!)</h2>
+  <span class="tag">Presentation Script</span>
+</div>
+<p style="font-size:8.2pt; color:var(--muted);">Pre-open these 8 tabs in order before Sir calls your name. Walk left-to-right smoothly &mdash; hit every major rubric pillar in under 3 minutes without scrambling.</p>
+
+<div class="step-row">
+  <div class="step-num">1</div>
+  <div><strong>Homepage &amp; Chatbot</strong> (<code>https://regongches.store/</code>) &mdash; Point out heritage palette (<code>#14242E</code>, <code>#A94F24</code>, <code>#F5F2EC</code>), type <code>shawl</code> into <strong>FiboSearch</strong> (thumbnails + PKR prices), open <strong>ReGongches Concierge (WPBot)</strong> bottom-left &amp; type <code>shipping</code>, then point to <strong>WhatsApp Click to Chat</strong> bottom-right (zero overlap!).</div>
+</div>
+<div class="step-row">
+  <div class="step-num">2</div>
+  <div><strong>Shop &amp; Faceted Filters</strong> (<code>/shop/</code>) &mdash; Show <strong>HUSKY (WOOF)</strong> PKR range slider (<code>Rs 900&ndash;38,000</code>), categories, colour &amp; size filters, and clean product cards.</div>
+</div>
+<div class="step-row">
+  <div class="step-num">3</div>
+  <div><strong>Flagship Product &amp; Origin Card</strong> (<code>/product/undyed-hand-woven-sheep-wool-shawl/</code>) &mdash; Show SKU <code>RG-SHL-007</code>, <code>Rs 4,200</code>, Stock, <strong>Origin Card</strong> (Theory Assign. 3), <strong>Size Chart tab (<code>#109</code>)</strong>, Variation Swatches, and Wishlist heart.</div>
+</div>
+<div class="step-row">
+  <div class="step-num">4</div>
+  <div><strong>Policies &amp; Contact Form</strong> (<code>/size-guide/</code>, <code>/shipping-policy/</code>, <code>/contact/</code>) &mdash; Show shawl dimensions added to Size Guide, 2&ndash;3 / 3&ndash;5 / 5&ndash;7 day timelines, PKR 5,000+ Free Shipping, live <strong>WPForms (<code>#92</code>)</strong>, and standardized <code>+92 314 9574912</code>.</div>
+</div>
+<div class="step-row">
+  <div class="step-num">5</div>
+  <div><strong>Competitor Comparison</strong> (<code>/competitor-comparison/</code>) &mdash; Click it from the <strong>footer ABOUT column</strong>! Show the matrix comparing ReGongches vs. Brayt, Silk Route Bazar, and GB Mart.</div>
+</div>
+<div class="step-row">
+  <div class="step-num">6</div>
+  <div><strong>WP-Admin Proof (Products, Plugins, Orders, Backups)</strong> &mdash; Flash: <code>Products</code> (<strong>50 Published</strong>), <code>Plugins</code> (<strong>21 Active / 0 Inactive</strong>), <code>WooCommerce &rarr; Orders</code> (Test Order <code>#96</code>, COD, <code>Rs 8,400</code>), and <code>UpdraftPlus</code> (2 backups).</div>
+</div>
+<div class="step-row">
+  <div class="step-num">7</div>
+  <div><strong>SEO, Sitemap &amp; Site Kit</strong> &mdash; Flash: Flagship Product Yoast box (<strong>SEO Good + Readability Good</strong>), <code>/sitemap_index.xml</code> (<strong>HTTP 200</strong>) / Search Console (<strong>80 URLs Success</strong>), and <strong>Site Kit</strong> (GA4 gathering data + Mobile LCP 2.6s / Desktop 0.5s).</div>
+</div>
+<div class="step-row" style="border-bottom:none;">
+  <div class="step-num">8</div>
+  <div><strong>Marketing Drafts (Zero Spend!)</strong> &mdash; Flash: <strong>MailPoet</strong> (3 heritage drafts), <strong>Google Ads</strong> (unpaid draft preview, mock PKR 1,000/day), and <code>SOCIAL-CALENDAR-DRAFT.md</code> (7-day PKT plan). Emphasize <em>zero real spend &amp; zero fake data</em>.</div>
+</div>
+
+<h3>Final Key Numbers Cheat Sheet (Glance Right Before Viva)</h3>
+<table>
+  <thead>
+    <tr>
+      <th style="width:28%;">Metric / Item</th>
+      <th style="width:36%;">Exact Value</th>
+      <th style="width:36%;">Viva Note / Caveat</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Active Plugins</strong></td>
+      <td><code>21 Active / 0 Inactive</code></td>
+      <td>10 Customer + 10 Platform + <code>WPBot v10.1.0</code></td>
+    </tr>
+    <tr>
+      <td><strong>Published Products</strong></td>
+      <td><code>50 Published / 0 Draft</code></td>
+      <td>Shawls 15 &middot; Caps 12 &middot; Waistcoats 13 &middot; Gifts 10</td>
+    </tr>
+    <tr>
+      <td><strong>Shipping Rules</strong></td>
+      <td>Free &ge; <code>PKR 5,000</code>; Flat <code>PKR 250</code></td>
+      <td>ISB/RWP 2&ndash;3d &middot; Major 3&ndash;5d &middot; Remote/North 5&ndash;7d</td>
+    </tr>
+    <tr>
+      <td><strong>Test Order / Forms</strong></td>
+      <td>Order <code>#96</code> (<code>Rs 8,400</code>, COD)</td>
+      <td>WPForms: Contact <code>#92</code>, Custom <code>#110</code>, Return <code>#112</code></td>
+    </tr>
+    <tr>
+      <td><strong>Flagship SKU &amp; Price</strong></td>
+      <td><code>RG-SHL-007</code> &middot; <code>Rs 4,500 &rarr; Rs 4,200</code></td>
+      <td>Yoast SEO <strong>Good</strong> &middot; Readability <strong>Good</strong> &middot; Offer Schema</td>
+    </tr>
+    <tr>
+      <td><strong>XML Sitemap</strong></td>
+      <td><code>/sitemap_index.xml</code> (HTTP 200)</td>
+      <td>Search Console <strong>Success</strong> &middot; <strong>80 discovered pages</strong></td>
+    </tr>
+    <tr>
+      <td><strong>Speed Lab (Site Kit)</strong></td>
+      <td>Mobile LCP <code>2.6s</code> &middot; Desktop <code>0.5s</code></td>
+      <td>CLS <code>0.034</code> / <code>0.004</code>; TBT <code>40ms</code> / <code>20ms</code> (lab only)</td>
+    </tr>
+    <tr>
+      <td><strong>GA4 Property</strong></td>
+      <td><code>G-ZWDBFH5NN0</code></td>
+      <td>Live <code>g/collect &rarr; 204</code>; reports gathering data</td>
+    </tr>
+    <tr>
+      <td><strong>301 Redirect Verified</strong></td>
+      <td><code>/shipping/ &rarr; /shipping-policy/</code></td>
+      <td>404 logging active inside Redirection plugin</td>
+    </tr>
+    <tr>
+      <td><strong>Backups (UpdraftPlus)</strong></td>
+      <td>2 full backups (Dec 16 &amp; 17, 2026)</td>
+      <td>Database, Plugins, Themes, Uploads &amp; Others</td>
+    </tr>
+    <tr>
+      <td><strong>Official Contact</strong></td>
+      <td><code>+92 314 9574912</code> &middot; <code>saqijanitormiki@gmail.com</code></td>
+      <td>Mon&ndash;Sat, 9:00 AM&ndash;8:00 PM PKT (Online-Only)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Honest Remaining Items (Mention Proactively &mdash; Shows Maturity!)</h3>
+<div class="grid-2">
+  <div class="mini-panel">
+    <h4>Account / Email Verification Pending</h4>
+    <ul>
+      <li><strong>Wordfence:</strong> Free license email confirmation step (click <em>Resume Installation</em>).</li>
+      <li><strong>MailPoet:</strong> Subscription review approval + real postal footer address + consenting list before sending.</li>
+      <li><strong>WP Mail SMTP:</strong> Working on <code>Default (none)</code>; add Brevo/Gmail SMTP key for production deliverability.</li>
+    </ul>
+  </div>
+  <div class="mini-panel">
+    <h4>Zero-Spend / Pre-Launch Items</h4>
+    <ul>
+      <li><strong>Google Ads:</strong> Unpaid draft; fix inherited account phone asset (<code>0513 8761 2801</code>) before any real launch.</li>
+      <li><strong>Social Accounts:</strong> 7-day PKT calendar ready; link Buffer/IG/FB/TikTok when owned videos are ready.</li>
+      <li><strong>5th Packaging Photo:</strong> Shoot real Origin Card/box photos to replace 5th gallery slots on launch.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="lead-box" style="margin-top:9px; text-align:center; background:var(--slate); color:var(--limestone); border-left:none; border-top:3px solid var(--ochre);">
+  <strong style="color:#FFFFFF; font-size:9pt;">ReGongches &mdash; Authentic Gilgit-Baltistan Heritage Clothing &amp; Crafts</strong><br>
+  <span style="font-size:7.6pt; color:#DCE3E7;">Live Storefront: https://regongches.store &middot; Companion Evidence: <code style="background:rgba(255,255,255,0.14); color:#FFFFFF;">CSC417-Phase-8-Final-Verification-2026-12-17.docx</code></span>
+</div>
+
+</body>
+</html>
